@@ -1,0 +1,11 @@
+
+.env
+venv/
+.venv/
+avatarvenv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sql
+media/
+staticfiles/
