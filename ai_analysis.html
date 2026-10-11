@@ -1,0 +1,708 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Success Analysis | AI Digital Twin ERP{% endblock %}
+
+{% block content %}
+
+<style>
+    .success-page {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Header */
+    .success-header {
+        margin-bottom: 28px;
+    }
+
+    .success-eyebrow {
+        color: #315f86;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .success-title {
+        color: #182633;
+        font-size: 1.8rem;
+        font-weight: 850;
+        margin-bottom: 6px;
+    }
+
+    .success-subtitle {
+        color: #71808d;
+        font-size: .9rem;
+        margin: 0;
+        max-width: 720px;
+    }
+
+    /* Cards */
+    .analysis-card {
+        background: #fff;
+        border: 1px solid #e8edf1;
+        border-radius: 16px;
+        box-shadow: 0 5px 18px rgba(25, 45, 65, .06);
+        overflow: hidden;
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .analysis-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 24px rgba(25, 45, 65, .09);
+    }
+
+    .analysis-card-body {
+        padding: 22px;
+    }
+
+    /* Summary cards */
+    .summary-card {
+        position: relative;
+        height: 100%;
+    }
+
+    .summary-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #315f86;
+    }
+
+    .summary-label {
+        color: #7a8792;
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .summary-value {
+        color: #182633;
+        font-size: 1.65rem;
+        font-weight: 850;
+        line-height: 1.1;
+    }
+
+    .summary-value.primary {
+        color: #315f86;
+    }
+
+    .summary-value.risk {
+        font-size: 1.35rem;
+    }
+
+    .summary-description {
+        color: #8a969f;
+        font-size: .75rem;
+        margin-top: 9px;
+        line-height: 1.5;
+    }
+
+    .summary-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f1f6fa;
+        color: #315f86;
+        font-size: 1.15rem;
+        margin-bottom: 16px;
+    }
+
+    /* Section heading */
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 20px;
+    }
+
+    .heading-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 9px;
+        background: #f1f6fa;
+        color: #315f86;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .95rem;
+        flex-shrink: 0;
+    }
+
+    .card-heading h2 {
+        color: #253542;
+        font-size: 1rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .card-heading p {
+        color: #8a969f;
+        font-size: .72rem;
+        margin: 2px 0 0;
+    }
+
+    /* Evidence */
+    .metric-list {
+        margin: 0;
+    }
+
+    .metric-row {
+        padding: 10px 0;
+        border-bottom: 1px solid #edf1f3;
+    }
+
+    .metric-row:last-child {
+        border-bottom: 0;
+    }
+
+    .metric-name {
+        color: #74818b;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .metric-value {
+        color: #263744;
+        font-size: .82rem;
+        font-weight: 800;
+    }
+
+    /* Risk reasons */
+    .reason-list {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .reason-list li {
+        position: relative;
+        padding: 10px 12px 10px 35px;
+        margin-bottom: 8px;
+        background: #f8fafb;
+        border-radius: 9px;
+        color: #52616c;
+        font-size: .78rem;
+        line-height: 1.5;
+    }
+
+    .reason-list li::before {
+        content: "!";
+        position: absolute;
+        left: 11px;
+        top: 10px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #fff1df;
+        color: #c27b25;
+        font-size: .65rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Recommendations */
+    .recommendation-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .recommendation-list li {
+        position: relative;
+        padding: 11px 12px 11px 36px;
+        margin-bottom: 8px;
+        background: #f7faf9;
+        border: 1px solid #edf3f0;
+        border-radius: 9px;
+        color: #52616c;
+        font-size: .8rem;
+        line-height: 1.5;
+    }
+
+    .recommendation-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .recommendation-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 11px;
+        top: 11px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #e7f4ef;
+        color: #2f8b70;
+        font-size: .62rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Table */
+    .subject-table {
+        margin: 0;
+    }
+
+    .subject-table thead th {
+        background: #f7f9fa;
+        border-bottom: 1px solid #e4e9ed;
+        color: #7b8790;
+        font-size: .67rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding: 11px 12px;
+        white-space: nowrap;
+    }
+
+    .subject-table tbody td {
+        color: #44535e;
+        border-bottom: 1px solid #edf1f3;
+        font-size: .78rem;
+        padding: 13px 12px;
+        vertical-align: middle;
+    }
+
+    .subject-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .subject-code {
+        color: #263744;
+        font-weight: 800;
+    }
+
+    .subject-mark {
+        color: #315f86;
+        font-weight: 800;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 9px;
+        border-radius: 20px;
+        background: #f1f5f7;
+        color: #596873;
+        font-size: .65rem;
+        font-weight: 800;
+    }
+
+    /* Empty / info */
+    .empty-state {
+        padding: 28px 15px;
+        text-align: center;
+        color: #8a969f;
+        font-size: .8rem;
+    }
+
+    .info-alert {
+        border: 1px solid #dbe8f1;
+        background: #f4f8fb;
+        color: #587080;
+        border-radius: 12px;
+        font-size: .82rem;
+        padding: 13px 16px;
+    }
+
+    /* Footer note */
+    .privacy-note {
+        margin-top: 20px;
+        padding: 13px 16px;
+        border: 1px solid #e7ecef;
+        border-radius: 11px;
+        background: #fafbfc;
+        color: #84909a;
+        font-size: .72rem;
+    }
+
+    .privacy-note i {
+        color: #315f86;
+        margin-right: 6px;
+    }
+
+    @media (max-width: 767px) {
+        .success-title {
+            font-size: 1.5rem;
+        }
+
+        .analysis-card-body {
+            padding: 18px;
+        }
+
+        .summary-value {
+            font-size: 1.45rem;
+        }
+
+        .subject-table thead th,
+        .subject-table tbody td {
+            padding-left: 9px;
+            padding-right: 9px;
+        }
+    }
+</style>
+
+
+<main class="container py-4 success-page">
+
+    <!-- PAGE HEADER -->
+    <header class="success-header">
+        <div class="success-eyebrow">
+            Student Success Center
+        </div>
+
+        <h1 class="success-title">
+            AI Academic Analysis
+        </h1>
+
+        <p class="success-subtitle">
+            Evidence-based academic insights from your current semester.
+            Review your performance, risk indicators, and personalized recommendations.
+        </p>
+    </header>
+
+
+    {% if error %}
+
+        <!-- ERROR / INFORMATION -->
+        <div class="info-alert">
+            <i class="bi bi-info-circle me-2"></i>
+            {{ error }}
+        </div>
+
+    {% elif analysis %}
+
+        <!-- SUMMARY CARDS -->
+        <div class="row g-3 mb-4">
+
+            <!-- PERFORMANCE -->
+            <div class="col-md-4">
+                <div class="analysis-card summary-card">
+                    <div class="analysis-card-body">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <div class="summary-label">
+                            Performance Score
+                        </div>
+
+                        <div class="summary-value primary">
+                            {% if analysis.metrics.overall_score %}
+                                {{ analysis.metrics.overall_score }}
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </div>
+
+                        <div class="summary-description">
+                            Calculated from available current-semester academic data.
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- RISK -->
+            <div class="col-md-4">
+                <div class="analysis-card summary-card">
+                    <div class="analysis-card-body">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <div class="summary-label">
+                            Risk Level
+                        </div>
+
+                        <div class="summary-value risk">
+                            {{ analysis.risk.level }}
+                        </div>
+
+                        <div class="summary-description">
+                            AI risk score:
+                            <strong>{{ analysis.risk.score }} / 100</strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- SEMESTER -->
+            <div class="col-md-4">
+                <div class="analysis-card summary-card">
+                    <div class="analysis-card-body">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+
+                        <div class="summary-label">
+                            Current Semester
+                        </div>
+
+                        <div class="summary-value risk">
+                            Semester {{ analysis.student_semester.semester.semester_number }}
+                        </div>
+
+                        <div class="summary-description">
+                            {{ analysis.student_semester.academic_year.year_name }}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+<div class="row g-4">
+
+    <!-- EVIDENCE & REASONS -->
+    <div class="col-lg-5">
+
+        <div class="analysis-card">
+            <div class="analysis-card-body">
+
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+
+                    <div>
+                        <h2>Evidence & Reasons</h2>
+                        <p>Academic signals used by the analysis</p>
+                    </div>
+                </div>
+
+                <dl class="metric-list">
+
+                    {% for key,value in analysis.metrics.items %}
+
+                        {% if key in analysis.metrics.available_metrics %}
+
+                            <div class="row metric-row">
+
+                                <dt class="col-7 metric-name">
+                                    {{ key|title }}
+                                </dt>
+
+                                <dd class="col-5 text-end metric-value mb-0">
+                                    {{ value|floatformat:2 }}
+                                </dd>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </dl>
+
+                {% if analysis.risk.reasons %}
+
+                    <ul class="reason-list">
+
+                        {% for reason in analysis.risk.reasons %}
+
+                            <li>{{ reason }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p class="text-muted small mb-0 mt-3">
+                        <i class="bi bi-check-circle me-1"></i>
+                        No risk factors detected from the available data.
+                    </p>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- AI RECOMMENDATIONS -->
+    <div class="col-lg-7">
+
+        <div class="analysis-card">
+            <div class="analysis-card-body">
+
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+
+                    <div>
+                        <h2>AI Recommendations</h2>
+                        <p>Suggested actions based on your academic signals</p>
+                    </div>
+                </div>
+
+                {% if analysis.recommendations %}
+
+                    <ul class="recommendation-list">
+
+                        {% for recommendation in analysis.recommendations %}
+
+                            <li>{{ recommendation }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p class="text-muted small mb-0">
+                        Recommendations will appear when enough academic
+                        data is available.
+                    </p>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SUBJECT SIGNALS — FULL WIDTH -->
+    <div class="col-12">
+
+        <div class="analysis-card">
+
+            <div class="analysis-card-body">
+
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+
+                    <div>
+                        <h2>Subject Signals</h2>
+                        <p>Subject-wise academic indicators</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table subject-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Attendance</th>
+                                <th>Mark</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for row in analysis.subjects %}
+
+                                <tr>
+
+                                    <td>
+                                        <span class="subject-code">
+                                            {{ row.subject.subject_code }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {% if row.attendance_percentage != None %}
+                                            {{ row.attendance_percentage|floatformat:2 }}%
+                                        {% else %}
+                                            <span class="text-muted">
+                                                No data
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if row.semester_mark != None %}
+                                            <span class="subject-mark">
+                                                {{ row.semester_mark|floatformat:2 }}
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted">
+                                                Pending
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <span class="status-badge">
+                                            {{ row.status }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="empty-state">
+                                            <i class="bi bi-journal-x d-block mb-2 fs-5"></i>
+                                            No subjects configured for this semester.
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+        <!-- PRIVACY / DATA NOTE -->
+        <div class="privacy-note">
+            <i class="bi bi-shield-lock"></i>
+            This analysis provides academic insights based on available ERP data
+            and does not modify your academic records.
+        </div>
+
+    {% endif %}
+
+</main>
+
+{% endblock %}
+
+
+Idhula **backend logic, variables, conditions, loops, calculations edhuvum touch pannala**. Existing `analysis.metrics`, `analysis.risk`, `analysis.recommendations`, `analysis.subjects` ellame same-ah retain pannirukken.
+
+Also Bootstrap Icons already `base.html`-la irundha icons direct-ah work aagum.

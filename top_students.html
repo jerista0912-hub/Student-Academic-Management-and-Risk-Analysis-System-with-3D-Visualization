@@ -1,0 +1,333 @@
+html
+{% extends "faculty/base.html" %}
+
+{% block title %}Top Students | Faculty Dashboard{% endblock %}
+
+{% block page_heading %}Top Students{% endblock %}
+
+{% block content %}
+
+<style>
+    .top-students-page {
+        padding: 10px 0 30px;
+    }
+
+    .page-intro {
+        margin-bottom: 25px;
+    }
+
+    .page-intro h2 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .subject-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        margin-bottom: 22px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .subject-header {
+        padding: 18px 22px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .subject-title {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .subject-title h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .subject-info {
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+    .highest-mark {
+        background: #eef2ff;
+        color: #3730a3;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .top-students-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .top-students-table th {
+        text-align: left;
+        padding: 13px 20px;
+        background: #ffffff;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .top-students-table td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #374151;
+        font-size: 14px;
+    }
+
+    .top-students-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .rank-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #f3f4f6;
+        font-weight: 700;
+        color: #374151;
+    }
+
+    .first-rank {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .student-name {
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .register-number {
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .mark-value {
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .no-data {
+        padding: 30px 20px;
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .empty-page {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 50px 20px;
+        text-align: center;
+        color: #6b7280;
+    }
+
+    .empty-page h3 {
+        margin: 0 0 8px;
+        color: #374151;
+        font-size: 18px;
+    }
+
+    .empty-page p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+
+        .subject-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .highest-mark {
+            align-self: flex-start;
+        }
+
+        .top-students-table th,
+        .top-students-table td {
+            padding: 12px 14px;
+        }
+    }
+</style>
+
+
+<div class="top-students-page">
+
+    <div class="page-intro">
+        <h2>Top Students</h2>
+        <p>
+            View the highest-performing students in the subjects assigned to you.
+        </p>
+    </div>
+
+
+    {% if subject_top_students %}
+
+        {% for item in subject_top_students %}
+
+            <div class="subject-card">
+
+                <!-- SUBJECT HEADER -->
+                <div class="subject-header">
+
+                    <div class="subject-title">
+
+                        <h3>
+                            {{ item.subject.subject_name }}
+                        </h3>
+
+                        <div class="subject-info">
+
+                            Semester
+                            {{ item.subject.semester.semester_number }}
+
+                            {% if item.subject.department %}
+                                &nbsp; • &nbsp;
+                                {{ item.subject.department.department_name }}
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    {% if item.highest_mark is not None %}
+
+                        <div class="highest-mark">
+                            Highest: {{ item.highest_mark|floatformat:2 }} / 110
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- STUDENT TABLE -->
+
+                {% if item.top_students %}
+
+                    <div class="table-wrapper">
+
+                        <table class="top-students-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student</th>
+                                    <th>Register Number</th>
+                                    <th>Total Mark</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for student_item in item.top_students %}
+
+                                    <tr>
+
+                                        <td>
+                                            <span
+                                                class="rank-badge first-rank"
+                                            >
+                                                🥇
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <div class="student-name">
+                                                {{ student_item.student.first_name }}
+                                                {% if student_item.student.last_name %}
+                                                    {{ student_item.student.last_name }}
+                                                {% endif %}
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <span class="register-number">
+                                                {{ student_item.student.register_number }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="mark-value">
+                                                {{ student_item.total_mark|floatformat:2 }}
+                                                / 110
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="no-data">
+                        No complete marks are available for this subject yet.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="empty-page">
+
+            <h3>No Subjects Assigned</h3>
+
+            <p>
+                No subjects are currently assigned to your faculty account.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+

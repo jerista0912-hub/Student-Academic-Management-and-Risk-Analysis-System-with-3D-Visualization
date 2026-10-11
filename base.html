@@ -1,0 +1,221 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            AI Digital Twin ERP
+        {% endblock %}
+    </title>
+
+
+    <!-- BOOTSTRAP -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- YOUR GLOBAL CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+
+            margin: 0;
+            padding: 0;
+
+            min-height: 100%;
+
+        }
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background: #f5f7fb;
+
+        }
+
+
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
+
+        .erp-main {
+
+            margin-left: 250px;
+
+            margin-top: 65px;
+
+            min-height: calc(100vh - 65px);
+
+            padding: 28px;
+
+            background: #f5f7fb;
+
+            overflow-x: hidden;
+
+        }
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        .erp-footer-wrapper {
+
+            margin-left: 250px;
+
+        }
+
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 991px) {
+
+            .erp-main {
+
+                margin-left: 0;
+
+                margin-top: 65px;
+
+                padding: 20px;
+
+            }
+
+
+            .erp-footer-wrapper {
+
+                margin-left: 0;
+
+            }
+
+        }
+
+    </style>
+
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    {% include "include/navbar.html" %}
+
+
+    <!-- ==========================================
+         SIDEBAR
+    ========================================== -->
+
+    {% include "include/sidebar.html" %}
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="erp-main">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <div class="erp-footer-wrapper">
+
+        {% include "include/footer.html" %}
+
+    </div>
+
+
+    <!-- BOOTSTRAP JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <script>
+        (() => {
+            const sidebar = document.querySelector("[data-mobile-sidebar]");
+            const toggle = document.querySelector("[data-mobile-menu-toggle]");
+            const close = document.querySelector("[data-mobile-menu-close]");
+            if (!sidebar || !toggle || !close) return;
+
+            const setMenuOpen = (isOpen) => {
+                sidebar.classList.toggle("is-open", isOpen);
+                close.classList.toggle("is-visible", isOpen);
+                toggle.setAttribute("aria-expanded", String(isOpen));
+            };
+
+            toggle.addEventListener("click", () => setMenuOpen(true));
+            close.addEventListener("click", () => setMenuOpen(false));
+            sidebar.querySelectorAll("a[href]").forEach((link) => {
+                link.addEventListener("click", () => setMenuOpen(false));
+            });
+        })();
+    </script>
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>

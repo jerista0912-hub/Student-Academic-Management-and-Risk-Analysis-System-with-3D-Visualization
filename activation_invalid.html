@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invalid activation link | Digital Twin ERP</title>
+</head>
+<body>
+    <main>
+        <h1>Activation link is invalid or expired</h1>
+        <p>Request a new activation link to continue.</p>
+        <p><a href="{% url 'request_activation' %}">Request a new link</a></p>
+    </main>
+</body>
+</html>

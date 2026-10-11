@@ -1,0 +1,133 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+   <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Day Order Calendar</h1>
+        <p class="text-muted mb-0">
+            Assign configured Day Orders to calendar dates.
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary"
+           href="{% url 'day_order_calendar_create' %}">
+            Add Date
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h5 mb-1">Generate Calendar</h2>
+
+        <p class="text-muted mb-3">
+            Generate Day Order dates automatically for a semester.
+            Existing calendar dates will be preserved.
+        </p>
+
+        <form method="post"
+              action="{% url 'day_order_calendar_generate' %}">
+            {% csrf_token %}
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="academic_year" class="form-label">
+                        Academic Year
+                    </label>
+
+                    <select
+                        id="academic_year"
+                        name="academic_year"
+                        class="form-select"
+                        required
+                    >
+                        <option value="">Select Academic Year</option>
+
+                        {% for year in academic_years %}
+                            <option value="{{ year.id }}">
+                                {{ year.year_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="semester" class="form-label">
+                        Semester
+                    </label>
+
+                    <select
+                        id="semester"
+                        name="semester"
+                        class="form-select"
+                        required
+                    >
+                        <option value="">Select Semester</option>
+
+                        {% for semester in semesters %}
+                            <option value="{{ semester.id }}">
+                                {{ semester }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="department" class="form-label">
+                        Department
+                    </label>
+
+                    <select
+                        id="department"
+                        name="department"
+                        class="form-select"
+                        required
+                    >
+                        <option value="">Select Department</option>
+
+                        {% for department in departments %}
+                            <option value="{{ department.id }}">
+                                {{ department.department_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <button
+                    type="submit"
+                    class="btn btn-success"
+                    onclick="return confirm('Generate the calendar for the selected semester? Existing calendar dates will not be changed.');"
+                >
+                    Generate Calendar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Date</th><th>Day Order</th><th>Department</th><th>Semester</th><th>Academic Year</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                {% for calendar_date in calendar_dates %}
+                    <tr>
+                        <td>{{ calendar_date.date|date:"d M Y" }}</td>
+                        <td class="fw-semibold">{{ calendar_date.day_order.display_name }}</td>
+                        <td>{{ calendar_date.department }}</td>
+                        <td>{{ calendar_date.semester }}</td>
+                        <td>{{ calendar_date.academic_year }}</td>
+                        <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'day_order_calendar_edit' calendar_date.id %}">Edit</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'day_order_calendar_delete' calendar_date.id %}">Delete</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6" class="text-center text-muted py-5">No Day Order dates configured.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

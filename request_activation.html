@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activate account | Digital Twin ERP</title>
+</head>
+<body>
+    <main>
+        <h1>Activate your account</h1>
+        <p>Enter the email address registered with your student account. If it is eligible, an activation link will be sent.</p>
+        <form method="post">
+            {% csrf_token %}
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <button type="submit">Send activation link</button>
+        </form>
+        <p><a href="{% url 'login' %}">Return to sign in</a></p>
+    </main>
+</body>
+</html>

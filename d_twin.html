@@ -1,0 +1,1204 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Digital Twin | AI Digital Twin ERP{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================================
+   DIGITAL TWIN PAGE
+   ========================================================= */
+
+.twin-page {
+    --ink: #183247;
+    --muted: #71808e;
+    --line: #e3eaf0;
+    --soft: #f6f9fb;
+    --primary: #315f86;
+    --primary-light: #eaf2f8;
+    --success: #2f9e83;
+    --warning: #d99438;
+    --danger: #c95d68;
+    --purple: #7667c7;
+
+    padding: 10px 0 35px;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.twin-hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f8fbfd, #ffffff);
+}
+
+.twin-hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -70px;
+    top: -70px;
+    border-radius: 50%;
+    background: rgba(49, 95, 134, .06);
+}
+
+.twin-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.twin-eyebrow {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+.twin-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.65rem;
+    font-weight: 800;
+}
+
+.twin-subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.twin-panel {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    overflow: hidden;
+    height: 100%;
+}
+
+.twin-panel-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    background: #fbfcfd;
+}
+
+.twin-panel-header h5 {
+    margin: 0;
+    color: var(--ink);
+    font-size: .92rem;
+    font-weight: 800;
+}
+
+.twin-panel-header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: .76rem;
+}
+
+.twin-panel-body {
+    padding: 18px;
+}
+
+
+/* =========================================================
+   STUDENT INFO
+   ========================================================= */
+
+.student-name {
+    color: var(--ink);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.student-academic-info {
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+
+/* =========================================================
+   STATE BADGE
+   ========================================================= */
+
+.state-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.state-excellent {
+    color: #20755f;
+    background: #e7f6f0;
+}
+
+.state-good {
+    color: #315f86;
+    background: #eaf2f8;
+}
+
+.state-average {
+    color: #927020;
+    background: #fff5dc;
+}
+
+.state-needs_attention {
+    color: #a86a25;
+    background: #fff0dd;
+}
+
+.state-at_risk {
+    color: #a83f4c;
+    background: #fdecef;
+}
+
+.state-insufficient_data {
+    color: #687682;
+    background: #eef2f4;
+}
+
+
+/* =========================================================
+   3D VIEWER
+   ========================================================= */
+
+.twin-3d-viewer {
+    position: relative;
+    min-height: 390px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, #eef5f9 0%, #f8fafb 45%, #edf2f5 100%);
+    border: 1px solid var(--line);
+}
+
+.twin-viewer-status {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.88);
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PERFORMANCE RING
+   ========================================================= */
+
+.performance-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0 18px;
+}
+
+.performance-ring {
+    --score: 0%;
+
+    width: 168px;
+    height: 168px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            var(--success) var(--score),
+            #e6edf2 0
+        );
+
+    box-shadow:
+        0 8px 25px rgba(24, 50, 71, .10);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.performance-ring::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.performance-ring-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.performance-ring-value {
+    display: block;
+    color: var(--ink);
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.performance-ring-percent {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.performance-ring-label {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.performance-ring:hover {
+    transform: scale(1.045);
+    box-shadow:
+        0 12px 30px rgba(24, 50, 71, .16);
+}
+
+
+/* =========================================================
+   ATTENDANCE RING
+   ========================================================= */
+
+.attendance-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 8px;
+}
+
+.attendance-ring {
+    --attendance: 0;
+
+    width: 118px;
+    height: 118px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            var(--primary) calc(var(--attendance) * 1%),
+            #e6edf2 0
+        );
+
+    box-shadow:
+        0 7px 20px rgba(49, 95, 134, .13);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.attendance-ring::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.attendance-ring-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.attendance-ring-value {
+    display: block;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.attendance-ring-label {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: .56rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.attendance-ring:hover {
+    transform: scale(1.07);
+    box-shadow:
+        0 11px 26px rgba(49, 95, 134, .18);
+}
+
+
+/* =========================================================
+   METRICS
+   ========================================================= */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    min-height: 105px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fbfcfd;
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.metric:hover {
+    transform: translateY(-2px);
+    border-color: #cfdbe4;
+    box-shadow: 0 6px 18px rgba(24, 50, 71, .07);
+}
+
+.metric .label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.metric .value {
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   AI DETAILS
+   ========================================================= */
+
+.ai-detail-list {
+    display: grid;
+    gap: 10px;
+}
+
+.ai-detail-item {
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fbfcfd;
+}
+
+.ai-detail-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: .66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.ai-detail-value {
+    color: var(--ink);
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   LOWER INFORMATION PANELS
+   ========================================================= */
+
+.info-card {
+    height: 100%;
+    padding: 17px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #fff;
+}
+
+.info-card h6 {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-size: .82rem;
+    font-weight: 800;
+}
+
+.info-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .77rem;
+    line-height: 1.65;
+}
+
+.info-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: .77rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.twin-empty {
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+}
+
+.twin-empty-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 1.45rem;
+}
+
+.twin-empty h5 {
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.twin-empty p {
+    max-width: 520px;
+    margin: 7px auto 0;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .twin-hero {
+        padding: 20px;
+    }
+
+    .twin-title {
+        font-size: 1.35rem;
+    }
+
+    .twin-3d-viewer {
+        min-height: 310px;
+    }
+
+    .performance-ring {
+        width: 145px;
+        height: 145px;
+    }
+
+    .performance-ring-value {
+        font-size: 1.5rem;
+    }
+
+    .attendance-ring {
+        width: 105px;
+        height: 105px;
+    }
+
+    .metrics-grid {
+        gap: 9px;
+    }
+
+    .metric {
+        padding: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .performance-ring,
+    .attendance-ring,
+    .metric {
+        transition: none;
+    }
+}
+</style>
+
+
+<div class="container-fluid twin-page">
+
+    {% if not analysis %}
+
+        <!-- =====================================================
+             NO ANALYSIS
+             ===================================================== -->
+
+        <div class="twin-empty">
+
+            <div class="twin-empty-icon">
+                <i class="bi bi-robot"></i>
+            </div>
+
+            <h5>Digital Twin Not Available</h5>
+
+            <p>
+                Your academic data is not sufficient to generate
+                the Digital Twin analysis at the moment.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <!-- =====================================================
+             HERO
+             ===================================================== -->
+
+        <div class="twin-hero">
+
+            <div class="twin-hero-content">
+
+                <p class="twin-eyebrow">
+                    AI Digital Twin
+                </p>
+
+                <h1 class="twin-title">
+                    My Digital Twin
+                </h1>
+
+                <p class="twin-subtitle">
+                    AI-powered academic performance analysis and
+                    student progress visualization.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TOP SECTION
+             ===================================================== -->
+
+        <div class="row g-4">
+
+            <!-- STUDENT / 3D TWIN -->
+
+            <div class="col-lg-7">
+
+                <div class="twin-panel">
+
+                    <div class="twin-panel-header">
+
+                        <h5>
+                            <i class="bi bi-person-bounding-box me-1"></i>
+                            Digital Twin Visualization
+                        </h5>
+
+                        <p>
+                            Interactive representation of your current
+                            academic state.
+                        </p>
+
+                    </div>
+
+                    <div class="twin-panel-body">
+
+                        <div class="mb-3">
+
+                            <div class="student-name">
+                                {{ student.full_name }}
+                            </div>
+
+                            <div class="student-academic-info">
+                                Academic Year:
+                                {{ analysis.student_semester.academic_year.year_name }}
+                                &nbsp; • &nbsp;
+                                Semester:
+                                {{ analysis.student_semester.semester.semester_number }}
+                            </div>
+
+                            <span class="state-badge state-{{ analysis.state|lower }}">
+                                <i class="bi bi-activity"></i>
+                                {{ avatar_state_label }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- 3D VIEWER -->
+
+                        <div
+                            class="twin-3d-viewer"
+                            data-digital-twin-viewer
+                            data-model="{{ avatar_model }}"
+                            data-state="{{ avatar_state }}"
+                            aria-label="Interactive 3D Digital Twin"
+                        >
+
+                            <div
+                                class="twin-viewer-status"
+                                data-viewer-status
+                            >
+                                Preparing 3D Digital Twin...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFORMANCE / METRICS -->
+
+            <div class="col-lg-5">
+
+                <div class="twin-panel">
+
+                    <div class="twin-panel-header">
+
+                        <h5>
+                            <i class="bi bi-graph-up-arrow me-1"></i>
+                            Academic Performance
+                        </h5>
+
+                        <p>
+                            Overall performance calculated from
+                            the available academic indicators.
+                        </p>
+
+                    </div>
+
+                    <div class="twin-panel-body">
+
+                        <!-- =================================================
+                             ACADEMIC PERFORMANCE INTERACTIVE RING
+                             ================================================= -->
+
+                        <div class="performance-section">
+
+                            <div
+                                class="performance-ring"
+                                data-performance-ring
+                                style="--score: {{ analysis.metrics.overall_score|default:0 }}%;"
+                                title="Overall Academic Performance"
+                            >
+
+                                <div class="performance-ring-content">
+
+                                    <span class="performance-ring-value">
+                                        {% if analysis.metrics.overall_score != None %}
+                                            {{ analysis.metrics.overall_score }}
+                                        {% else %}
+                                            --
+                                        {% endif %}
+                                    </span>
+
+                                    {% if analysis.metrics.overall_score != None %}
+                                        <span class="performance-ring-percent">
+                                            %
+                                        </span>
+                                    {% endif %}
+
+                                    <span class="performance-ring-label">
+                                        Performance
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             OTHER METRICS
+                             ================================================= -->
+
+                        <div class="metrics-grid">
+
+                            <!-- ATTENDANCE -->
+
+                            <div class="metric">
+
+                                <span class="label">
+                                    Attendance
+                                </span>
+
+                                {% if analysis.metrics.attendance_percentage != None %}
+
+                                    <div class="attendance-section">
+
+                                        <div
+                                            class="attendance-ring"
+                                            data-attendance-ring
+                                            style="--attendance: {{ analysis.metrics.attendance_percentage }};"
+                                            title="Attendance Percentage"
+                                        >
+
+                                            <div class="attendance-ring-content">
+
+                                                <span class="attendance-ring-value">
+                                                    {{ analysis.metrics.attendance_percentage }}%
+                                                </span>
+
+                                                <span class="attendance-ring-label">
+                                                    Attendance
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="text-muted small mt-3">
+                                        --
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- INTERNAL -->
+
+                            <div class="metric">
+
+                                <span class="label">
+                                    Internal
+                                </span>
+
+                                <span class="value">
+
+                                    {% if analysis.metrics.internal_percentage != None %}
+                                        {{ analysis.metrics.internal_percentage }}%
+                                    {% else %}
+                                        --
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- EXTERNAL -->
+
+                            <div class="metric">
+
+                                <span class="label">
+                                    External
+                                </span>
+
+                                <span class="value">
+
+                                    {% if analysis.metrics.external_percentage != None %}
+                                        {{ analysis.metrics.external_percentage }}%
+                                    {% else %}
+                                        --
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- QUIZ -->
+
+                            
+
+
+                            <!-- GPA -->
+
+                            <div class="metric">
+
+                                <span class="label">
+                                    GPA
+                                </span>
+
+                                <span class="value">
+
+                                    {% if analysis.metrics.gpa != None %}
+                                        {{ analysis.metrics.gpa }}
+                                    {% else %}
+                                        --
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- CGPA -->
+
+                            
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             AI ANALYSIS
+             ===================================================== -->
+
+        <div class="row g-4 mt-1">
+
+            <div class="col-lg-6">
+
+                <div class="twin-panel">
+
+                    <div class="twin-panel-header">
+
+                        <h5>
+                            <i class="bi bi-cpu me-1"></i>
+                            AI Analysis
+                        </h5>
+
+                        <p>
+                            Insights generated from your academic
+                            performance data.
+                        </p>
+
+                    </div>
+
+                    <div class="twin-panel-body">
+
+                        <div class="ai-detail-list">
+
+                            <div class="ai-detail-item">
+
+                                <span class="ai-detail-label">
+                                    Current State
+                                </span>
+
+                                <div class="ai-detail-value">
+                                    {{ avatar_state_label }}
+                                </div>
+
+                            </div>
+
+
+                            {% if analysis.strengths %}
+
+                                <div class="ai-detail-item">
+
+                                    <span class="ai-detail-label">
+                                        Strengths
+                                    </span>
+
+                                    <div class="ai-detail-value">
+                                        {{ analysis.strengths }}
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if analysis.weaknesses %}
+
+                                <div class="ai-detail-item">
+
+                                    <span class="ai-detail-label">
+                                        Areas to Improve
+                                    </span>
+
+                                    <div class="ai-detail-value">
+                                        {{ analysis.weaknesses }}
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if analysis.recommendations %}
+
+                                <div class="ai-detail-item">
+
+                                    <span class="ai-detail-label">
+                                        AI Recommendation
+                                    </span>
+
+                                    <div class="ai-detail-value">
+                                        {{ analysis.recommendations }}
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="twin-panel">
+
+                    <div class="twin-panel-header">
+
+                        <h5>
+                            <i class="bi bi-lightbulb me-1"></i>
+                            Digital Twin Insight
+                        </h5>
+
+                        <p>
+                            Understand what your academic state
+                            represents.
+                        </p>
+
+                    </div>
+
+                    <div class="twin-panel-body">
+
+                        <div class="info-card">
+
+                            <h6>
+                                AI-powered academic representation
+                            </h6>
+
+                            <p>
+                                Your Digital Twin combines academic
+                                indicators such as attendance, internal
+                                performance, external performance, quiz
+                                performance and GPA to represent your
+                                current academic condition.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ADDITIONAL INFORMATION
+             ===================================================== -->
+
+        <div class="row g-4 mt-1">
+
+            <div class="col-md-6">
+
+                <div class="info-card">
+
+                    <h6>
+                        <i class="bi bi-bar-chart-line me-1"></i>
+                        Performance Indicators
+                    </h6>
+
+                    <ul>
+
+                        <li>
+                            Attendance Percentage
+                        </li>
+
+                        <li>
+                            Internal Assessment Performance
+                        </li>
+
+                        <li>
+                            External Examination Performance
+                        </li>
+
+                        <li>
+                            Quiz Performance
+                        </li>
+
+                        <li>
+                            GPA / CGPA
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="info-card">
+
+                    <h6>
+                        <i class="bi bi-stars me-1"></i>
+                        AI Digital Twin
+                    </h6>
+
+                    <p>
+                        The Digital Twin provides a visual representation
+                        of the student's academic state and helps identify
+                        performance trends, strengths, areas requiring
+                        improvement and possible academic risk.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =========================================================
+     INTERACTIVE RING SCRIPT
+     ========================================================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =========================================================
+       ACADEMIC PERFORMANCE RING
+       ========================================================= */
+
+    const performanceRing =
+        document.querySelector("[data-performance-ring]");
+
+    if (performanceRing) {
+
+        const target =
+            parseFloat(
+                getComputedStyle(performanceRing)
+                    .getPropertyValue("--score")
+            ) || 0;
+
+        performanceRing.style.setProperty("--score", "0%");
+
+        requestAnimationFrame(function () {
+
+            performanceRing.style.transition =
+                "transform .3s ease, box-shadow .3s ease, background 1.2s ease";
+
+            performanceRing.style.setProperty(
+                "--score",
+                Math.max(0, Math.min(100, target)) + "%"
+            );
+
+        });
+    }
+
+
+    /* =========================================================
+       ATTENDANCE RING
+       ========================================================= */
+
+    const attendanceRing =
+        document.querySelector("[data-attendance-ring]");
+
+    if (attendanceRing) {
+
+        const target =
+            parseFloat(
+                attendanceRing
+                    .style
+                    .getPropertyValue("--attendance")
+            ) || 0;
+
+        const safeTarget =
+            Math.max(0, Math.min(100, target));
+
+        attendanceRing.style.setProperty(
+            "--attendance",
+            "0"
+        );
+
+        requestAnimationFrame(function () {
+
+            attendanceRing.style.transition =
+                "transform .3s ease, box-shadow .3s ease, background 1.2s ease";
+
+            attendanceRing.style.setProperty(
+                "--attendance",
+                safeTarget
+            );
+
+        });
+    }
+
+});
+</script>
+
+
+<!-- =========================================================
+     THREE.JS DIGITAL TWIN VIEWER
+     ========================================================= -->
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+}
+</script>
+</script>
+
+<script
+    type="module"
+    src="{% static 'js/digital_twin_viewer.js' %}">
+</script>
+
+{% endblock %}

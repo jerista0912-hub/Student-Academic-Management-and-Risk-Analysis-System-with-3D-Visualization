@@ -1,0 +1,3990 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Student Dashboard | AI Digital Twin ERP
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* ============================================================
+   GLOBAL DASHBOARD
+============================================================ */
+
+.student-dashboard {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   WELCOME HERO
+============================================================ */
+
+.dashboard-header {
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 24px;
+    padding: 30px 32px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #182848 0%,
+            #263b73 48%,
+            #4b6cb7 100%
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 30px rgba(24, 40, 72, 0.16);
+}
+/* ============================================================
+   EXTERNAL MARKS CARD
+============================================================ */
+
+.external-marks-card {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+
+    border: 1px solid #e8ebf2;
+
+    font: inherit;
+    color: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.external-marks-card:hover {
+    transform: translateY(-2px);
+}
+
+.external-marks-card:focus-visible {
+    outline: 3px solid rgba(62, 105, 198, 0.22);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   PROFESSIONAL ATTENDANCE CARD
+   ========================================= */
+
+.attendance-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.attendance-card::after {
+    content: "";
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: -35px;
+    bottom: -35px;
+
+    border-radius: 50%;
+
+    background: rgba(37, 99, 235, 0.05);
+
+    pointer-events: none;
+}
+
+/* ============================================================
+   LIVE SEMESTER ATTENDANCE
+============================================================ */
+
+.attendance-live-progress {
+    margin-top: 16px;
+    padding-top: 14px;
+
+    border-top: 1px solid #edf0f5;
+}
+
+.attendance-live-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 7px;
+}
+
+.attendance-live-header span {
+    color: #8a92a1;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.attendance-live-header strong {
+    color: #354056;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.attendance-live-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #edf0f5;
+}
+
+.attendance-live-fill {
+    height: 100%;
+
+    min-width: 0;
+
+    border-radius: 999px;
+
+    transition: width 0.6s ease;
+}
+
+
+/* ============================================================
+   LIVE ATTENDANCE STATUS COLORS
+============================================================ */
+
+.attendance-live-good {
+    background: #24945d;
+}
+
+.attendance-live-warning {
+    background: #d47a2c;
+}
+
+.attendance-live-critical {
+    background: #c94b47;
+}
+
+
+/* ============================================================
+   ATTENDANCE COUNT
+============================================================ */
+
+.attendance-live-count {
+    margin-top: 6px;
+
+    color: #8b93a2;
+
+    font-size: 9px;
+}
+
+
+/* ============================================================
+   ATTENDANCE STATUS
+============================================================ */
+
+.attendance-live-status {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 7px;
+
+    color: #687286;
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.live-status-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #aab1bd;
+}
+
+.live-status-dot.good {
+    background: #24945d;
+}
+
+.live-status-dot.warning {
+    background: #d47a2c;
+}
+
+.live-status-dot.critical {
+    background: #c94b47;
+}
+
+
+/* ============================================================
+   ATTENDANCE WARNING
+============================================================ */
+
+.attendance-warning-box {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    margin-top: 12px;
+    padding: 10px;
+
+    border: 1px solid #f0d7bd;
+    border-radius: 9px;
+
+    background: #fff8f1;
+}
+
+.attendance-warning-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    border-radius: 7px;
+
+    background: #fbe8d5;
+
+    color: #c66d24;
+
+    font-size: 11px;
+}
+
+.attendance-warning-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.attendance-warning-content strong {
+    color: #9d5b22;
+
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.attendance-warning-content span {
+    color: #866f5c;
+
+    font-size: 8.5px;
+
+    line-height: 1.45;
+}
+
+
+/* ============================================================
+   NO ATTENDANCE DATA
+============================================================ */
+
+.attendance-live-empty {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 15px;
+    padding-top: 13px;
+
+    border-top: 1px solid #edf0f5;
+
+    color: #8b93a2;
+
+    font-size: 9px;
+}
+/* Attendance Icon */
+
+.attendance-icon {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.attendance-card:hover .attendance-icon {
+    transform: translateY(-2px);
+}
+
+
+/* Attendance Status */
+
+.attendance-present {
+    color: #24945d;
+}
+
+.attendance-absent {
+    color: #c94b47;
+}
+
+
+/* Action Area */
+
+.attendance-action {
+    margin-top: 20px;
+    padding-top: 14px;
+
+    border-top: 1px solid #edf0f3;
+}
+
+
+/* View Attendance Button */
+
+.attendance-check-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 11px 13px;
+
+    border-radius: 9px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    color: #334155;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.attendance-check-btn i {
+    font-size: 11px;
+
+    transition: transform 0.2s ease;
+}
+
+.attendance-check-btn:hover {
+    background: #f1f5f9;
+
+    border-color: #cbd5e1;
+
+    color: #1e293b;
+
+    text-decoration: none;
+
+    transform: translateY(-1px);
+}
+
+.attendance-check-btn:hover i {
+    transform: translateX(3px);
+}
+/* ============================================================
+   EXTERNAL MARKS MODAL
+============================================================ */
+
+.external-marks-modal .modal-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.external-marks-modal .modal-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.external-modal-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #3e69c6;
+    margin-bottom: 4px;
+}
+
+.external-modal-subtitle {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #727b8c;
+}
+
+.external-marks-modal .modal-body {
+    padding: 20px;
+}
+
+.external-mark-subject-card {
+    padding: 16px;
+    margin-bottom: 14px;
+
+    border: 1px solid #e4e8f0;
+    border-radius: 14px;
+
+    background: #ffffff;
+}
+
+.external-mark-subject-card:last-child {
+    margin-bottom: 0;
+}
+
+.external-mark-subject-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 14px;
+}
+
+.external-mark-subject-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #263754;
+}
+
+.external-mark-subject-code {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #7c8494;
+}
+
+.external-mark-total {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.external-mark-total span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #3e69c6;
+}
+
+.external-mark-total small {
+    color: #737c8c;
+}
+
+.external-mark-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.external-mark-grid > div {
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: #f5f7fb;
+}
+
+.external-mark-grid span {
+    display: block;
+
+    font-size: 10px;
+    color: #788194;
+
+    margin-bottom: 4px;
+}
+
+.external-mark-grid strong {
+    font-size: 14px;
+    color: #263754;
+}
+
+.external-mark-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 12px;
+    padding-top: 12px;
+
+    border-top: 1px solid #e5e8ef;
+
+    font-size: 12px;
+    color: #596477;
+}
+
+.external-mark-footer strong {
+    color: #263754;
+}
+
+@media (max-width: 768px) {
+
+    .external-mark-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .external-mark-footer {
+        flex-direction: column;
+    }
+
+}
+
+.dashboard-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -70px;
+    top: -90px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.08);
+}
+
+
+.dashboard-header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: 130px;
+    bottom: -85px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.06);
+}
+
+
+.dashboard-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.internal-marks-card {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    border: 1px solid #e8ebf2;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.internal-marks-card:hover {
+    transform: translateY(-2px);
+}
+
+.internal-marks-card:focus-visible {
+    outline: 3px solid rgba(47, 158, 131, 0.25);
+    outline-offset: 3px;
+}
+
+.summary-status {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #52736b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* INTERNAL MARKS MODAL */
+
+.internal-marks-modal .modal-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.internal-marks-modal .modal-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #e8ecea;
+}
+
+.internal-modal-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2f9e83;
+    margin-bottom: 4px;
+}
+
+.internal-modal-subtitle {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6b7c78;
+}
+
+.internal-marks-modal .modal-body {
+    padding: 20px;
+}
+
+.internal-mark-subject-card {
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid #e5ece9;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.internal-mark-subject-card:last-child {
+    margin-bottom: 0;
+}
+
+.internal-mark-subject-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.internal-mark-subject-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #183a34;
+}
+
+.internal-mark-subject-code {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #74837f;
+}
+
+.internal-mark-total {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.internal-mark-total span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2f9e83;
+}
+
+.internal-mark-total small {
+    color: #6b7c78;
+}
+
+.internal-mark-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.internal-mark-grid > div {
+    padding: 10px;
+    border-radius: 10px;
+    background: #f7faf9;
+}
+
+.internal-mark-grid span {
+    display: block;
+    font-size: 10px;
+    color: #74837f;
+    margin-bottom: 4px;
+}
+
+.internal-mark-grid strong {
+    font-size: 13px;
+    color: #243d38;
+}
+
+.internal-mark-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5ece9;
+    font-size: 12px;
+    color: #526761;
+}
+
+.internal-mark-footer strong {
+    color: #183a34;
+}
+
+@media (max-width: 768px) {
+
+    .internal-mark-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .internal-mark-footer {
+        flex-direction: column;
+    }
+
+}
+.dashboard-welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 8px;
+
+    color: rgba(255,255,255,0.70);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.4px;
+}
+
+
+.dashboard-welcome-label i {
+    color: #f5c76b;
+}
+
+
+.dashboard-header h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    letter-spacing: -0.5px;
+}
+
+
+.dashboard-header p {
+    margin: 7px 0 0;
+
+    color: rgba(255,255,255,0.72);
+
+    font-size: 13px;
+}
+
+
+.student-current-info {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 21px;
+}
+
+
+.info-badge {
+    padding: 8px 12px;
+
+    border: 1px solid rgba(255,255,255,0.14);
+
+    border-radius: 9px;
+
+    background: rgba(255,255,255,0.09);
+
+    backdrop-filter: blur(8px);
+
+    color: rgba(255,255,255,0.70);
+
+    font-size: 11px;
+}
+
+
+.info-badge strong {
+    margin-left: 3px;
+
+    color: #ffffff;
+
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   SUMMARY CARDS
+============================================================ */
+
+.summary-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 218px;
+
+    padding: 21px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e8ebf2;
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 5px 20px rgba(31, 45, 75, 0.055);
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.dashboard-summary-grid > [class*="col-"] {
+    display: flex;
+}
+
+.dashboard-summary-grid .summary-card {
+    width: 100%;
+    height: 100%;
+    flex: 1 1 auto;
+}
+
+
+.summary-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 13px 30px rgba(31, 45, 75, 0.10);
+}
+
+
+.summary-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    right: -50px;
+    bottom: -55px;
+
+    border-radius: 50%;
+
+    background: rgba(75,108,183,0.035);
+}
+
+
+.summary-card-top {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+}
+
+
+.summary-title {
+    color: #737b8d;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+
+.summary-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+}
+
+
+/* ============================================================
+   CARD COLORS
+============================================================ */
+
+.summary-card:nth-child(1) .summary-icon {
+    background: #eaf8f1;
+    color: #24945d;
+}
+
+
+.summary-card:nth-child(2) .summary-icon {
+    background: #edf3ff;
+    color: #3e69c6;
+}
+
+
+.summary-card:nth-child(3) .summary-icon {
+    background: #f4efff;
+    color: #7654c8;
+}
+
+
+.summary-card:nth-child(4) .summary-icon {
+    background: #fff2e8;
+    color: #d47a2c;
+}
+
+
+/* ============================================================
+   CARD CONTENT
+============================================================ */
+
+.summary-main {
+    position: relative;
+    z-index: 2;
+
+    color: #20283a;
+
+    font-size: 22px;
+    font-weight: 650;
+
+    line-height: 1.3;
+}
+
+
+.summary-sub {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 6px;
+
+    color: #8991a1;
+
+    font-size: 11px;
+
+    line-height: 1.65;
+}
+
+
+.summary-sub strong {
+    color: #374055;
+}
+
+
+.summary-status {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 12px;
+
+    color: #697184;
+
+    font-size: 10px;
+}
+
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #a8afbc;
+}
+
+
+.status-dot.present {
+    background: #35a66c;
+
+    box-shadow:
+        0 0 0 4px rgba(53,166,108,0.10);
+}
+
+
+.status-dot.absent {
+    background: #dc5b5b;
+
+    box-shadow:
+        0 0 0 4px rgba(220,91,91,0.10);
+}
+
+
+.status-dot.warning {
+    background: #dda331;
+
+    box-shadow:
+        0 0 0 4px rgba(221,163,49,0.10);
+}
+
+
+/* ============================================================
+   INTERNAL MARKS
+============================================================ */
+
+.internal-mark-item {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 7px 0;
+
+    border-bottom:
+        1px solid #f0f2f6;
+}
+
+
+.internal-mark-item:last-child {
+    border-bottom: none;
+}
+
+
+.internal-mark-label {
+    color: #747d8e;
+
+    font-size: 11px;
+}
+
+
+.internal-mark-value {
+    min-width: 36px;
+
+    padding: 3px 7px;
+
+    border-radius: 6px;
+
+    background: #edf3ff;
+
+    color: #3e69c6;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   DIGITAL TWIN
+============================================================ */
+
+.twin-card {
+    cursor: pointer;
+}
+
+
+.twin-card .summary-icon {
+    background: linear-gradient(
+        135deg,
+        #f2edff,
+        #e9e4ff
+    );
+
+    color: #7058cf;
+}
+
+
+.twin-card .summary-main {
+    color: #6650c1;
+}
+
+.twin-card .twin-card-viewer {
+    min-height: 145px;
+    margin: 0 -4px 12px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f2f8f6;
+}
+
+.twin-card .twin-card-viewer canvas {
+    display: block;
+    width: 100%;
+    height: 145px;
+}
+
+.digital-twin-section {
+    margin: 28px 0;
+    padding: 24px;
+    border: 1px solid rgba(103, 126, 180, .28);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #101a33, #17284b 58%, #123c4b);
+    color: #fff;
+    box-shadow: 0 18px 45px rgba(14, 29, 60, .2);
+}
+
+.digital-twin-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.digital-twin-heading h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.digital-twin-kicker {
+    margin-bottom: 6px;
+    color: #78dfca;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.digital-twin-heading p {
+    margin: 7px 0 0;
+    color: rgba(255,255,255,.68);
+    font-size: 12px;
+}
+
+.digital-twin-state {
+    padding: 8px 12px;
+    border: 1px solid rgba(120,223,202,.35);
+    border-radius: 999px;
+    background: rgba(120,223,202,.12);
+    color: #9af0db;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.digital-twin-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+    gap: 18px;
+}
+
+.digital-twin-visual,
+.digital-twin-insight {
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 15px;
+    background: rgba(255,255,255,.07);
+}
+
+.digital-twin-visual { padding: 10px; }
+.digital-twin-visual .twin-3d-viewer { min-height: 340px; background: radial-gradient(circle at 50% 25%, #22566a, #101a33 72%); }
+.digital-twin-visual .twin-3d-viewer canvas { height: 340px; }
+.digital-twin-insight { padding: 18px; }
+.digital-twin-insight h4 { margin: 0 0 14px; font-size: 13px; }
+.twin-metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.twin-metric { padding: 11px; border-radius: 10px; background: rgba(0,0,0,.18); }
+.twin-metric-label { display: block; color: rgba(255,255,255,.58); font-size: 9px; letter-spacing: .7px; text-transform: uppercase; }
+.twin-metric-value { display: block; margin-top: 4px; color: #fff; font-size: 17px; font-weight: 800; }
+.twin-recommendation { margin-top: 14px; padding: 12px; border-left: 3px solid #78dfca; background: rgba(120,223,202,.08); color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.6; }
+.twin-animation-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.twin-animation-control { padding: 6px 9px; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; background: transparent; color: rgba(255,255,255,.68); font-size: 10px; font-weight: 700; }
+.twin-animation-control.is-active { border-color: #78dfca; background: rgba(120,223,202,.16); color: #9af0db; }
+.internal-publication-card { border: 1px solid rgba(47,158,131,.24); border-radius: 14px; background: #f2fbf7; overflow: hidden; }
+.internal-publication-trigger { width: 100%; display: flex; align-items: center; gap: 13px; padding: 16px 18px; border: 0; background: transparent; text-align: left; color: #153b35; }
+.internal-publication-trigger:hover { background: #e8f7f0; }
+.internal-publication-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 10px; background: #2f9e83; color: #fff; }
+.internal-publication-copy { min-width: 0; flex: 1; }
+.internal-publication-copy strong, .internal-publication-copy small { display: block; }
+.internal-publication-copy small { margin-top: 3px; color: #52736b; font-size: 11px; }
+.internal-publication-arrow { color: #2f9e83; }
+.internal-mark-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e5ece9; }
+.internal-mark-row:last-child { border-bottom: 0; }
+.internal-mark-row strong, .internal-mark-row small { display: block; }
+.internal-mark-row small { margin-top: 3px; color: #6b7c78; font-size: 11px; }
+.internal-analysis-summary { padding: 12px; border-radius: 10px; background: #f2fbf7; color: #31534b; font-size: 12px; }
+
+@media (max-width: 767px) {
+    .digital-twin-section { padding: 16px; }
+    .digital-twin-heading { flex-direction: column; }
+    .digital-twin-grid { grid-template-columns: 1fr; }
+    .digital-twin-visual .twin-3d-viewer { min-height: 280px; }
+    .digital-twin-visual .twin-3d-viewer canvas { height: 280px; }
+}
+
+.twin-card .twin-card-viewer .twin-viewer-status {
+    padding: 6px;
+    font-size: 9px;
+}
+
+
+.twin-view-btn {
+    position: relative;
+    z-index: 3;
+
+    display: inline-flex;
+    align-items: center;
+
+    margin-top: 17px;
+
+    padding: 8px 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6555c7,
+            #806ee0
+        );
+
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    box-shadow:
+        0 5px 13px rgba(101,85,199,0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.twin-view-btn:hover {
+    transform: translateY(-1px);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 8px 17px rgba(101,85,199,0.28);
+}
+
+
+/* ============================================================
+   SECTION
+============================================================ */
+
+.erp-section {
+    margin-top: 24px;
+
+    padding: 23px;
+
+    background: #ffffff;
+
+    border: 1px solid #e8ebf2;
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 5px 20px rgba(31,45,75,0.045);
+}
+
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.section-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+
+.section-heading-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #edf3ff;
+
+    color: #4b6cb7;
+
+    font-size: 14px;
+}
+
+
+.section-header h5 {
+    margin: 0;
+
+    color: #252c3c;
+
+    font-size: 15px;
+    font-weight: 650;
+}
+
+
+.section-header span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #9098a8;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border:
+        1px solid #edf0f5;
+
+    border-radius: 12px;
+}
+
+
+.subject-table {
+    width: 100%;
+
+    min-width: 850px;
+
+    border-collapse: collapse;
+}
+
+
+.subject-table th {
+    padding: 12px 13px;
+
+    background: #f7f9fc;
+
+    border-bottom:
+        1px solid #e8ebf1;
+
+    color: #7b8495;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    text-align: left;
+
+    text-transform: uppercase;
+}
+
+
+.subject-table td {
+    padding: 14px 13px;
+
+    border-bottom:
+        1px solid #f0f2f6;
+
+    color: #50596a;
+
+    font-size: 11px;
+}
+
+
+.subject-table tbody tr {
+    transition: background 0.18s ease;
+}
+
+
+.subject-table tbody tr:hover {
+    background: #fafbfe;
+}
+
+
+.subject-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.subject-name {
+    color: #2b3447;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.subject-code {
+    margin-top: 3px;
+
+    color: #a0a7b4;
+
+    font-size: 9px;
+}
+
+
+.mark-value {
+    color: #354056;
+
+    font-weight: 650;
+}
+
+
+.mark-not-entered {
+    color: #a0a7b4;
+
+    font-size: 10px;
+    font-style: italic;
+}
+
+
+/* ============================================================
+   STATUS BADGES
+============================================================ */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+.status-pass {
+    background: #eaf8f1;
+
+    color: #258a58;
+}
+
+
+.status-fail {
+    background: #fff0ef;
+
+    color: #c94b47;
+}
+
+
+.status-pending {
+    background: #f2f4f7;
+
+    color: #7c8491;
+}
+
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.empty-state {
+    padding: 43px 20px;
+
+    border:
+        1px dashed #dfe4ec;
+
+    border-radius: 12px;
+
+    background: #fafbfc;
+
+    color: #8d95a4;
+
+    text-align: center;
+}
+
+
+.empty-state i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 13px;
+
+    border-radius: 14px;
+
+    background: #edf3ff;
+
+    color: #7189bd;
+
+    font-size: 19px;
+}
+
+
+.empty-state p {
+    margin: 0;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   CHART
+============================================================ */
+
+.chart-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    height: 340px;
+
+    padding: 10px 5px;
+}
+
+
+/* ============================================================
+   DIGITAL TWIN MODAL
+============================================================ */
+
+.twin-modal .modal-content {
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 70px rgba(20,30,55,0.20);
+}
+
+
+.twin-modal .modal-header {
+    padding: 19px 23px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #182848,
+            #4b6cb7
+        );
+
+    border-bottom: none;
+}
+
+
+.twin-modal .modal-title {
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+.twin-modal .btn-close {
+    filter: brightness(0) invert(1);
+
+    opacity: 0.8;
+}
+
+
+.twin-modal .modal-body {
+    padding: 25px;
+
+    background: #f7f9fc;
+}
+
+
+.twin-avatar-box {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    padding: 10px 0 24px;
+    background: radial-gradient(circle, #e9f7f3 0, #f7f9fc 68%);
+    border-radius: 14px;
+}
+
+.twin-3d-viewer {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: radial-gradient(circle at 50% 30%, #e8f5f1, #f7f9fc 70%);
+}
+
+.twin-3d-viewer canvas {
+    display: block;
+    width: 100%;
+    height: 300px;
+}
+
+.twin-viewer-status {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(16,42,67,.86);
+    color: #fff;
+    font-size: 11px;
+    text-align: center;
+}
+
+.twin-photo-frame {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    padding: 7px;
+    border: 2px solid #36a58c;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 0 8px rgba(54,165,140,.12), 0 14px 28px rgba(31,45,75,.16);
+}
+
+.twin-photo-frame::before,
+.twin-photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    border: 1px dashed rgba(54,165,140,.42);
+    border-radius: 50%;
+    animation: twin-scan 5s linear infinite;
+}
+
+.twin-photo-frame::after {
+    inset: 19px;
+    border-style: solid;
+    border-color: transparent #f0b44d transparent transparent;
+    animation-duration: 3.5s;
+}
+
+.twin-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+}
+
+.twin-photo-fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #dcefe9;
+    color: #176b5e;
+    font-size: 44px;
+    font-weight: 700;
+}
+
+@keyframes twin-scan { to { transform: rotate(360deg); } }
+
+
+.twin-avatar-box img {
+    max-width: 180px;
+    max-height: 180px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 12px 20px rgba(31,45,75,0.12)
+        );
+}
+
+
+.twin-status-box {
+    height: 100%;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e8ebf1;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 3px 12px rgba(31,45,75,0.035);
+}
+
+
+.twin-status-title {
+    margin-bottom: 6px;
+
+    color: #8b93a3;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+
+    text-transform: uppercase;
+}
+
+
+.twin-status-value {
+    color: #293247;
+
+    font-size: 14px;
+    font-weight: 650;
+}
+
+
+.twin-message {
+    padding: 13px;
+
+    background: #f7f9fc;
+
+    border:
+        1px solid #e8ebf1;
+
+    border-radius: 9px;
+
+    color: #606a7c;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 991px) {
+
+    .dashboard-header h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .dashboard-header {
+        padding: 23px 20px;
+
+        border-radius: 16px;
+    }
+
+
+    .dashboard-header h2 {
+        font-size: 21px;
+    }
+
+
+    .student-current-info {
+        gap: 6px;
+    }
+
+
+    .info-badge {
+        width: 100%;
+    }
+
+
+    .erp-section {
+        padding: 16px;
+
+        border-radius: 14px;
+    }
+
+
+    .chart-wrapper {
+        height: 270px;
+    }
+
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="student-dashboard">
+
+<!-- ========================================================
+     WELCOME
+========================================================= -->
+
+<section class="dashboard-header">
+
+    <div class="dashboard-header-content">
+
+        <div class="dashboard-welcome-label">
+
+            <i class="fa-solid fa-sparkles"></i>
+
+            STUDENT ACADEMIC PORTAL
+
+        </div>
+
+
+        <h2>
+            Welcome, {{ student.first_name }} 👋
+        </h2>
+
+
+        <p>
+            Here's your academic overview for the current semester.
+        </p>
+
+
+        <div class="student-current-info">
+
+            <div class="info-badge">
+                Register No:
+                <strong>
+                    {{ student.register_number }}
+                </strong>
+            </div>
+
+
+            {% if student.department %}
+
+            <div class="info-badge">
+                Department:
+                <strong>
+                    {{ student.department.department_name }}
+                </strong>
+            </div>
+
+            {% endif %}
+
+
+            {% if current_semester %}
+
+            <div class="info-badge">
+
+                Semester:
+
+                <strong>
+                    Semester {{ current_semester.semester.semester_number }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-badge">
+
+                Academic Year:
+
+                <strong>
+                    {{ current_semester.academic_year.year_name }}
+                </strong>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="digital-twin-section" aria-labelledby="digital-twin-title">
+    <div class="digital-twin-heading">
+        <div>
+            <div class="digital-twin-kicker">AI student success system</div>
+            <h3 id="digital-twin-title">{{ student.first_name|upper }}'S DIGITAL TWIN</h3>
+            <p>Live avatar reaction based on your current academic records.</p>
+        </div>
+        <span class="digital-twin-state" data-digital-twin-state>{{ avatar_state_label }}</span>
+    </div>
+
+    <div class="digital-twin-grid">
+        <div class="digital-twin-visual">
+            <div class="twin-3d-viewer" data-digital-twin-viewer data-model="{{ avatar_model }}" data-state="{{ avatar_state }}" data-effective-state="{{ avatar_display_state }}" aria-label="Interactive 3D Digital Twin">
+                <div class="twin-viewer-status" data-viewer-status>Your personalized 3D Digital Twin is being prepared.</div>
+            </div>
+         
+<div class="twin-animation-controls" data-animation-controls>
+    <button
+        type="button"
+        class="twin-animation-control{% if avatar_display_state == 'IDLE' %} is-active{% endif %}"
+        data-animation-state="IDLE"
+    >
+        Idle
+    </button>
+
+    <button
+        type="button"
+        class="twin-animation-control{% if avatar_display_state == 'HAPPY' %} is-active{% endif %}"
+        data-animation-state="HAPPY"
+    >
+        Happy
+    </button>
+
+    <button
+        type="button"
+        class="twin-animation-control{% if avatar_display_state == 'SAD' %} is-active{% endif %}"
+        data-animation-state="SAD"
+    >
+        Sad
+    </button>
+
+    <button
+        type="button"
+        class="twin-animation-control{% if avatar_display_state == 'THUMBS_UP' %} is-active{% endif %}"
+        data-animation-state="THUMBS_UP"
+    >
+        Thumbs Up
+    </button>
+
+    <button
+        type="button"
+        class="twin-animation-control{% if avatar_display_state == 'READY_TO_FIGHT' %} is-active{% endif %}"
+        data-animation-state="READY_TO_FIGHT"
+    >
+        Ready to Fight
+    </button>
+
+    <button
+        type="button"
+        class="twin-animation-control{% if avatar_display_state == 'VICTORY' %} is-active{% endif %}"
+        data-animation-state="VICTORY"
+    >
+        Victory
+    </button>
+</div>
+
+</div>
+
+        <div class="digital-twin-insight">
+            <h4>AI PERFORMANCE PROFILE</h4>
+            <div class="twin-metric-grid">
+                <div class="twin-metric"><span class="twin-metric-label">Attendance</span><span class="twin-metric-value">{% if digital_twin.metrics.attendance_percentage != None %}{{ digital_twin.metrics.attendance_percentage }}%{% else %}Not available{% endif %}</span></div>
+                <div class="twin-metric"><span class="twin-metric-label">Performance</span><span class="twin-metric-value">{% if digital_twin.metrics.overall_score != None %}{{ digital_twin.metrics.overall_score }}%{% else %}Not available{% endif %}</span></div>
+            </div>
+            {% if digital_twin.ml_prediction %}
+            <div class="twin-recommendation mt-3"><strong>ML risk prediction</strong><br>Risk: {{ digital_twin.ml_prediction.risk_level }} · Confidence: {% widthratio digital_twin.ml_prediction.confidence 1 100 %}%<br><span class="small">High {% widthratio digital_twin.ml_prediction.probabilities.HIGH 1 100 %}% · Medium {% widthratio digital_twin.ml_prediction.probabilities.MEDIUM 1 100 %}% · Low {% widthratio digital_twin.ml_prediction.probabilities.LOW 1 100 %}%</span><br><span class="small">Key factors: {% for item in digital_twin.ml_prediction.important_features|slice:":3" %}{{ item.feature|title }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>
+            {% else %}
+            <div class="twin-recommendation mt-3"><strong>ML risk prediction</strong><br>AI prediction unavailable — insufficient academic data.</div>
+            {% endif %}
+            <div class="twin-recommendation"><strong>AI recommendation</strong><br>{{ recommendation }}</div>
+            <a href="{% url 'digital_twin' %}" class="twin-view-btn mt-3">Open full Digital Twin <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================
+     SUMMARY CARDS
+========================================================= -->
+
+<div class="row g-4 align-items-stretch dashboard-summary-grid">
+
+
+    <!-- ATTENDANCE -->
+<div class="col-xl-3 col-md-6 d-flex">
+
+    <div class="summary-card attendance-card">
+
+        <div class="summary-card-top">
+
+            <div class="summary-title">
+                Attendance
+            </div>
+
+            <div class="summary-icon attendance-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TODAY'S ATTENDANCE
+        ====================================================== -->
+
+        {% if today_attendance_status == "Present" %}
+
+            <div class="summary-main attendance-present">
+                Present
+            </div>
+
+            <div class="summary-sub">
+                {{ today|date:"d M Y" }}
+            </div>
+
+            <div class="summary-status">
+
+                <span class="status-dot present"></span>
+
+                Attendance updated
+
+            </div>
+
+
+        {% elif today_attendance_status == "Absent" %}
+
+            <div class="summary-main attendance-absent">
+                Absent
+            </div>
+
+            <div class="summary-sub">
+                {{ today|date:"d M Y" }}
+            </div>
+
+            <div class="summary-status">
+
+                <span class="status-dot absent"></span>
+
+                Attendance updated
+
+            </div>
+
+
+        {% else %}
+
+            <div class="summary-main">
+                Not Updated
+            </div>
+
+            <div class="summary-sub">
+                {{ today|date:"d M Y" }}
+            </div>
+
+            <div class="summary-status">
+
+                <span class="status-dot"></span>
+
+                Faculty has not entered attendance
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             LIVE SEMESTER ATTENDANCE
+        ====================================================== -->
+
+        {% if current_total_classes > 0 %}
+
+            <div class="attendance-live-progress">
+
+                <div class="attendance-live-header">
+
+                    <span>
+                        Semester Attendance
+                    </span>
+
+                    <strong>
+                        {{ current_attendance_percentage|floatformat:2 }}%
+                    </strong>
+
+                </div>
+
+
+                <div class="attendance-live-track">
+
+                    <div
+    class="
+        attendance-live-fill
+        {% if current_attendance_percentage >= 70 %}
+            attendance-live-good
+        {% elif current_attendance_percentage >= 50 %}
+            attendance-live-warning
+        {% else %}
+            attendance-live-critical
+        {% endif %}
+    "
+    data-attendance-percentage="{{ current_attendance_percentage }}"
+></div>
+
+                </div>
+
+
+                <div class="attendance-live-count">
+
+                    {{ current_present_classes }}
+                    present /
+                    {{ current_total_classes }}
+                    recorded
+
+                </div>
+
+
+                <div class="attendance-live-status">
+
+                    {% if attendance_progress_status == "Good" %}
+
+                        <span class="live-status-dot good"></span>
+                        Good attendance
+
+                    {% elif attendance_progress_status == "Warning" %}
+
+                        <span class="live-status-dot warning"></span>
+                        Attendance needs attention
+
+                    {% elif attendance_progress_status == "Critical" %}
+
+                        <span class="live-status-dot critical"></span>
+                        Low attendance
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 20-DAY ATTENDANCE WARNING
+            ================================================== -->
+
+            {% if attendance_warning %}
+
+                <div class="attendance-warning-box">
+
+                    <div class="attendance-warning-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div class="attendance-warning-content">
+
+                        <strong>
+                            Attendance Warning
+                        </strong>
+
+                        <span>
+                            Your current attendance is
+                            {{ current_attendance_percentage|floatformat:2 }}%.
+                            Please attend upcoming classes regularly
+                            to improve your attendance.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        {% else %}
+
+            <div class="attendance-live-empty">
+
+                <span class="live-status-dot"></span>
+
+                Semester attendance not updated yet.
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             VIEW ATTENDANCE
+        ====================================================== -->
+
+        <div class="attendance-action">
+
+            <a
+                href="{% url 'student_attendance' %}"
+                class="attendance-check-btn"
+            >
+
+                <span>
+                    View Attendance
+                </span>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+ <!-- INTERNAL MARKS -->
+
+<!-- INTERNAL MARKS -->
+<div class="col-xl-3 col-md-6 d-flex">
+
+    {% if complete_internal_marks_published %}
+
+        <button
+            type="button"
+            class="summary-card internal-marks-card"
+            data-bs-toggle="modal"
+            data-bs-target="#internalMarksModal"
+            aria-label="View published internal marks"
+        >
+
+            <div class="summary-icon">
+                📊
+            </div>
+
+            <div class="summary-main">
+                <span class="status-dot present"></span>
+                Internal mark published
+            </div>
+
+            <div class="summary-sub">
+                Your complete subject-wise internal marks are available.
+            </div>
+
+            <div class="summary-status">
+                <span class="status-dot present"></span>
+                Check your internal marks
+            </div>
+
+        </button>
+
+
+    {% elif internal_exam_1_marks_published %}
+
+        <button
+            type="button"
+            class="summary-card internal-marks-card"
+            data-bs-toggle="modal"
+            data-bs-target="#internalMarksModal"
+            aria-label="View published Internal Exam 1 marks"
+        >
+
+            <div class="summary-icon">
+                📝
+            </div>
+
+            <div class="summary-main">
+                <span class="status-dot present"></span>
+                Internal Exam 1 published
+            </div>
+
+            <div class="summary-sub">
+                Your Internal Exam 1 and Quiz 1 marks are available.
+            </div>
+
+            <div class="summary-status">
+                <span class="status-dot present"></span>
+                Check your marks
+            </div>
+
+        </button>
+
+
+    {% else %}
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📊
+            </div>
+
+            <div class="summary-main">
+                Your internal mark will be published soon.
+            </div>
+
+            <div class="summary-sub">
+                Your subject-wise internal marks will appear here after publication.
+            </div>
+
+            <div class="summary-status">
+                <span class="status-dot"></span>
+                Waiting for publication
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- INTERNAL MARKS MODAL -->
+<div
+    class="modal fade"
+    id="internalMarksModal"
+    tabindex="-1"
+    aria-labelledby="internalMarksModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content internal-marks-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <div class="internal-modal-kicker">
+
+                        {% if complete_internal_marks_published %}
+
+                            PUBLISHED INTERNAL MARKS
+
+                        {% elif internal_exam_1_marks_published %}
+
+                            INTERNAL EXAM 1 MARKS
+
+                        {% else %}
+
+                            INTERNAL MARKS
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <h5
+                        class="modal-title"
+                        id="internalMarksModalLabel"
+                    >
+                        My Internal Marks
+                    </h5>
+
+
+                    <div class="internal-modal-subtitle">
+
+                        {% if complete_internal_marks_published %}
+
+                            Complete subject-wise internal marks
+                            for the current semester.
+
+                        {% elif internal_exam_1_marks_published %}
+
+                            Internal Exam 1 and Quiz 1 marks
+                            for the current semester.
+
+                        {% else %}
+
+                            Internal marks for the current semester.
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                {% if complete_internal_marks_published %}
+
+                    <!-- ================================================= -->
+                    <!-- COMPLETE INTERNAL MARKS -->
+                    <!-- ================================================= -->
+
+                    {% if internal_marks %}
+
+                        {% for mark in internal_marks %}
+
+                            <div class="internal-mark-subject-card">
+
+                                <div class="internal-mark-subject-header">
+
+                                    <div>
+
+                                        <div class="internal-mark-subject-name">
+                                            {{ mark.subject }}
+                                        </div>
+
+                                        <div class="internal-mark-subject-code">
+                                            {{ mark.subject_code }}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="internal-mark-total">
+
+                                        <span>
+                                            {{ mark.internal_total|floatformat:2 }}
+                                        </span>
+
+                                        <small>
+                                            / 60
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="internal-mark-grid">
+
+                                    <div>
+                                        <span>Internal Exam 1</span>
+                                        <strong>
+                                            {{ mark.internal_1|default_if_none:"—" }} / 44
+                                        </strong>
+                                    </div>
+
+
+                                    <div>
+                                        <span>Internal Exam 2</span>
+                                        <strong>
+                                            {{ mark.internal_2|default_if_none:"—" }} / 44
+                                        </strong>
+                                    </div>
+
+
+                                    <div>
+                                        <span>Quiz 1</span>
+                                        <strong>
+                                            {{ mark.quiz_1|default_if_none:"—" }} / 6
+                                        </strong>
+                                    </div>
+
+
+                                    <div>
+                                        <span>Quiz 2</span>
+                                        <strong>
+                                            {{ mark.quiz_2|default_if_none:"—" }} / 6
+                                        </strong>
+                                    </div>
+
+
+                                    <div>
+                                        <span>Assignment</span>
+                                        <strong>
+                                            {{ mark.assignment|default_if_none:"—" }} / 5
+                                        </strong>
+                                    </div>
+
+
+                                    <div>
+                                        <span>Seminar</span>
+                                        <strong>
+                                            {{ mark.seminar|default_if_none:"—" }} / 5
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="internal-mark-footer">
+
+                                    <span>
+                                        Internal Total:
+                                        <strong>
+                                            {{ mark.internal_total|floatformat:2 }} / 60
+                                        </strong>
+                                    </span>
+
+
+                                    <span>
+                                        Converted:
+                                        <strong>
+                                            {{ mark.internal_converted|floatformat:2 }} / 40
+                                        </strong>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                        <div class="internal-analysis-summary">
+
+                            Complete internal marks are published,
+                            but no complete subject-wise marks are available yet.
+
+                        </div>
+
+                    {% endif %}
+
+
+                {% elif internal_exam_1_marks_published %}
+
+                    <!-- ================================================= -->
+                    <!-- INTERNAL EXAM 1 -->
+                    <!-- ================================================= -->
+
+                    <div class="internal-analysis-summary">
+
+                        <strong>
+                            Internal Exam 1 has been published.
+                        </strong>
+
+                        <br>
+
+                        Your Exam 1 and Quiz 1 marks are shown below.
+                        Internal Exam 2 is not included yet.
+
+                    </div>
+
+
+                    {% if internal_exam_1_marks %}
+
+                        {% for mark in internal_exam_1_marks %}
+
+                            <div class="internal-mark-subject-card">
+
+                                <div class="internal-mark-subject-header">
+
+                                    <div>
+
+                                        <div class="internal-mark-subject-name">
+                                            {{ mark.subject }}
+                                        </div>
+
+                                        <div class="internal-mark-subject-code">
+                                            {{ mark.subject_code }}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="internal-mark-total">
+
+                                        <span>
+                                            {{ mark.internal_exam_1_total|floatformat:2 }}
+                                        </span>
+
+                                        <small>
+                                            / 50
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="internal-mark-grid">
+
+                                    <div>
+                                        <span>Internal Exam 1</span>
+                                        <strong>
+                                            {{ mark.internal_1|floatformat:2 }} / 44
+                                        </strong>
+                                    </div>
+
+
+                                    <div>
+                                        <span>Quiz 1</span>
+                                        <strong>
+                                            {{ mark.quiz_1|floatformat:2 }} / 6
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="internal-mark-footer">
+
+                                    <span>
+                                        Internal Exam 1 Total:
+                                        <strong>
+                                            {{ mark.internal_exam_1_total|floatformat:2 }} / 50
+                                        </strong>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+
+                        <div class="internal-analysis-summary">
+
+                            <strong>
+                                Guidance for Internal Exam 2:
+                            </strong>
+
+                            <br>
+
+                            Use your Internal Exam 1 result as an early
+                            indicator. If your marks are low in any subject,
+                            focus on improving that subject before Internal Exam 2.
+
+                            <br><br>
+
+                            Internal Exam 2, Assignment and Seminar marks
+                            will be included after the complete internal
+                            marks are published.
+
+                        </div>
+
+
+                    {% else %}
+
+                        <div class="internal-analysis-summary">
+
+                            Internal Exam 1 is published, but the
+                            subject-wise marks are not available yet.
+
+                        </div>
+
+                    {% endif %}
+
+
+                {% else %}
+
+                    <!-- ================================================= -->
+                    <!-- NOT YET PUBLISHED -->
+                    <!-- ================================================= -->
+
+                    <div class="internal-analysis-summary">
+
+                        Your internal marks have not been published yet.
+                        Your subject-wise marks will appear here after publication.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+    <!-- EXTERNAL MARK -->
+<!-- EXTERNAL MARKS -->
+
+<div class="col-xl-3 col-md-6 d-flex">
+
+    {% if external_marks_published %}
+
+        <button
+            type="button"
+            class="summary-card external-marks-card"
+            data-bs-toggle="modal"
+            data-bs-target="#externalMarksModal"
+            aria-label="View published external marks"
+        >
+
+            <div class="summary-card-top">
+
+                <div class="summary-title">
+                    External Marks
+                </div>
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+
+            </div>
+
+
+            <div class="summary-main">
+
+                <span class="status-dot present"></span>
+
+                Your External Mark is Published
+
+            </div>
+
+
+            <div class="summary-sub">
+
+                Click here to view your subject-wise external marks.
+
+            </div>
+
+
+            <div class="summary-status">
+
+                <span class="status-dot present"></span>
+
+                View External Marks
+
+            </div>
+
+        </button>
+
+
+    {% else %}
+
+
+        <div class="summary-card">
+
+            <div class="summary-card-top">
+
+                <div class="summary-title">
+                    External Marks
+                </div>
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+
+            </div>
+
+
+            <div class="summary-main">
+                Not Published
+            </div>
+
+
+            <div class="summary-sub">
+
+                <div class="summary-sub">
+
+    External result will appear after Admin publishes it.
+
+</div>
+
+            </div>
+
+
+            <div class="summary-status">
+
+                <span class="status-dot"></span>
+
+                Awaiting publication
+
+            </div>
+
+        </div>
+
+
+    {% endif %}
+
+</div>
+
+    <!-- DAY ORDER -->
+
+    <div class="col-xl-3 col-md-6 d-flex">
+
+        <div class="summary-card">
+
+            <div class="summary-card-top">
+
+                <div class="summary-title">
+                    Day Order
+                </div>
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+            </div>
+
+            <div class="summary-main">
+
+                {% if today_day_order_date %}
+                    {{ today_day_order_date.day_order.display_name }}
+                {% else %}
+                    Not Configured
+                {% endif %}
+
+            </div>
+
+            <div class="summary-sub">
+                Today · {{ today|date:"d M Y" }}
+            </div>
+
+            {% if today_day_order_date %}
+                {% for period in today_day_order_periods|slice:":5" %}
+                    <div class="summary-status">
+                        <span>{{ period.period_number }}.</span>
+                        <span>{{ period.subject.subject_name }}</span>
+                    </div>
+                {% empty %}
+                    <div class="summary-status">No periods configured.</div>
+                {% endfor %}
+            {% else %}
+                <div class="summary-status">No Day Order configured for today.</div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% if internal_marks_published %}
+
+<div
+    class="modal fade"
+    id="internalMarksModal"
+    tabindex="-1"
+    aria-labelledby="internalMarksModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content internal-marks-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <div class="internal-modal-kicker">
+                        PUBLISHED INTERNAL MARKS
+                    </div>
+
+                    <h5
+                        class="modal-title"
+                        id="internalMarksModalLabel"
+                    >
+                        My Internal Marks
+                    </h5>
+
+                    <div class="internal-modal-subtitle">
+                        Subject-wise internal marks for the current semester.
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                {% if internal_marks %}
+
+                    {% for mark in internal_marks %}
+
+                        <div class="internal-mark-subject-card">
+
+                            <div class="internal-mark-subject-header">
+
+                                <div>
+
+                                    <div class="internal-mark-subject-name">
+                                        {{ mark.subject }}
+                                    </div>
+
+                                    <div class="internal-mark-subject-code">
+                                        {{ mark.subject_code }}
+                                    </div>
+
+                                </div>
+
+                                <div class="internal-mark-total">
+
+                                    <span>
+                                        {{ mark.internal_total|floatformat:2 }}
+                                    </span>
+
+                                    <small>
+                                        / 60
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="internal-mark-grid">
+
+                                <div>
+                                    <span>Internal Exam 1</span>
+                                    <strong>
+                                        {{ mark.internal_1|default_if_none:"—" }} / 44
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Internal Exam 2</span>
+                                    <strong>
+                                        {{ mark.internal_2|default_if_none:"—" }} / 44
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Quiz 1</span>
+                                    <strong>
+                                        {{ mark.quiz_1|default_if_none:"—" }} / 6
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Quiz 2</span>
+                                    <strong>
+                                        {{ mark.quiz_2|default_if_none:"—" }} / 6
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Assignment</span>
+                                    <strong>
+                                        {{ mark.assignment|default_if_none:"—" }} / 5
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Seminar</span>
+                                    <strong>
+                                        {{ mark.seminar|default_if_none:"—" }} / 5
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="internal-mark-footer">
+
+                                <span>
+                                    Internal Total:
+                                    <strong>
+                                        {{ mark.internal_total|floatformat:2 }} / 60
+                                    </strong>
+                                </span>
+
+                                <span>
+                                    Converted:
+                                    <strong>
+                                        {{ mark.internal_converted|floatformat:2 }} / 40
+                                    </strong>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="internal-analysis-summary">
+                        Internal marks are published, but no complete
+                        subject-wise marks are available yet.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+{% if external_marks_published %}
+
+<div
+    class="modal fade"
+    id="externalMarksModal"
+    tabindex="-1"
+    aria-labelledby="externalMarksModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+
+        <div class="modal-content external-marks-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <div class="external-modal-kicker">
+                        PUBLISHED EXTERNAL MARKS
+                    </div>
+
+                    <h5
+                        class="modal-title"
+                        id="externalMarksModalLabel"
+                    >
+                        My External Marks
+                    </h5>
+
+                    <div class="external-modal-subtitle">
+                        Subject-wise external examination marks for the current semester.
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                {% for mark in marks %}
+
+                    {% if mark.external_published and mark.external_mark is not None %}
+
+                        <div class="external-mark-subject-card">
+
+                            <div class="external-mark-subject-header">
+
+                                <div>
+
+                                    <div class="external-mark-subject-name">
+                                        {{ mark.subject.subject_name }}
+                                    </div>
+
+                                    {% if mark.subject.subject_code %}
+
+                                        <div class="external-mark-subject-code">
+                                            {{ mark.subject.subject_code }}
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="external-mark-total">
+
+                                    <span>
+                                        {{ mark.external_mark|floatformat:2 }}
+                                    </span>
+
+                                    <small>
+                                        / 100
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="external-mark-grid">
+
+                                <div>
+
+                                    <span>
+                                        External Mark
+                                    </span>
+
+                                    <strong>
+                                        {{ mark.external_mark|floatformat:2 }} / 100
+                                    </strong>
+
+                                </div>
+
+
+                                <div>
+
+                                    <span>
+                                        Converted External
+                                    </span>
+
+                                    <strong>
+                                        {{ mark.external_converted|floatformat:2 }} / 60
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="external-mark-footer">
+
+                                <span>
+                                    External:
+                                    <strong>
+                                        {{ mark.external_mark|floatformat:2 }} / 100
+                                    </strong>
+                                </span>
+
+
+                                <span>
+                                    Converted:
+                                    <strong>
+                                        {{ mark.external_converted|floatformat:2 }} / 60
+                                    </strong>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <div class="internal-analysis-summary">
+
+                        External marks are published, but no subject-wise
+                        external marks are available yet.
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+<!-- ========================================================
+     SUBJECT-WISE MARK ANALYSIS
+========================================================= -->
+
+<section class="erp-section">
+
+    <div class="section-header">
+
+        <div class="section-heading">
+
+            <div class="section-heading-icon">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <div>
+
+                <h5>
+                    Subject-wise Mark Analysis
+                </h5>
+
+                <span>
+                    Current semester academic performance
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if marks %}
+
+    <div class="table-container">
+
+        <table class="subject-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Subject</th>
+
+                    <th>Internal I</th>
+
+                    <th>Internal II</th>
+
+                    <th>Quiz</th>
+
+                    <th>External</th>
+
+                    <th>Semester Mark</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for mark in marks %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="subject-name">
+                            {{ mark.subject.subject_name }}
+                        </div>
+
+                        {% if mark.subject.subject_code %}
+
+                        <div class="subject-code">
+                            {{ mark.subject.subject_code }}
+                        </div>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if mark.internal_published and mark.internal_exam_1 is not None %}
+
+                            <span class="mark-value">
+                                {{ mark.internal_exam_1 }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="mark-not-entered">
+                                Not entered
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if mark.internal_published and mark.internal_exam_2 is not None %}
+
+                            <span class="mark-value">
+                                {{ mark.internal_exam_2 }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="mark-not-entered">
+                                Not entered
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if mark.internal_published and mark.quiz_1 is not None or mark.internal_published and mark.quiz_2 is not None %}
+
+                            <span class="mark-value">
+                                {{ mark.quiz_average|floatformat:1 }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="mark-not-entered">
+                                Not entered
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if mark.external_published %}
+
+                            {% if mark.external_mark is not None %}
+
+                                <span class="mark-value">
+                                    {{ mark.external_mark }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="mark-not-entered">
+                                    Not entered
+                                </span>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <span class="mark-not-entered">
+                                Not Published
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if mark.internal_published and mark.external_published and mark.is_complete %}
+
+                            <span class="mark-value">
+                                {{ mark.semester_mark|floatformat:1 }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="mark-not-entered">
+                                Not Published
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if mark.internal_published and mark.external_published and mark.is_complete %}
+
+                            {% if mark.is_pass %}
+
+                                <span class="status-badge status-pass">
+                                    Pass
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-fail">
+                                    Fail
+                                </span>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <span class="status-badge status-pending">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        <p>
+            No subject marks have been entered for the current semester yet.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+
+<!-- ========================================================
+     SEMESTER MARK ANALYSIS
+========================================================= -->
+
+<section class="erp-section">
+
+    <div class="section-header">
+
+        <div class="section-heading">
+
+            <div class="section-heading-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div>
+
+                <h5>
+                    Semester Mark Analysis
+                </h5>
+
+                <span>
+                    Published semester performance over time
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if semester_labels %}
+
+    <div class="chart-wrapper">
+
+        <canvas id="semesterPerformanceChart"></canvas>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <p>
+            Semester results will appear here after they are published.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+</div>
+
+<!-- ============================================================
+     DIGITAL TWIN MODAL
+============================================================= -->
+
+<div
+    class="modal fade twin-modal"
+    id="digitalTwinModal"
+    tabindex="-1"
+    aria-labelledby="digitalTwinModalLabel"
+    aria-hidden="true"
+>
+
+
+<div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+
+            <h5
+                class="modal-title"
+                id="digitalTwinModalLabel"
+            >
+
+                <i class="fa-solid fa-user-astronaut me-2"></i>
+
+                My Digital Twin
+
+            </h5>
+
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+            ></button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+
+            <div class="twin-3d-viewer" data-digital-twin-viewer data-model="{{ avatar_model }}" data-state="{{ avatar_state }}" aria-label="Interactive 3D Digital Twin">
+                <div class="twin-viewer-status" data-viewer-status>Preparing 3D Digital Twin...</div>
+            </div>
+
+            
+
+
+
+
+            <div class="row g-3">
+
+
+                <div class="col-md-6">
+
+                    <div class="twin-status-box">
+
+                        <div class="twin-status-title">
+                            Twin Status
+                        </div>
+
+                        <div class="twin-status-value">
+                            {{ digital_twin_status }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if prediction %}
+
+                <div class="col-md-6">
+
+                    <div class="twin-status-box">
+
+                        <div class="twin-status-title">
+                            Academic Prediction
+                        </div>
+
+                        <div class="twin-status-value">
+                            {{ prediction }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="col-md-6">
+
+                    <div class="twin-status-box">
+
+                        <div class="twin-status-title">
+                            Overall Performance
+                        </div>
+
+                        <div class="twin-status-value">
+                            {% if digital_twin.metrics.overall_score != None %}{{ digital_twin.metrics.overall_score }} / 100{% else %}Insufficient data{% endif %}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% if digital_twin %}
+                <div class="col-md-6">
+                    <div class="twin-status-box">
+                        <div class="twin-status-title">Overall performance</div>
+                        <div class="twin-status-value">{% if digital_twin.metrics.overall_score != None %}{{ digital_twin.metrics.overall_score }} / 100{% else %}Insufficient data{% endif %}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+
+
+            {% if recommendation %}
+
+            <div class="twin-status-box mt-3">
+
+                <div class="twin-status-title">
+                    Recommendation
+                </div>
+
+                <div class="twin-message">
+                    {{ recommendation }}
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            {% if message %}
+
+            <div class="twin-status-box mt-3">
+
+                <div class="twin-status-title">
+                    Digital Twin Message
+                </div>
+
+                <div class="twin-message">
+                    {{ message }}
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            {% if fine_required %}
+
+            <div class="twin-status-box mt-3">
+
+                <div class="twin-status-title">
+                    Attendance Alert
+                </div>
+
+                <div class="twin-message">
+
+                    Your attendance requires attention.
+                    The Digital Twin will use the officially
+                    published attendance percentage to provide
+                    attendance-related guidance.
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+}
+</script>
+<script type="module" src="{% static 'js/digital_twin_viewer.js' %}"></script>
+
+{{ semester_labels|json_script:"semester-labels-data" }}
+
+{{ semester_marks|json_script:"semester-marks-data" }}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartElement =
+        document.getElementById("semesterPerformanceChart");
+
+
+    if (!chartElement) {
+        return;
+    }
+
+
+    const labelsElement =
+        document.getElementById("semester-labels-data");
+
+    const marksElement =
+        document.getElementById("semester-marks-data");
+
+
+    if (!labelsElement || !marksElement) {
+        return;
+    }
+
+
+    let semesterLabels = [];
+    let semesterMarks = [];
+
+
+    try {
+
+        semesterLabels =
+            JSON.parse(labelsElement.textContent);
+
+        semesterMarks =
+            JSON.parse(marksElement.textContent);
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load semester performance data.",
+            error
+        );
+
+        return;
+    }
+
+
+    if (
+        !Array.isArray(semesterLabels) ||
+        !Array.isArray(semesterMarks) ||
+        semesterLabels.length === 0 ||
+        semesterMarks.length === 0
+    ) {
+        return;
+    }
+
+
+    new Chart(chartElement, {
+
+        type: "line",
+
+        data: {
+
+            labels: semesterLabels,
+
+            datasets: [
+
+                {
+
+                    label: "Semester Mark",
+
+                    data: semesterMarks,
+
+                    borderWidth: 3,
+
+                    tension: 0.4,
+
+                    pointRadius: 5,
+
+                    pointHoverRadius: 8,
+
+                    fill: true,
+
+                    backgroundColor:
+                        "rgba(75,108,183,0.08)",
+
+                    borderColor:
+                        "#4b6cb7",
+
+                    pointBackgroundColor:
+                        "#ffffff",
+
+                    pointBorderColor:
+                        "#4b6cb7",
+
+                    pointBorderWidth: 3
+
+                }
+
+            ]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            interaction: {
+
+                mode: "index",
+
+                intersect: false
+
+            },
+
+
+            plugins: {
+
+                legend: {
+
+                    display: true,
+
+                    labels: {
+
+                        usePointStyle: true,
+
+                        pointStyle: "circle",
+
+                        padding: 18,
+
+                        font: {
+
+                            family: "Poppins",
+
+                            size: 10
+
+                        }
+
+                    }
+
+                },
+
+
+                tooltip: {
+
+                    backgroundColor: "#182848",
+
+                    padding: 12,
+
+                    cornerRadius: 9,
+
+                    displayColors: false,
+
+                    callbacks: {
+
+                        label: function (context) {
+
+                            return (
+                                "Semester Mark: " +
+                                context.parsed.y
+                            );
+
+                        }
+
+                    }
+
+                }
+
+            },
+
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    max: 100,
+
+                    ticks: {
+
+                        stepSize: 10,
+
+                        font: {
+
+                            family: "Poppins",
+
+                            size: 9
+
+                        }
+
+                    },
+
+                    grid: {
+
+                        color:
+                            "rgba(24,40,72,0.07)"
+
+                    },
+
+                    title: {
+
+                        display: true,
+
+                        text: "Semester Mark",
+
+                        font: {
+
+                            family: "Poppins",
+
+                            size: 10,
+
+                            weight: "600"
+
+                        }
+
+                    }
+
+                },
+
+
+                x: {
+
+                    grid: {
+
+                        display: false
+
+                    },
+
+                    ticks: {
+
+                        font: {
+
+                            family: "Poppins",
+
+                            size: 9
+
+                        }
+
+                    },
+
+                    title: {
+
+                        display: true,
+
+                        text: "Semester",
+
+                        font: {
+
+                            family: "Poppins",
+
+                            size: 10,
+
+                            weight: "600"
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const attendanceBars = document.querySelectorAll(
+        "[data-attendance-percentage]"
+    );
+
+    attendanceBars.forEach(function (bar) {
+
+        const percentage = parseFloat(
+            bar.getAttribute("data-attendance-percentage")
+        );
+
+        if (!Number.isNaN(percentage)) {
+
+            const safePercentage = Math.max(
+                0,
+                Math.min(
+                    percentage,
+                    100
+                )
+            );
+
+            bar.style.width = safePercentage + "%";
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

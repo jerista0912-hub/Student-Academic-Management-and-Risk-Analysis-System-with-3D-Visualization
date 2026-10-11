@@ -1,0 +1,58 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <h1 class="h3 mb-1">{{ title }}</h1>
+        <p class="text-muted mb-0">Choose the academic context, then assign subjects to ordered periods.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                {{ form.non_field_errors }}
+                <div class="row g-3">
+                    {% for field in form %}
+                    <div class="col-md-4">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white"><h2 class="h5 mb-0">Periods</h2></div>
+            <div class="card-body">
+                {{ formset.management_form }}
+                {{ formset.non_form_errors }}
+                {% for period_form in formset %}
+                <div class="row g-3 align-items-end border-bottom py-3">
+                    <div class="col-md-3">
+                        <label class="form-label" for="{{ period_form.period_number.id_for_label }}">Period number</label>
+                        {{ period_form.period_number }}
+                        {{ period_form.period_number.errors }}
+                    </div>
+                    <div class="col-md-7">
+                        <label class="form-label" for="{{ period_form.subject.id_for_label }}">Subject</label>
+                        {{ period_form.subject }}
+                        {{ period_form.subject.errors }}
+                    </div>
+                    {% if period_form.instance.pk %}
+                    <div class="col-md-2">{{ period_form.DELETE }} <label for="{{ period_form.DELETE.id_for_label }}">Remove</label></div>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">Save the Day Order context first, then add periods from Django Admin.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Save Day Order</button>
+        <a class="btn btn-light border" href="{% url 'day_order_list' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

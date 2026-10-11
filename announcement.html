@@ -1,0 +1,390 @@
+
+{% extends "faculty/base.html" %}
+
+{% block title %}
+    Announcements | Faculty Portal
+{% endblock %}
+
+{% block page_title %}
+    Announcements
+{% endblock %}
+
+{% block page_subtitle %}
+    Subject-wise student rankings
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .toppers-header {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 24px 26px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .toppers-header-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .toppers-header h2 {
+        margin: 0 0 4px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .toppers-header p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .subject-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 18px;
+        transition: all .2s ease;
+    }
+
+    .subject-card:hover {
+        border-color: #c7d2fe;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+    }
+
+    .subject-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .subject-left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .subject-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 10px;
+        background: #fefce8;
+        color: #ca8a04;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .subject-name {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .subject-info {
+        margin: 0;
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .rank-list {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .rank-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 12px 14px;
+        background: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid #f1f5f9;
+    }
+
+    .rank-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .rank-number {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .rank-number.first {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .rank-number.second {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .rank-number.third {
+        background: #ffedd5;
+        color: #9a3412;
+    }
+
+    .student-details {
+        min-width: 0;
+    }
+
+    .student-name {
+        margin: 0 0 3px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .register-number {
+        margin: 0;
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .mark-badge {
+        padding: 6px 10px;
+        border-radius: 7px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .no-data {
+        margin-top: 15px;
+        padding: 14px;
+        background: #f8fafc;
+        border-radius: 9px;
+        text-align: center;
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 60px 25px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 16px;
+        background: #f1f5f9;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .empty-state h5 {
+        margin-bottom: 7px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #374151;
+    }
+
+    .empty-state p {
+        margin: 0;
+        color: #9ca3af;
+        font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+        .subject-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .rank-row {
+            align-items: flex-start;
+        }
+
+        .mark-badge {
+            align-self: center;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="toppers-header">
+    <div class="toppers-header-icon">
+        <i class="bi bi-trophy-fill"></i>
+    </div>
+
+    <div>
+        <h2>Subject Toppers</h2>
+        <p>Top 3 performing students in your assigned subjects</p>
+    </div>
+</div>
+
+
+{% if subject_toppers %}
+
+    {% for item in subject_toppers %}
+
+        <div class="subject-card">
+
+            <!-- SUBJECT HEADER -->
+            <div class="subject-heading">
+
+                <div class="subject-left">
+
+                    <div class="subject-icon">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <h5 class="subject-name">
+                            {{ item.subject.subject_name }}
+                        </h5>
+
+                        <p class="subject-info">
+                            Semester {{ item.subject.semester.semester_number }}
+
+                            {% if item.subject.department %}
+                                · {{ item.subject.department.department_name }}
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOP 3 STUDENTS -->
+            {% if item.toppers %}
+
+                <div class="rank-list">
+
+                    {% for topper in item.toppers %}
+
+                        <div class="rank-row">
+
+                            <div class="rank-left">
+
+                                {% if forloop.counter == 1 %}
+
+                                    <div class="rank-number first">
+                                        🥇
+                                    </div>
+
+                                {% elif forloop.counter == 2 %}
+
+                                    <div class="rank-number second">
+                                        🥈
+                                    </div>
+
+                                {% elif forloop.counter == 3 %}
+
+                                    <div class="rank-number third">
+                                        🥉
+                                    </div>
+
+                                {% endif %}
+
+
+                                <div class="student-details">
+
+                                    <p class="student-name">
+                                        {{ topper.student.first_name }}
+                                        {{ topper.student.last_name }}
+                                    </p>
+
+                                    <p class="register-number">
+                                        {{ topper.student.register_number }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="mark-badge">
+                                {{ topper.total_mark|floatformat:2 }} / 100
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="no-data">
+                    No complete marks available for this subject yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+
+{% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="bi bi-trophy"></i>
+        </div>
+
+        <h5>No subject data available</h5>
+
+        <p>
+            No subjects are currently assigned to this faculty.
+        </p>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,271 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">{{ student.full_name }}</h2>
+            <p class="text-muted mb-0">{{ student.register_number }} · {{ student.department.department_name }}</p>
+        </div>
+        <a href="{% url 'batch_department_students' student.batch.id student.department.id %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Students
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mb-4">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <div class="small text-muted">Institutional lifecycle</div>
+                    <span class="badge bg-primary fs-6 mt-2">{{ student.get_status_display }}</span>
+                    {% if student.status_changed_at %}
+                        <div class="small text-muted mt-2">Changed {{ student.status_changed_at|date:"d M Y, h:i A" }}</div>
+                    {% endif %}
+                    {% if student.status_reason %}
+                        <div class="small mt-1">{{ student.status_reason }}</div>
+                    {% endif %}
+                </div>
+                {% if lifecycle_actions %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for action, label, requires_reason in lifecycle_actions %}
+                            <form method="post" action="{% url 'transition_student_lifecycle' student.id action %}" class="d-flex gap-2 align-items-center">
+                                {% csrf_token %}
+                                {% if requires_reason %}
+                                    <input type="text" name="reason" class="form-control form-control-sm" placeholder="Reason" required>
+                                {% endif %}
+                                <button type="submit" class="btn btn-outline-primary btn-sm">{{ label }}</button>
+                            </form>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Lifecycle History</h5>
+            {% if lifecycle_history %}
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead><tr><th>Transition</th><th>Date</th><th>Reason</th><th>Changed by</th></tr></thead>
+                        <tbody>
+                            {% for entry in lifecycle_history %}
+                                <tr>
+                                    <td>{{ entry.previous_status }} &rarr; {{ entry.new_status }}</td>
+                                    <td>{{ entry.changed_at|date:"d M Y, h:i A" }}</td>
+                                    <td>{{ entry.reason|default:"-" }}</td>
+                                    <td>{{ entry.changed_by.username|default:"System" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-muted">No lifecycle transitions recorded yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        {% if student.profile_photo %}
+                            <img src="{{ student.profile_photo.url }}" alt="{{ student.full_name }}" class="rounded-circle border" style="width: 80px; height: 80px; object-fit: cover;">
+                        {% else %}
+                            <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center text-muted fw-bold" style="width: 80px; height: 80px; font-size: 1.5rem;">
+                                {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
+                            </div>
+                        {% endif %}
+                        <div class="ms-3">
+                            <h4 class="mb-1 fw-bold">{{ student.full_name }}</h4>
+                            <div class="text-muted">{{ student.register_number }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3 h-100">
+                                <div class="small text-muted">Department</div>
+                                <div class="fw-semibold mt-1">{{ student.department.department_name }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3 h-100">
+                                <div class="small text-muted">Batch</div>
+                                <div class="fw-semibold mt-1">{{ student.batch.batch_name }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3 h-100">
+                                <div class="small text-muted">Year of Study</div>
+                                <div class="fw-semibold mt-1">{{ student.year_of_study }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light rounded p-3 h-100">
+                                <div class="small text-muted">Status</div>
+                                <div class="fw-semibold mt-1">{{ student.academic_status }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Academic Information</h5>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Admission Year</span>
+                            <strong>{{ student.admission_year }}</strong>
+                        </div>
+                        <div class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Expected Graduation</span>
+                            <strong>{{ student.batch.graduation_year }}</strong>
+                        </div>
+                        <div class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Academic Year</span>
+                            <strong>{% if current_record %}{{ current_record.academic_year.year_name }}{% else %}Not assigned{% endif %}</strong>
+                        </div>
+                        <div class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Current Semester</span>
+                            <strong>{% if current_record %}Semester {{ current_record.semester.semester_number }}{% else %}Not assigned{% endif %}</strong>
+                        </div>
+                        <div class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Year of Study</span>
+                            <strong>{{ student.year_of_study }}</strong>
+                        </div>
+                        <div class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Academic Status</span>
+                            <strong>{{ student.academic_status }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Personal Information</h5>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="text-muted small d-block">Register Number</label>
+                            <div class="fw-semibold">{{ student.register_number }}</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="text-muted small d-block">Full Name</label>
+                            <div class="fw-semibold">{{ student.full_name }}</div>
+                        </div>
+                        <div class="col-sm-12">
+                            <label class="text-muted small d-block">Email</label>
+                            <div class="fw-semibold">{{ student.email }}</div>
+                        </div>
+                        {% if student.profile_photo %}
+                        <div class="col-sm-12">
+                            <label class="text-muted small d-block">Profile Photo</label>
+                            <img src="{{ student.profile_photo.url }}" alt="Profile" class="img-thumbnail mt-2" style="max-width: 200px;">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Attendance Summary</h5>
+                    {% if attendance_percentage is not None %}
+                        <div class="display-6 fw-bold text-primary mb-1">{{ attendance_percentage }}%</div>
+                        <div class="text-muted">Current attendance for the active semester.</div>
+                    {% else %}
+                        <div class="text-muted">No attendance data available yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Semester History</h5>
+                    {% if semester_records %}
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for record in semester_records %}
+                                <span class="badge rounded-pill bg-light text-dark border px-3 py-2">
+                                    Semester {{ record.semester.semester_number }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-muted">No semester history recorded yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Current Semester Subjects</h5>
+                    {% if current_subjects %}
+                        <ul class="list-group list-group-flush">
+                            {% for subject in current_subjects %}
+                                <li class="list-group-item px-0">{{ subject.subject_name }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="text-muted">No subjects assigned for the current semester.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Marks / Results</h5>
+                    {% if result_rows %}
+                        <ul class="list-group list-group-flush">
+                            {% for row in result_rows %}
+                                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                    <span>{{ row.subject.subject_name }}</span>
+                                    <span class="badge bg-light text-dark">{{ row.result }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="text-muted">No marks available yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if reappear_indicator %}
+    <div class="mt-4">
+        <div class="alert alert-warning mb-0">
+            <strong>⚠ Reappear</strong> This student has an existing reappear result in the historical academic records.
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

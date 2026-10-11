@@ -1,0 +1,1424 @@
+{% extends "faculty/base.html" %}
+
+{% block title %}
+Enter Marks | College ERP
+{% endblock %}
+
+{% block page_title %}
+Enter Marks
+{% endblock %}
+
+{% block page_subtitle %}
+Student Academic Management
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    /* =====================================================
+       ENTER MARKS PAGE
+    ====================================================== */
+
+    .marks-page {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+
+    /* =====================================================
+       PAGE HEADER
+    ====================================================== */
+
+    .marks-page-header {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px 22px;
+        margin-bottom: 18px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .marks-page-header-left {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .marks-page-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
+
+        background: #eef2ff;
+        color: #4f46e5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .marks-page-header h2 {
+        margin: 0 0 3px;
+        color: #111827;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .marks-page-header p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .marks-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        padding: 8px 13px;
+
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+
+        color: #374151;
+        text-decoration: none;
+
+        font-size: 12px;
+        font-weight: 600;
+
+        transition: all .2s ease;
+    }
+
+    .marks-back-btn:hover {
+        background: #f9fafb;
+        border-color: #9ca3af;
+        color: #111827;
+    }
+
+
+    /* =====================================================
+       ALERTS
+    ====================================================== */
+
+    .marks-alert {
+        margin-bottom: 18px;
+        padding: 12px 15px;
+
+        border-radius: 9px;
+
+        font-size: 11px;
+        font-weight: 600;
+
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+    }
+
+    .marks-alert i {
+        font-size: 14px;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .marks-alert-error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+    }
+
+    .marks-alert-success {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #15803d;
+    }
+
+
+    /* =====================================================
+       STUDENT INFORMATION
+    ====================================================== */
+
+    .student-info-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px 22px;
+        margin-bottom: 18px;
+    }
+
+    .student-info-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .student-main-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+
+        background: #eef2ff;
+        color: #4f46e5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .student-main-info h4 {
+        margin: 0 0 3px;
+        color: #111827;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .student-main-info p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 11px;
+    }
+
+    .student-info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        border-top: 1px solid #f3f4f6;
+        padding-top: 17px;
+    }
+
+    .student-info-item {
+        padding: 0 18px;
+        border-right: 1px solid #f3f4f6;
+    }
+
+    .student-info-item:first-child {
+        padding-left: 0;
+    }
+
+    .student-info-item:last-child {
+        border-right: none;
+    }
+
+    .student-info-label {
+        display: block;
+
+        margin-bottom: 5px;
+
+        color: #9ca3af;
+        font-size: 9px;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    .student-info-value {
+        color: #111827;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .student-info-secondary {
+        display: block;
+
+        margin-top: 2px;
+
+        color: #6b7280;
+        font-size: 10px;
+    }
+
+
+    /* =====================================================
+       MARKS CARD
+    ====================================================== */
+
+    .marks-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .marks-card-header {
+        padding: 18px 22px;
+
+        border-bottom: 1px solid #e5e7eb;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .marks-card-title {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .marks-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+
+        background: #eef2ff;
+        color: #4f46e5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 17px;
+    }
+
+    .marks-card-title h4 {
+        margin: 0 0 2px;
+
+        color: #111827;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .marks-card-title p {
+        margin: 0;
+
+        color: #6b7280;
+        font-size: 10px;
+    }
+
+
+    /* =====================================================
+       PUBLICATION STATUS
+    ====================================================== */
+
+    .publication-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        padding: 7px 10px;
+
+        border-radius: 8px;
+
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .publication-status-published {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #15803d;
+    }
+
+    .publication-status-pending {
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #c2410c;
+    }
+
+
+    /* =====================================================
+       MARKS BODY
+    ====================================================== */
+
+    .marks-card-body {
+        padding: 22px;
+    }
+
+    .marks-section-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        margin-bottom: 15px;
+    }
+
+    .marks-section-title i {
+        color: #4f46e5;
+        font-size: 14px;
+    }
+
+    .marks-section-title span {
+        color: #374151;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* =====================================================
+       MARK INPUT
+    ====================================================== */
+
+    .mark-field {
+        margin-bottom: 4px;
+    }
+
+    .mark-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: 6px;
+    }
+
+    .mark-label {
+        color: #374151;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .mark-max {
+        color: #9ca3af;
+        font-size: 9px;
+        font-weight: 600;
+    }
+
+    .mark-input-wrapper {
+        position: relative;
+    }
+
+    .mark-input-wrapper .form-control {
+        height: 42px;
+
+        padding: 9px 42px 9px 12px;
+
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+
+        color: #111827;
+        font-size: 12px;
+        font-weight: 600;
+
+        background: #ffffff;
+
+        transition: all .2s ease;
+    }
+
+    .mark-input-wrapper .form-control:hover {
+        border-color: #9ca3af;
+    }
+
+    .mark-input-wrapper .form-control:focus {
+        border-color: #6366f1;
+
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, .10);
+    }
+
+    .mark-unit {
+        position: absolute;
+
+        right: 12px;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        color: #9ca3af;
+        font-size: 10px;
+        font-weight: 600;
+
+        pointer-events: none;
+    }
+
+    .marks-help {
+        display: block;
+
+        margin-top: 5px;
+
+        color: #9ca3af;
+        font-size: 9px;
+    }
+
+
+    /* =====================================================
+       DIVIDER
+    ====================================================== */
+
+    .marks-divider {
+        margin: 24px 0;
+
+        border: 0;
+        border-top: 1px solid #f3f4f6;
+    }
+
+
+    /* =====================================================
+       TOTAL / SUMMARY
+    ====================================================== */
+
+    .marks-summary {
+        margin-top: 22px;
+
+        padding: 15px 17px;
+
+        background: #f9fafb;
+        border: 1px solid #f0f1f3;
+        border-radius: 10px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .marks-summary-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .marks-summary-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+
+        background: #eef2ff;
+        color: #4f46e5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 14px;
+    }
+
+    .marks-summary-title {
+        color: #374151;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .marks-summary-subtitle {
+        display: block;
+
+        margin-top: 2px;
+
+        color: #9ca3af;
+        font-size: 9px;
+    }
+
+    .marks-summary-value {
+        color: #111827;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+
+    /* =====================================================
+       PUBLICATION INFORMATION
+    ====================================================== */
+
+    .internal1-info {
+        margin-top: 20px;
+        padding: 13px 15px;
+
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+
+        color: #64748b;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .internal1-info i {
+        margin-right: 5px;
+        color: #4f46e5;
+    }
+
+
+    /* =====================================================
+       FORM FOOTER
+    ====================================================== */
+
+    .marks-card-footer {
+        padding: 15px 22px;
+
+        background: #fafbfc;
+
+        border-top: 1px solid #e5e7eb;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .footer-note {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        color: #9ca3af;
+        font-size: 9px;
+    }
+
+    .footer-note i {
+        font-size: 11px;
+    }
+
+    .marks-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cancel-btn,
+    .save-btn,
+    .publish-internal1-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+
+        padding: 8px 14px;
+
+        border-radius: 8px;
+
+        font-size: 11px;
+        font-weight: 600;
+
+        transition: all .2s ease;
+    }
+
+    .cancel-btn {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+
+        color: #374151;
+        text-decoration: none;
+    }
+
+    .cancel-btn:hover {
+        background: #f9fafb;
+        color: #111827;
+    }
+
+    .save-btn {
+        background: #4f46e5;
+        border: 0;
+
+        color: #ffffff;
+    }
+
+    .save-btn:hover {
+        background: #4338ca;
+    }
+
+    .publish-internal1-btn {
+        background: #15803d;
+        border: 0;
+
+        color: #ffffff;
+    }
+
+    .publish-internal1-btn:hover {
+        background: #166534;
+    }
+
+    .publish-internal1-btn:disabled {
+        background: #d1d5db;
+        color: #6b7280;
+        cursor: not-allowed;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 900px) {
+
+        .student-info-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .student-info-item {
+            padding: 0;
+            border-right: none;
+        }
+
+        .marks-card-header {
+            align-items: flex-start;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+    }
+
+
+    @media (max-width: 768px) {
+
+        .marks-page-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .marks-back-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .student-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .marks-card-body {
+            padding: 18px;
+        }
+
+        .marks-card-footer {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .marks-actions {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .cancel-btn,
+        .save-btn,
+        .publish-internal1-btn {
+            flex: 1;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="marks-page">
+
+
+<!-- =================================================
+     PAGE HEADER
+================================================== -->
+
+<div class="marks-page-header">
+
+    <div class="marks-page-header-left">
+
+        <div class="marks-page-icon">
+            <i class="bi bi-pencil-square"></i>
+        </div>
+
+        <div>
+
+            <h2>Enter Marks</h2>
+
+            <p>
+                Enter and update assessment marks for this student.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="{% url 'faculty_students' %}"
+        class="marks-back-btn"
+    >
+
+        <i class="bi bi-arrow-left"></i>
+
+        Back to Students
+
+    </a>
+
+</div>
+
+
+<!-- =================================================
+     ERROR / SUCCESS MESSAGES
+================================================== -->
+
+{% if error %}
+
+    <div class="marks-alert marks-alert-error">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        <div>
+            {{ error }}
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="marks-alert
+            {% if message.tags == 'error' %}
+                marks-alert-error
+            {% else %}
+                marks-alert-success
+            {% endif %}
+        ">
+
+            {% if message.tags == 'error' %}
+                <i class="bi bi-exclamation-circle"></i>
+            {% else %}
+                <i class="bi bi-check-circle"></i>
+            {% endif %}
+
+            <div>
+                {{ message }}
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+<!-- =================================================
+     STUDENT INFORMATION
+================================================== -->
+
+<div class="student-info-card">
+
+    <div class="student-info-top">
+
+        <div class="student-main-avatar">
+
+            {{ student.first_name|first|upper }}
+
+        </div>
+
+        <div class="student-main-info">
+
+            <h4>
+                {{ student.full_name }}
+            </h4>
+
+            <p>
+                Student academic record
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="student-info-grid">
+
+
+        <!-- REGISTER NUMBER -->
+
+        <div class="student-info-item">
+
+            <span class="student-info-label">
+                Register Number
+            </span>
+
+            <div class="student-info-value">
+                {{ student.register_number }}
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT -->
+
+        <div class="student-info-item">
+
+            <span class="student-info-label">
+                Subject
+            </span>
+
+            <div class="student-info-value">
+                {{ subject.subject_name }}
+            </div>
+
+            <span class="student-info-secondary">
+                {{ subject.subject_code }}
+            </span>
+
+        </div>
+
+
+        <!-- SEMESTER -->
+
+        <div class="student-info-item">
+
+            <span class="student-info-label">
+                Semester
+            </span>
+
+            <div class="student-info-value">
+
+                Semester
+                {{ subject.semester.semester_number }}
+
+            </div>
+
+            <span class="student-info-secondary">
+
+                {{ student_semester.academic_year.year_name }}
+
+            </span>
+
+        </div>
+
+
+        <!-- ACADEMIC YEAR -->
+
+        <div class="student-info-item">
+
+            <span class="student-info-label">
+                Academic Year
+            </span>
+
+            <div class="student-info-value">
+
+                {{ student_semester.academic_year.year_name }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================================
+     MARKS FORM
+================================================== -->
+
+<form
+    method="POST"
+    id="marks-form"
+>
+
+    {% csrf_token %}
+
+
+    <div class="marks-card">
+
+
+        <!-- FORM HEADER -->
+
+        <div class="marks-card-header">
+
+            <div class="marks-card-title">
+
+                <div class="marks-card-icon">
+
+                    <i class="bi bi-journal-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Assessment Marks</h4>
+
+                    <p>
+                        Enter marks according to the maximum marks shown.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERNAL 1 PUBLICATION STATUS -->
+
+            {% if marks.internal_exam_1_published %}
+
+                <div class="publication-status publication-status-published">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Internal 1 Published
+
+                </div>
+
+            {% else %}
+
+                <div class="publication-status publication-status-pending">
+
+                    <i class="bi bi-clock"></i>
+
+                    Internal 1 Not Published
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- FORM BODY -->
+
+        <div class="marks-card-body">
+
+
+            <!-- INTERNAL ASSESSMENT -->
+
+            <div class="marks-section-title">
+
+                <i class="bi bi-clipboard-check"></i>
+
+                <span>
+                    Internal Assessment
+                </span>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- INTERNAL EXAM 1 -->
+
+                <div class="col-md-6">
+
+                    <div class="mark-field">
+
+                        <div class="mark-label-row">
+
+                            <label class="mark-label">
+                                Internal Exam 1
+                            </label>
+
+                            <span class="mark-max">
+                                Maximum 44
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-input-wrapper">
+
+                            <input
+                                type="number"
+                                name="internal_exam_1"
+                                class="form-control"
+                                min="0"
+                                max="44"
+                                step="0.01"
+                                value="{{ marks.internal_exam_1|default:'' }}"
+                                placeholder="Enter marks"
+                            >
+
+                            <span class="mark-unit">
+                                / 44
+                            </span>
+
+                        </div>
+
+                        <span class="marks-help">
+                            Maximum raw exam mark: 44
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTERNAL EXAM 2 -->
+
+                <div class="col-md-6">
+
+                    <div class="mark-field">
+
+                        <div class="mark-label-row">
+
+                            <label class="mark-label">
+                                Internal Exam 2
+                            </label>
+
+                            <span class="mark-max">
+                                Maximum 44
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-input-wrapper">
+
+                            <input
+                                type="number"
+                                name="internal_exam_2"
+                                class="form-control"
+                                min="0"
+                                max="44"
+                                step="0.01"
+                                value="{{ marks.internal_exam_2|default:'' }}"
+                                placeholder="Enter marks"
+                            >
+
+                            <span class="mark-unit">
+                                / 44
+                            </span>
+
+                        </div>
+
+                        <span class="marks-help">
+                            Maximum raw exam mark: 44
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUIZ 1 -->
+
+                <div class="col-md-6">
+
+                    <div class="mark-field">
+
+                        <div class="mark-label-row">
+
+                            <label class="mark-label">
+                                Quiz 1
+                            </label>
+
+                            <span class="mark-max">
+                                Maximum 6
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-input-wrapper">
+
+                            <input
+                                type="number"
+                                name="quiz_1"
+                                class="form-control"
+                                min="0"
+                                max="6"
+                                step="0.01"
+                                value="{{ marks.quiz_1|default:'' }}"
+                                placeholder="Enter marks"
+                            >
+
+                            <span class="mark-unit">
+                                / 6
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUIZ 2 -->
+
+                <div class="col-md-6">
+
+                    <div class="mark-field">
+
+                        <div class="mark-label-row">
+
+                            <label class="mark-label">
+                                Quiz 2
+                            </label>
+
+                            <span class="mark-max">
+                                Maximum 6
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-input-wrapper">
+
+                            <input
+                                type="number"
+                                name="quiz_2"
+                                class="form-control"
+                                min="0"
+                                max="6"
+                                step="0.01"
+                                value="{{ marks.quiz_2|default:'' }}"
+                                placeholder="Enter marks"
+                            >
+
+                            <span class="mark-unit">
+                                / 6
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ASSIGNMENT -->
+
+                <div class="col-md-6">
+
+                    <div class="mark-field">
+
+                        <div class="mark-label-row">
+
+                            <label class="mark-label">
+                                Assignment
+                            </label>
+
+                            <span class="mark-max">
+                                Maximum 5
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-input-wrapper">
+
+                            <input
+                                type="number"
+                                name="assignment_mark"
+                                class="form-control"
+                                min="0"
+                                max="5"
+                                step="0.01"
+                                value="{{ marks.assignment_mark|default:'' }}"
+                                placeholder="Enter marks"
+                            >
+
+                            <span class="mark-unit">
+                                / 5
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEMINAR -->
+
+                <div class="col-md-6">
+
+                    <div class="mark-field">
+
+                        <div class="mark-label-row">
+
+                            <label class="mark-label">
+                                Seminar
+                            </label>
+
+                            <span class="mark-max">
+                                Maximum 5
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-input-wrapper">
+
+                            <input
+                                type="number"
+                                name="seminar_mark"
+                                class="form-control"
+                                min="0"
+                                max="5"
+                                step="0.01"
+                                value="{{ marks.seminar_mark|default:'' }}"
+                                placeholder="Enter marks"
+                            >
+
+                            <span class="mark-unit">
+                                / 5
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="marks-divider">
+
+
+            <!-- SUMMARY -->
+
+            <div class="marks-summary">
+
+                <div class="marks-summary-left">
+
+                    <div class="marks-summary-icon">
+
+                        <i class="bi bi-calculator"></i>
+
+                    </div>
+
+                    <div>
+
+                        <div class="marks-summary-title">
+                            Internal Assessment
+                        </div>
+
+                        <span class="marks-summary-subtitle">
+                            Exam 1 /44 + Quiz 1 /6, Exam 2 /44 + Quiz 2 /6,
+                            Assignment /5 + Seminar /5 = Internal /60
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="marks-summary-value">
+                    / 60
+                </div>
+
+            </div>
+
+
+            <!-- INTERNAL 1 INFORMATION -->
+
+            <div class="internal1-info">
+
+                <i class="bi bi-info-circle"></i>
+
+                <strong>Internal Exam 1 Publication:</strong>
+
+                Enter and save both Internal Exam 1 and Quiz 1 marks first.
+                After saving, Internal 1 can be published to the student.
+                Only Internal Exam 1 and Quiz 1 marks become visible at this
+                stage. The complete Internal /60 result is published
+                separately by the Admin after all internal components
+                are completed.
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="marks-card-footer">
+
+            <div class="footer-note">
+
+                <i class="bi bi-info-circle"></i>
+
+                Please verify the entered marks before saving.
+
+            </div>
+
+
+            <div class="marks-actions">
+
+                <a
+                    href="{% url 'faculty_students' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+
+                <!-- SAVE MARKS -->
+
+                <button
+                    type="submit"
+                    form="marks-form"
+                    class="save-btn"
+                >
+
+                    <i class="bi bi-check-lg"></i>
+
+                    Save Marks
+
+                </button>
+
+
+                <!-- =============================================
+                     PUBLISH INTERNAL 1
+                     ============================================= -->
+
+                {% if marks.internal_exam_1_published %}
+
+                    <button
+                        type="button"
+                        class="publish-internal1-btn"
+                        disabled
+                    >
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Internal 1 Published
+
+                    </button>
+
+                {% else %}
+
+                    <button
+                        type="submit"
+                        form="publish-internal1-form"
+                        class="publish-internal1-btn"
+                        onclick="return confirm('Make sure you have saved the latest Internal Exam 1 and Quiz 1 marks before publishing. Continue?');"
+                    >
+
+                        <i class="bi bi-send"></i>
+
+                        Publish Internal 1
+
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+<!-- =================================================
+     SEPARATE INTERNAL 1 PUBLICATION FORM
+     ================================================= -->
+
+{% if not marks.internal_exam_1_published %}
+
+    <form
+        method="POST"
+        action="{% url 'publish_internal_exam_1' student.id subject.id %}"
+        id="publish-internal1-form"
+        style="display: none;"
+    >
+
+        {% csrf_token %}
+
+    </form>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}

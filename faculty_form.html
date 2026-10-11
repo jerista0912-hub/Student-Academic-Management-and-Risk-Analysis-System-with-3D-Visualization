@@ -1,0 +1,684 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}
+{{ title }} | College ERP
+{% endblock %}
+
+{% block page_heading %}
+{{ title }}
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .form-wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .page-intro {
+        margin-bottom: 25px;
+    }
+
+    .page-intro h5 {
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .form-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .form-card-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .form-card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .form-card-header h5 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    .form-card-header small {
+        color: #6b7280;
+    }
+
+    .form-card-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+        color: #374151;
+    }
+
+    .required {
+        color: #dc2626;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 44px;
+        border-radius: 9px;
+        border: 1px solid #d1d5db;
+        font-size: 14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 .2rem rgba(79,70,229,.10);
+    }
+
+    .help-text {
+        display: block;
+        margin-top: 5px;
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .field-error {
+        margin-top: 5px;
+        color: #dc2626;
+        font-size: 12px;
+    }
+
+    .form-errors {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .profile-preview {
+        width: 95px;
+        height: 95px;
+        border-radius: 16px;
+        object-fit: cover;
+        border: 1px solid #e5e7eb;
+        background: #f3f4f6;
+    }
+
+    .form-actions {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 18px 22px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .form-actions .btn {
+        min-width: 130px;
+        height: 44px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+    .faculty-id-box {
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+
+        .form-card-body {
+            padding: 18px;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="form-wrapper">
+
+
+<!-- =====================================================
+     PAGE INTRO
+====================================================== -->
+
+<div class="page-intro">
+
+    <h5>
+
+        {% if faculty %}
+            Edit Faculty
+        {% else %}
+            Add New Faculty
+        {% endif %}
+
+    </h5>
+
+    <p>
+
+        {% if faculty %}
+            Update the faculty member's information and department.
+        {% else %}
+            Register a new faculty member in the College ERP.
+        {% endif %}
+
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     FORM ERRORS
+====================================================== -->
+
+{% if form.non_field_errors %}
+
+    <div class="form-errors">
+
+        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+
+        {{ form.non_field_errors }}
+
+    </div>
+
+{% endif %}
+
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+
+    <!-- =================================================
+         FACULTY INFORMATION
+    ================================================== -->
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <div class="form-card-icon">
+                <i class="bi bi-person-badge-fill"></i>
+            </div>
+
+            <div>
+
+                <h5>Faculty Information</h5>
+
+                <small>
+                    Basic faculty identification details
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card-body">
+
+            <div class="row g-4">
+
+
+                <!-- FACULTY ID -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Faculty ID
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.faculty_id }}
+
+                    {% if form.faculty_id.errors %}
+
+                        <div class="field-error">
+                            {{ form.faculty_id.errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <span class="help-text">
+                        Enter the official faculty identification number.
+                    </span>
+
+                </div>
+
+
+                <!-- FIRST NAME -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        First Name
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.first_name }}
+
+                    {% if form.first_name.errors %}
+
+                        <div class="field-error">
+                            {{ form.first_name.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- LAST NAME -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Last Name
+                    </label>
+
+                    {{ form.last_name }}
+
+                    {% if form.last_name.errors %}
+
+                        <div class="field-error">
+                            {{ form.last_name.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Email
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.email }}
+
+                    {% if form.email.errors %}
+
+                        <div class="field-error">
+                            {{ form.email.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Phone Number
+                    </label>
+
+                    {{ form.phone }}
+
+                    {% if form.phone.errors %}
+
+                        <div class="field-error">
+                            {{ form.phone.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- DESIGNATION -->
+
+                {% if form.designation %}
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Designation
+                    </label>
+
+                    {{ form.designation }}
+
+                    {% if form.designation.errors %}
+
+                        <div class="field-error">
+                            {{ form.designation.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DEPARTMENT & ACADEMIC ROLE
+    ================================================== -->
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <div class="form-card-icon">
+                <i class="bi bi-building-fill"></i>
+            </div>
+
+            <div>
+
+                <h5>Department & Academic Role</h5>
+
+                <small>
+                    Assign the faculty member to an academic department
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card-body">
+
+            <div class="row g-4">
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Department
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    {{ form.department }}
+
+                    {% if form.department.errors %}
+
+                        <div class="field-error">
+                            {{ form.department.errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <span class="help-text">
+                        Select the department where this faculty member works.
+                    </span>
+
+                </div>
+
+
+                <!-- ADDITIONAL FIELDS IF PRESENT -->
+
+                {% if form.user %}
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        User Account
+                    </label>
+
+                    {{ form.user }}
+
+                    {% if form.user.errors %}
+
+                        <div class="field-error">
+                            {{ form.user.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+                {% if form.qualification %}
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Qualification
+                    </label>
+
+                    {{ form.qualification }}
+
+                    {% if form.qualification.errors %}
+
+                        <div class="field-error">
+                            {{ form.qualification.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+                {% if form.experience %}
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Experience
+                    </label>
+
+                    {{ form.experience }}
+
+                    {% if form.experience.errors %}
+
+                        <div class="field-error">
+                            {{ form.experience.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PROFILE PHOTO
+    ================================================== -->
+
+    {% if form.profile_photo %}
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <div class="form-card-icon">
+                <i class="bi bi-camera-fill"></i>
+            </div>
+
+            <div>
+
+                <h5>Profile Photo</h5>
+
+                <small>
+                    Faculty profile photograph
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card-body">
+
+            <div class="row align-items-center g-4">
+
+
+                <div class="col-auto">
+
+                    {% if faculty and faculty.profile_photo %}
+
+                        <img
+                            src="{{ faculty.profile_photo.url }}"
+                            class="profile-preview"
+                            alt="Faculty photo"
+                        >
+
+                    {% else %}
+
+                        <div class="profile-preview d-flex align-items-center justify-content-center">
+
+                            <i class="bi bi-person-badge text-secondary fs-2"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="col-md-7">
+
+                    <label class="form-label">
+                        Choose Photo
+                    </label>
+
+                    {{ form.profile_photo }}
+
+                    {% if form.profile_photo.errors %}
+
+                        <div class="field-error">
+                            {{ form.profile_photo.errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <span class="help-text">
+                        Use a clear JPG, JPEG or PNG image.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         FORM ACTIONS
+    ================================================== -->
+
+    <div class="form-actions">
+
+        <a
+            href="{% url 'manage_faculty' %}"
+            class="btn btn-light border"
+        >
+            <i class="bi bi-arrow-left me-1"></i>
+            Cancel
+        </a>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+
+            {% if faculty %}
+
+                <i class="bi bi-check-lg me-1"></i>
+                Update Faculty
+
+            {% else %}
+
+                <i class="bi bi-person-plus-fill me-1"></i>
+                Add Faculty
+
+            {% endif %}
+
+        </button>
+
+    </div>
+
+</form>
+
+
+</div>
+
+{% endblock %}

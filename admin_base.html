@@ -1,0 +1,329 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}College ERP | Admin{% endblock %}</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body class="admin-body">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="admin-sidebar sidebar" id="admin-sidebar" data-mobile-sidebar>
+
+    <a class="admin-brand" href="{% url 'admin_dashboard' %}">
+
+        <span class="admin-brand-mark">
+            <i class="bi bi-mortarboard-fill"></i>
+        </span>
+
+        <div>
+            <strong>College ERP</strong>
+            <small>Administration</small>
+        </div>
+
+    </a>
+
+    <button
+        type="button"
+        class="admin-sidebar-close"
+        data-mobile-menu-close
+        aria-label="Close navigation menu"
+    >
+        <i class="bi bi-x-lg"></i>
+    </button>
+
+
+    <nav class="admin-nav" aria-label="Admin navigation">
+
+    <div class="admin-nav-label">
+        Main
+    </div>
+
+    <a href="{% url 'admin_dashboard' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}is-active{% endif %}">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+    </a>
+
+
+    <!-- PEOPLE -->
+
+    <div class="admin-nav-label">
+        People
+    </div>
+
+    <a href="{% url 'manage_students' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'manage_students' or request.resolver_match.url_name == 'add_student' or request.resolver_match.url_name == 'import_students' %}is-active{% endif %}">
+        <i class="bi bi-people-fill"></i>
+        <span>Students</span>
+    </a>
+
+    <a href="{% url 'alumni_students' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'alumni_students' %}is-active{% endif %}">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>Alumni</span>
+    </a>
+
+    <a href="{% url 'manage_faculty' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'manage_faculty' or request.resolver_match.url_name == 'add_faculty' %}is-active{% endif %}">
+        <i class="bi bi-person-badge-fill"></i>
+        <span>Faculty</span>
+    </a>
+
+
+    <!-- ACADEMICS -->
+
+    <div class="admin-nav-label">
+        Academics
+    </div>
+
+    <a href="{% url 'manage_departments' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'manage_departments' or request.resolver_match.url_name == 'add_department' %}is-active{% endif %}">
+        <i class="bi bi-building-fill"></i>
+        <span>Departments</span>
+    </a>
+
+    <a href="{% url 'manage_subjects' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'manage_subjects' or request.resolver_match.url_name == 'add_subject' %}is-active{% endif %}">
+        <i class="bi bi-book-fill"></i>
+        <span>Subjects</span>
+    </a>
+
+    <a href="{% url 'semester_management' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'semester_management' or request.resolver_match.url_name == 'manage_academic_years' or request.resolver_match.url_name == 'create_academic_year' %}is-active{% endif %}">
+        <i class="bi bi-calendar3"></i>
+        <span>Academic Management</span>
+    </a>
+    <a href="{% url 'manage_batches' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'manage_batches' or request.resolver_match.url_name == 'add_batch' %}is-active{% endif %}">
+        <i class="bi bi-people-fill"></i>
+        <span>Batches</span>
+    </a>
+    <a href="{% url 'rank_holders' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'rank_holders' %}is-active{% endif %}">
+        <i class="bi bi-trophy-fill"></i>
+        <span>Rank Holders</span>
+    </a>
+    <a href="{% url 'reappear_students' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'reappear_students' %}is-active{% endif %}">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>Reappear Students</span>
+    </a>
+
+    <!-- ACADEMIC OPERATIONS -->
+
+    <div class="admin-nav-label">
+        Academic Operations
+    </div>
+
+    <a href="{% url 'manage_attendance' %}"
+   class="admin-nav-link {% if request.resolver_match.url_name == 'manage_attendance' or request.resolver_match.url_name == 'attendance_publication' %}is-active{% endif %}">
+    <i class="bi bi-calendar-check"></i>
+    <span>Attendance</span>
+</a>
+
+    <a href="{% url 'marks_dashboard' %}"
+       class="admin-nav-link {% if request.resolver_match.url_name == 'marks_dashboard' or request.resolver_match.url_name == 'semester_students_marks' %}is-active{% endif %}">
+        <i class="bi bi-bar-chart-line"></i>
+        <span>Marks & Results</span>
+    </a>
+
+    <a href="{% url 'day_order_list' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'day_order_list' %}is-active{% endif %}">
+        <i class="bi bi-calendar-week"></i>
+        <span>Day Orders</span>
+    </a>
+
+    <a href="{% url 'day_order_calendar' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'day_order_calendar' %}is-active{% endif %}">
+        <i class="bi bi-calendar-date"></i>
+        <span>Day Order Calendar</span>
+    </a>
+
+    <!-- AI -->
+
+    
+
+    
+
+
+    <!-- SYSTEM -->
+
+    <div class="admin-nav-label">
+        System
+    </div>
+
+    <a href="/admin/" class="admin-nav-link">
+        <i class="bi bi-gear-fill"></i>
+        <span>Django Admin</span>
+    </a>
+
+    <a href="{% url 'logout' %}" class="admin-nav-link admin-nav-link--logout">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Logout</span>
+    </a>
+
+</nav>
+
+</aside>
+
+<button
+    type="button"
+    class="admin-sidebar-overlay mobile-sidebar-overlay"
+    data-mobile-menu-close
+    aria-label="Close navigation menu"
+></button>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="admin-shell main">
+
+    <!-- TOPBAR -->
+
+    <header class="admin-topbar topbar">
+
+        <button
+            type="button"
+            class="admin-mobile-toggle mobile-menu-toggle"
+            data-mobile-menu-toggle
+            aria-controls="admin-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+        >
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="admin-page-heading">
+
+            <div>
+            <h1>
+                {% block page_heading %}
+                Dashboard
+                {% endblock %}
+            </h1>
+
+            <small>
+                College ERP administration
+            </small>
+
+            </div>
+        </div>
+
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div class="admin-profile-copy admin-info">
+
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+
+                <small>
+                    Administrator
+                </small>
+
+            </div>
+
+            <a
+                href="{% url 'logout' %}"
+                class="admin-profile-logout"
+                aria-label="Log out"
+                title="Log out"
+            >
+                <i class="bi bi-box-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <main class="admin-content content">
+
+        <nav class="erp-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'admin_dashboard' %}">Overview</a>
+            {% if request.resolver_match.url_name != 'admin_dashboard' %}
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                <span>
+                    {% if request.resolver_match.url_name == 'manage_students' or request.resolver_match.url_name == 'add_student' or request.resolver_match.url_name == 'import_students' %}People / Students
+                    {% elif request.resolver_match.url_name == 'alumni_students' %}People / Alumni
+                    {% elif request.resolver_match.url_name == 'manage_faculty' or request.resolver_match.url_name == 'add_faculty' %}People / Faculty
+                    {% elif request.resolver_match.url_name == 'manage_departments' or request.resolver_match.url_name == 'add_department' %}Academic Structure / Departments
+                    {% elif request.resolver_match.url_name == 'manage_subjects' or request.resolver_match.url_name == 'add_subject' %}Academic Structure / Subjects
+                    {% elif request.resolver_match.url_name == 'manage_batches' or request.resolver_match.url_name == 'add_batch' or request.resolver_match.url_name == 'batch_detail' or request.resolver_match.url_name == 'batch_students' or request.resolver_match.url_name == 'batch_semester_roster' or request.resolver_match.url_name == 'batch_department_students' %}Academic Structure / Batches
+                    {% elif request.resolver_match.url_name == 'semester_management' or request.resolver_match.url_name == 'manage_academic_years' or request.resolver_match.url_name == 'create_academic_year' %}Academic Structure / Academic Management
+                    {% elif request.resolver_match.url_name == 'manage_attendance' or request.resolver_match.url_name == 'attendance_publication' %}Academic Operations / Attendance
+                    {% elif request.resolver_match.url_name == 'marks_dashboard' or request.resolver_match.url_name == 'semester_students_marks' %}Academic Operations / Marks & Results
+                    {% elif request.resolver_match.url_name == 'rank_holders' %}Academic Operations / Rank Holders
+                    {% elif request.resolver_match.url_name == 'reappear_students' %}Academic Operations / Reappear Students
+                    {% elif request.resolver_match.url_name == 'day_order_list' or request.resolver_match.url_name == 'day_order_create' or request.resolver_match.url_name == 'day_order_calendar' %}Administration / Day Orders
+                    {% elif request.resolver_match.url_name == 'ai_prediction_students' or request.resolver_match.url_name == 'student_prediction' %}AI & Analytics / Student Analysis
+                    {% else %}Administration{% endif %}
+                </span>
+            {% endif %}
+        </nav>
+
+        {% if messages %}
+            <div class="erp-message-stack" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    (() => {
+        const sidebar = document.querySelector("[data-mobile-sidebar]");
+        const toggle = document.querySelector("[data-mobile-menu-toggle]");
+        const closeButtons = document.querySelectorAll("[data-mobile-menu-close]");
+        if (!sidebar || !toggle || !closeButtons.length) return;
+        const setMenuOpen = (isOpen) => {
+            sidebar.classList.toggle("is-open", isOpen);
+            closeButtons.forEach((close) => close.classList.toggle("is-visible", isOpen));
+            toggle.setAttribute("aria-expanded", String(isOpen));
+        };
+        toggle.addEventListener("click", () => setMenuOpen(true));
+        closeButtons.forEach((close) => close.addEventListener("click", () => setMenuOpen(false)));
+        sidebar.querySelectorAll("a[href]").forEach((link) => {
+            link.addEventListener("click", () => setMenuOpen(false));
+        });
+    })();
+</script>
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+</html>

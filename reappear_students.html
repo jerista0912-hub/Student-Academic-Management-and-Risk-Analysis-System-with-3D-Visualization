@@ -1,0 +1,1202 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Reappear Students | Admin Dashboard{% endblock %}
+
+{% block page_heading %}Reappear Students{% endblock %}
+
+{% block content %}
+
+<div class="reappear-page">
+
+<style>
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.reappear-page {
+    padding-bottom: 30px;
+}
+
+.reappear-page .panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.reappear-page .panel-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+}
+
+.reappear-page .panel-header h5 {
+    font-weight: 750;
+    color: #111827;
+}
+
+.reappear-page .panel-header small {
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FILTER SECTION
+   ========================================================= */
+
+.reappear-filter-panel {
+    margin-bottom: 22px;
+}
+
+.reappear-filter-body {
+    padding: 24px;
+    background: #f8fafc;
+}
+
+.reappear-filter-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 650;
+    color: #374151;
+}
+
+.reappear-filter-body .form-select {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.reappear-filter-body .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.reappear-filter-body .form-select:disabled {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.reappear-view-button {
+    min-height: 44px;
+    border-radius: 10px;
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   SELECTED SCOPE
+   ========================================================= */
+
+.selected-scope {
+    margin-bottom: 22px;
+    padding: 17px 20px;
+    border: 1px solid #dbeafe;
+    border-radius: 13px;
+    background: #eff6ff;
+}
+
+.selected-scope-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.selected-scope-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.selected-scope-details {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #475569;
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+   ========================================================= */
+
+.reappear-summary {
+    margin-bottom: 22px;
+}
+
+.reappear-summary-card {
+    height: 100%;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.reappear-summary-label {
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+}
+
+.reappear-summary-number {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 800;
+    color: #111827;
+}
+
+.reappear-summary-card.total {
+    border-left: 4px solid #4f46e5;
+}
+
+.reappear-summary-card.internal {
+    border-left: 4px solid #f59e0b;
+}
+
+.reappear-summary-card.external {
+    border-left: 4px solid #ef4444;
+}
+
+.reappear-summary-card.both {
+    border-left: 4px solid #7c3aed;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.reappear-table-wrapper {
+    overflow-x: auto;
+}
+
+.reappear-table {
+    margin-bottom: 0;
+    min-width: 1050px;
+}
+
+.reappear-table thead th {
+    padding: 14px 15px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+}
+
+.reappear-table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #eef2f7;
+    color: #334155;
+    font-size: 14px;
+}
+
+.reappear-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.reappear-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.student-name {
+    font-weight: 650;
+    color: #111827;
+}
+
+.register-number {
+    font-weight: 700;
+    color: #374151;
+}
+
+.subject-code {
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+.subject-name {
+    color: #475569;
+}
+
+
+/* =========================================================
+   FAILURE BADGES
+   ========================================================= */
+
+.failure-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.failure-internal {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.failure-external {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.failure-both {
+    background: #f5f3ff;
+    color: #6d28d9;
+}
+
+.result-reappear {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   EMPTY / INITIAL STATE
+   ========================================================= */
+
+.reappear-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.reappear-empty-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 23px;
+}
+
+.reappear-empty-state h6 {
+    margin-bottom: 6px;
+    color: #334155;
+    font-weight: 700;
+}
+
+.reappear-empty-state p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .reappear-filter-body {
+        padding: 18px;
+    }
+
+    .reappear-page .panel-header {
+        padding: 18px;
+    }
+
+    .reappear-summary-card {
+        padding: 17px;
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================================
+     FILTER PANEL
+     ========================================================= -->
+
+<div class="panel reappear-filter-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h5 class="mb-1">
+                <i class="bi bi-arrow-repeat me-2"></i>
+                Reappear Students
+            </h5>
+
+            <small class="text-muted">
+                Select an academic scope to view students with reappear results.
+            </small>
+        </div>
+
+    </div>
+
+
+    <div class="reappear-filter-body">
+
+        <form method="GET">
+
+            <div class="row g-3 align-items-end">
+
+
+                <!-- =================================================
+                     BATCH
+                     ================================================= -->
+
+                <div class="col-xl-3 col-lg-6 col-md-6">
+
+                    <label class="reappear-filter-label">
+                        Batch
+                    </label>
+
+                    <select
+                        name="batch"
+                        id="reappearBatch"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Select Batch
+                        </option>
+
+                        {% for batch in batches %}
+
+                        <option
+                            value="{{ batch.pk }}"
+                            {% if selected_batch_id == batch.pk|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ batch.batch_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACADEMIC YEAR
+                     ================================================= -->
+
+                <div class="col-xl-3 col-lg-6 col-md-6">
+
+                    <label class="reappear-filter-label">
+                        Academic Year
+                    </label>
+
+                    <select
+                        name="academic_year"
+                        id="reappearAcademicYear"
+                        class="form-select"
+                        required
+                        disabled
+                    >
+
+                        <option value="">
+                            Select Academic Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================================
+                     SEMESTER
+                     ================================================= -->
+
+                <div class="col-xl-2 col-lg-6 col-md-6">
+
+                    <label class="reappear-filter-label">
+                        Semester
+                    </label>
+
+                    <select
+                        name="semester"
+                        id="reappearSemester"
+                        class="form-select"
+                        required
+                        disabled
+                    >
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================================
+                     DEPARTMENT
+                     ================================================= -->
+
+                <div class="col-xl-2 col-lg-6 col-md-6">
+
+                    <label class="reappear-filter-label">
+                        Department
+                    </label>
+
+                    <select
+                        name="department"
+                        id="reappearDepartment"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        {% for department in departments %}
+
+                        <option
+                            value="{{ department.pk }}"
+                            {% if selected_department_id == department.pk|stringformat:"s" %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ department.department_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================================
+                     BUTTON
+                     ================================================= -->
+
+                <div class="col-xl-2 col-lg-12">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100 reappear-view-button"
+                    >
+                        <i class="bi bi-search me-1"></i>
+                        View Reappear
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if filters_selected %}
+
+
+<!-- =========================================================
+     SELECTED SCOPE
+     ========================================================= -->
+
+<div class="selected-scope">
+
+    <div class="selected-scope-title">
+        Selected Academic Scope
+    </div>
+
+    <div class="selected-scope-name">
+
+        {% if selected_department %}
+            {{ selected_department.department_name }}
+        {% endif %}
+
+    </div>
+
+    <div class="selected-scope-details">
+
+        {% if selected_batch %}
+            <strong>Batch:</strong>
+            {{ selected_batch.batch_name }}
+        {% endif %}
+
+        &nbsp; | &nbsp;
+
+        {% if selected_academic_year %}
+            <strong>Academic Year:</strong>
+            {{ selected_academic_year.year_name }}
+        {% endif %}
+
+        &nbsp; | &nbsp;
+
+        {% if selected_semester %}
+            <strong>Semester:</strong>
+            {{ selected_semester.semester_number }}
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SUMMARY
+     ========================================================= -->
+
+<div class="row g-3 reappear-summary">
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="reappear-summary-card total">
+
+            <div class="reappear-summary-label">
+                Total Reappear
+            </div>
+
+            <div class="reappear-summary-number">
+                {{ total_reappear }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="reappear-summary-card internal">
+
+            <div class="reappear-summary-label">
+                Internal Failed
+            </div>
+
+            <div class="reappear-summary-number">
+                {{ internal_failed_count }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="reappear-summary-card external">
+
+            <div class="reappear-summary-label">
+                External Failed
+            </div>
+
+            <div class="reappear-summary-number">
+                {{ external_failed_count }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="reappear-summary-card both">
+
+            <div class="reappear-summary-label">
+                Internal + External Failed
+            </div>
+
+            <div class="reappear-summary-number">
+                {{ both_failed_count }}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     RESULTS
+     ========================================================= -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h5 class="mb-1">
+                Reappear Result Details
+            </h5>
+
+            <small class="text-muted">
+                Results for the selected batch, academic year, semester and department.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel-body">
+
+        {% if reappear_rows %}
+
+        <div class="reappear-table-wrapper">
+
+            <table class="table table-hover align-middle reappear-table">
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Register Number</th>
+                        <th>Subject</th>
+                        <th>Internal /40</th>
+                        <th>External /60</th>
+                        <th>Total /100</th>
+                        <th>Failure Type</th>
+                        <th>Result</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for row in reappear_rows %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+
+                        <td>
+                            <span class="student-name">
+                                {{ row.student_semester.student.full_name }}
+                            </span>
+                        </td>
+
+
+                        <td>
+                            <span class="register-number">
+                                {{ row.student_semester.student.register_number }}
+                            </span>
+                        </td>
+
+
+                        <td>
+
+                            <div class="subject-code">
+                                {{ row.subject.subject_code }}
+                            </div>
+
+                            <div class="subject-name">
+                                {{ row.subject.subject_name }}
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            {% if row.internal_mark is not None %}
+                                {{ row.internal_mark }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if row.external_mark is not None %}
+                                {{ row.external_mark }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if row.display_total_mark is not None %}
+
+                                <strong>
+                                    {{ row.display_total_mark }}
+                                </strong>
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if row.failure_class == "internal" %}
+
+                                <span class="failure-badge failure-internal">
+                                    <i class="bi bi-journal-x"></i>
+                                    Internal Failed
+                                </span>
+
+                            {% elif row.failure_class == "external" %}
+
+                                <span class="failure-badge failure-external">
+                                    <i class="bi bi-file-earmark-x"></i>
+                                    External Failed
+                                </span>
+
+                            {% elif row.failure_class == "both" %}
+
+                                <span class="failure-badge failure-both">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    Internal + External Failed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="result-reappear">
+                                <i class="bi bi-arrow-repeat me-1"></i>
+                                REAPPEAR
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="reappear-empty-state">
+
+            <div class="reappear-empty-icon">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+
+            <h6>
+                No Reappear Records Found
+            </h6>
+
+            <p>
+                No reappear result was found for the selected academic scope.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+
+<!-- =========================================================
+     INITIAL STATE
+     ========================================================= -->
+
+<div class="panel">
+
+    <div class="reappear-empty-state">
+
+        <div class="reappear-empty-icon">
+            <i class="bi bi-funnel"></i>
+        </div>
+
+        <h6>
+            Select Academic Details
+        </h6>
+
+        <p>
+            Select Batch, Academic Year, Semester and Department
+            to view the corresponding reappear students.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- =========================================================
+     DJANGO JSON DATA
+     IMPORTANT:
+     This safely passes batch_semester_options to JavaScript.
+     ========================================================= -->
+
+{{ batch_semester_options|json_script:"batch-semester-options" }}
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+
+    /* =========================================================
+       ELEMENTS
+       ========================================================= */
+
+    const batchSelect =
+        document.getElementById("reappearBatch");
+
+    const academicYearSelect =
+        document.getElementById("reappearAcademicYear");
+
+    const semesterSelect =
+        document.getElementById("reappearSemester");
+
+
+    if (
+        !batchSelect ||
+        !academicYearSelect ||
+        !semesterSelect
+    ) {
+        return;
+    }
+
+
+    /* =========================================================
+       LOAD DJANGO JSON DATA
+       ========================================================= */
+
+    const jsonElement =
+        document.getElementById("batch-semester-options");
+
+
+    if (!jsonElement) {
+        console.error(
+            "Batch semester options JSON was not found."
+        );
+        return;
+    }
+
+
+    const batchSemesterOptions =
+        JSON.parse(jsonElement.textContent);
+
+
+    /* =========================================================
+       SELECTED VALUES FROM SERVER
+       Used after GET form submission.
+       ========================================================= */
+
+    const selectedAcademicYear =
+        "{{ selected_academic_year_id }}";
+
+    const selectedSemester =
+        "{{ selected_semester_id }}";
+
+
+    /* =========================================================
+       RESET SELECT
+       ========================================================= */
+
+    function resetSelect(
+        selectElement,
+        placeholder
+    ) {
+
+        selectElement.innerHTML = "";
+
+        const option =
+            document.createElement("option");
+
+        option.value = "";
+        option.textContent = placeholder;
+
+        selectElement.appendChild(option);
+
+        selectElement.disabled = true;
+    }
+
+
+    /* =========================================================
+       POPULATE ACADEMIC YEARS
+       Based on selected BATCH.
+       ========================================================= */
+
+    function populateAcademicYears() {
+
+        const batchId =
+            batchSelect.value;
+
+
+        resetSelect(
+            academicYearSelect,
+            "Select Academic Year"
+        );
+
+
+        resetSelect(
+            semesterSelect,
+            "Select Semester"
+        );
+
+
+        if (!batchId) {
+            return;
+        }
+
+
+        const academicYears = {};
+
+
+        batchSemesterOptions.forEach(function (item) {
+
+            if (
+                String(item.batch_id) ===
+                String(batchId)
+            ) {
+
+                academicYears[
+                    item.academic_year_id
+                ] =
+                    item.academic_year_name;
+
+            }
+
+        });
+
+
+        Object.keys(academicYears).forEach(
+            function (yearId) {
+
+                const option =
+                    document.createElement("option");
+
+                option.value = yearId;
+
+                option.textContent =
+                    academicYears[yearId];
+
+
+                if (
+                    String(yearId) ===
+                    String(selectedAcademicYear)
+                ) {
+
+                    option.selected = true;
+
+                }
+
+
+                academicYearSelect.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+        if (
+            Object.keys(academicYears).length > 0
+        ) {
+
+            academicYearSelect.disabled = false;
+
+            populateSemesters();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       POPULATE SEMESTERS
+       Based on selected BATCH + ACADEMIC YEAR.
+       ========================================================= */
+
+    function populateSemesters() {
+
+        const batchId =
+            batchSelect.value;
+
+        const academicYearId =
+            academicYearSelect.value;
+
+
+        resetSelect(
+            semesterSelect,
+            "Select Semester"
+        );
+
+
+        if (
+            !batchId ||
+            !academicYearId
+        ) {
+
+            return;
+
+        }
+
+
+        const semesters = {};
+
+
+        batchSemesterOptions.forEach(
+            function (item) {
+
+                if (
+                    String(item.batch_id) ===
+                    String(batchId)
+                    &&
+                    String(item.academic_year_id) ===
+                    String(academicYearId)
+                ) {
+
+                    semesters[
+                        item.semester_id
+                    ] =
+                        "Semester " +
+                        item.semester_number;
+
+                }
+
+            }
+        );
+
+
+        Object.keys(semesters).forEach(
+            function (semesterId) {
+
+                const option =
+                    document.createElement("option");
+
+                option.value =
+                    semesterId;
+
+                option.textContent =
+                    semesters[semesterId];
+
+
+                if (
+                    String(semesterId) ===
+                    String(selectedSemester)
+                ) {
+
+                    option.selected = true;
+
+                }
+
+
+                semesterSelect.appendChild(
+                    option
+                );
+
+            }
+        );
+
+
+        if (
+            Object.keys(semesters).length > 0
+        ) {
+
+            semesterSelect.disabled = false;
+
+        }
+
+    }
+
+
+    /* =========================================================
+       BATCH CHANGE
+       ========================================================= */
+
+    batchSelect.addEventListener(
+        "change",
+        function () {
+
+            populateAcademicYears();
+
+        }
+    );
+
+
+    /* =========================================================
+       ACADEMIC YEAR CHANGE
+       ========================================================= */
+
+    academicYearSelect.addEventListener(
+        "change",
+        function () {
+
+            populateSemesters();
+
+        }
+    );
+
+
+    /* =========================================================
+       INITIALIZE
+       Handles both:
+       1. Fresh page
+       2. Page after GET filter submission
+       ========================================================= */
+
+    populateAcademicYears();
+
+
+})();
+
+</script>
+
+
+</div>
+
+{% endblock %}

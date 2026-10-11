@@ -1,0 +1,66 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}{{ batch.batch_name }} | College ERP{% endblock %}
+{% block page_heading %}Batch Workspace{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+    <header class="dashboard-header">
+        <div>
+            <div class="dashboard-kicker">Academic Structure / Batches</div>
+            <h2>{{ batch.batch_name }}</h2>
+            <p>Cohort workspace for academic progression and department-level student access.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{% url 'batch_students' batch.id %}" class="btn btn-primary"><i class="bi bi-calendar3 me-1"></i>Manage timeline</a>
+            <a href="{% url 'manage_batches' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>All batches</a>
+        </div>
+    </header>
+
+    <section class="dashboard-section" aria-labelledby="batch-overview-heading">
+        <div class="dashboard-section-heading"><div><h3 id="batch-overview-heading">Batch overview</h3><p>Admission and progression context.</p></div></div>
+        <div class="dashboard-grid">
+            <article class="dashboard-card"><span class="dashboard-card-label">Admission year</span><p class="dashboard-card-value">{{ batch.admission_year }}</p><div class="dashboard-card-footer"><span>Cohort start</span></div></article>
+            <article class="dashboard-card"><span class="dashboard-card-label">Graduation year</span><p class="dashboard-card-value">{{ batch.graduation_year }}</p><div class="dashboard-card-footer"><span>Expected completion</span></div></article>
+            <article class="dashboard-card"><span class="dashboard-card-label">Current semester</span><p class="dashboard-card-value">{% if current_batch_semester %}S{{ current_batch_semester.semester.semester_number }}{% else %}--{% endif %}</p><div class="dashboard-card-footer"><span>{% if current_batch_semester %}{{ current_batch_semester.academic_year.year_name }}{% else %}No current mapping{% endif %}</span></div></article>
+            <article class="dashboard-card"><span class="dashboard-card-label">Departments</span><p class="dashboard-card-value">{{ departments|length }}</p><div class="dashboard-card-footer"><span>With students in this batch</span></div></article>
+        </div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="timeline-heading">
+        <div class="dashboard-section-heading"><div><h3 id="timeline-heading">Academic Timeline</h3><p>Each batch follows its own academic timeline, connecting semesters with their academic years and current status.</p></div></div>
+        <div class="dashboard-panel">
+            <div class="erp-timeline">
+                {% for entry in batch_semesters %}
+                    <a class="erp-timeline-step {% if entry.is_current and entry.status == 'active' %}is-current{% elif entry.status == 'completed' %}is-completed{% else %}is-upcoming{% endif %}" href="{% url 'batch_semester_roster' batch.id entry.id %}">
+                        <i class="bi {% if entry.is_current and entry.status == 'active' %}bi-circle-fill{% elif entry.status == 'completed' %}bi-check-circle{% else %}bi-clock{% endif %}"></i>
+                        <span>S{{ entry.semester.semester_number }} · {{ entry.academic_year.year_name }}</span>
+                    </a>
+                {% empty %}
+                    <div class="dashboard-empty"><i class="bi bi-diagram-3"></i><div><strong>No academic timeline available</strong><span>This batch has no BatchSemester mappings yet.</span></div></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="departments-heading">
+        <div class="dashboard-section-heading"><div><h3 id="departments-heading">Students by department</h3><p>Department groupings are derived from students assigned to this batch.</p></div></div>
+        <div class="dashboard-panel">
+            {% if departments %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Department</th><th>Students</th><th class="text-end">Action</th></tr></thead>
+                        <tbody>
+                            {% for department in departments %}
+                                <tr><td class="fw-semibold">{{ department.department_name }}</td><td>{{ department.student_count }}</td><td class="text-end"><a href="{% url 'batch_department_students' batch.id department.id %}" class="btn btn-sm btn-outline-primary">View students <i class="bi bi-arrow-right"></i></a></td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="dashboard-empty"><i class="bi bi-people"></i><div><strong>No students assigned yet</strong><span>Department groups will appear once students are added to this batch.</span></div></div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

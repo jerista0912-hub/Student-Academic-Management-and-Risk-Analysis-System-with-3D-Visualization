@@ -1,0 +1,248 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Day Orders</h1>
+            <p class="text-muted mb-0">
+                Manage subject periods by academic context.
+            </p>
+        </div>
+
+        <a
+            class="btn btn-primary"
+            href="{% url 'day_order_create' %}"
+        >
+            Create Day Order
+        </a>
+    </div>
+
+    <!-- Filters -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+
+            <h2 class="h5 mb-3">Filter Day Orders</h2>
+
+            <form method="get">
+                <div class="row g-3">
+
+                    <!-- Academic Year -->
+                    <div class="col-md-4">
+                        <label
+                            for="academic_year"
+                            class="form-label"
+                        >
+                            Academic Year
+                        </label>
+
+                        <select
+                            id="academic_year"
+                            name="academic_year"
+                            class="form-select"
+                        >
+                            <option value="">
+                                All Academic Years
+                            </option>
+
+                            {% for year in academic_years %}
+                                <option
+                                    value="{{ year.id }}"
+                                    {% if selected_academic_year|stringformat:"s" == year.id|stringformat:"s" %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ year.year_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="col-md-4">
+                        <label
+                            for="semester"
+                            class="form-label"
+                        >
+                            Semester
+                        </label>
+
+                        <select
+                            id="semester"
+                            name="semester"
+                            class="form-select"
+                        >
+                            <option value="">
+                                All Semesters
+                            </option>
+
+                            {% for semester in semesters %}
+                                <option
+                                    value="{{ semester.id }}"
+                                    {% if selected_semester|stringformat:"s" == semester.id|stringformat:"s" %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ semester }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="col-md-4">
+                        <label
+                            for="department"
+                            class="form-label"
+                        >
+                            Department
+                        </label>
+
+                        <select
+                            id="department"
+                            name="department"
+                            class="form-select"
+                        >
+                            <option value="">
+                                All Departments
+                            </option>
+
+                            {% for department in departments %}
+                                <option
+                                    value="{{ department.id }}"
+                                    {% if selected_department|stringformat:"s" == department.id|stringformat:"s" %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ department.department_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Apply Filters
+                    </button>
+
+                    <a
+                        href="{% url 'day_order_list' %}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Clear
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Day Orders -->
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Day Order</th>
+                        <th>Academic Context</th>
+                        <th>Periods</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for day_order in day_orders %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ day_order.display_name }}
+                        </td>
+
+                        <td>
+                            {{ day_order.department }}
+                            ·
+                            {{ day_order.semester }}
+                            ·
+                            {{ day_order.academic_year }}
+                        </td>
+
+                        <td>
+
+                            {% for period in day_order.periods.all %}
+
+                                <div>
+                                    <strong>
+                                        Period {{ period.period_number }}:
+                                    </strong>
+
+                                    {{ period.subject.subject_name }}
+
+                                    {% if period.subject.faculty %}
+                                        <span class="text-muted">
+                                            ({{ period.subject.faculty }})
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                            {% empty %}
+
+                                <span class="text-muted">
+                                    No periods configured.
+                                </span>
+
+                            {% endfor %}
+
+                        </td>
+
+                        <td class="text-end text-nowrap">
+
+                            <a
+                                class="btn btn-sm btn-outline-primary"
+                                href="{% url 'day_order_edit' day_order.id %}"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                class="btn btn-sm btn-outline-danger"
+                                href="{% url 'day_order_delete' day_order.id %}"
+                            >
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td
+                            colspan="4"
+                            class="text-center text-muted py-5"
+                        >
+                            No Day Orders found for the selected filters.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

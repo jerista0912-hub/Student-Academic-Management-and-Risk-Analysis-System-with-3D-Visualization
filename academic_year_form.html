@@ -1,0 +1,750 @@
+
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}
+    Add Academic Year | College ERP
+{% endblock %}
+
+{% block page_heading %}
+    Add Academic Year
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    /* =========================================================
+       ADD ACADEMIC YEAR — PROFESSIONAL ERP FORM
+       ========================================================= */
+
+    .academic-form-page {
+        max-width: 1050px;
+        margin: 0 auto;
+    }
+
+    /* ---------------------------------------------------------
+       BREADCRUMB
+       --------------------------------------------------------- */
+
+    .erp-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 18px;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    .erp-breadcrumb a {
+        color: #64748b;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .erp-breadcrumb a:hover {
+        color: #2563eb;
+    }
+
+    .erp-breadcrumb i {
+        font-size: 10px;
+        color: #cbd5e1;
+    }
+
+    .erp-breadcrumb-current {
+        color: #0f172a;
+        font-weight: 600;
+    }
+
+    /* ---------------------------------------------------------
+       PAGE HEADER
+       --------------------------------------------------------- */
+
+    .form-page-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 24px;
+    }
+
+    .form-page-icon {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 20px;
+    }
+
+    .form-page-title {
+        margin: 0;
+        color: #0f172a;
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -.02em;
+    }
+
+    .form-page-description {
+        margin: 5px 0 0;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* ---------------------------------------------------------
+       MAIN LAYOUT
+       --------------------------------------------------------- */
+
+    .form-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* ---------------------------------------------------------
+       FORM CARD
+       --------------------------------------------------------- */
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        padding: 19px 22px;
+        border-bottom: 1px solid #e8edf3;
+    }
+
+    .form-card-header h6 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .form-card-header p {
+        margin: 4px 0 0;
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .form-card-body {
+        padding: 24px 22px;
+    }
+
+    /* ---------------------------------------------------------
+       FORM GROUP
+       --------------------------------------------------------- */
+
+    .form-group {
+        margin-bottom: 21px;
+    }
+
+    .form-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .form-label-custom {
+        display: block;
+        margin-bottom: 7px;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+    .required-mark {
+        color: #dc2626;
+        margin-left: 2px;
+    }
+
+    .form-help {
+        margin-top: 5px;
+        color: #94a3b8;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* ---------------------------------------------------------
+       DJANGO FORM FIELDS
+       --------------------------------------------------------- */
+
+    .form-card-body input[type="text"],
+    .form-card-body input[type="date"],
+    .form-card-body input[type="number"],
+    .form-card-body select {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid #dbe2ea;
+        border-radius: 8px;
+        outline: none;
+        background: #fff;
+        color: #0f172a;
+        font-size: 13px;
+        transition: .15s ease;
+    }
+
+    .form-card-body input:focus,
+    .form-card-body select:focus {
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+    }
+
+    .form-card-body input::placeholder {
+        color: #94a3b8;
+    }
+
+    /* ---------------------------------------------------------
+       FIELD ERRORS
+       --------------------------------------------------------- */
+
+    .field-errors {
+        margin-top: 6px;
+        color: #dc2626;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .field-errors ul {
+        margin: 0;
+        padding-left: 17px;
+    }
+
+    .has-error input,
+    .has-error select {
+        border-color: #fca5a5 !important;
+        background: #fffafa;
+    }
+
+    .form-error-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-bottom: 22px;
+        padding: 12px 14px;
+        border: 1px solid #fecaca;
+        border-radius: 9px;
+        background: #fef2f2;
+        color: #991b1b;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .form-error-alert i {
+        margin-top: 1px;
+    }
+
+    /* ---------------------------------------------------------
+       DATE ROW
+       --------------------------------------------------------- */
+
+    .date-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* ---------------------------------------------------------
+       FORM ACTIONS
+       --------------------------------------------------------- */
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 25px;
+        padding-top: 19px;
+        border-top: 1px solid #edf1f5;
+    }
+
+    .btn-cancel {
+        min-height: 40px;
+        padding: 0 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1px solid #dbe2ea;
+        border-radius: 8px;
+        background: #fff;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .15s ease;
+    }
+
+    .btn-cancel:hover {
+        background: #f8fafc;
+        color: #0f172a;
+    }
+
+    .btn-create {
+        min-height: 40px;
+        padding: 0 17px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(37, 99, 235, .16);
+        transition: .15s ease;
+    }
+
+    .btn-create:hover {
+        background: #1d4ed8;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, .18);
+    }
+
+    /* ---------------------------------------------------------
+       INFORMATION PANEL
+       --------------------------------------------------------- */
+
+    .info-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .info-card-header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 15px;
+    }
+
+    .info-card-icon {
+        width: 31px;
+        height: 31px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 7px;
+        background: #fff;
+        color: #2563eb;
+        font-size: 14px;
+    }
+
+    .info-card-title {
+        margin: 0;
+        color: #0f172a;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .info-card-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .info-card-list li {
+        position: relative;
+        padding-left: 17px;
+        margin-bottom: 12px;
+        color: #64748b;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .info-card-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-card-list li::before {
+        content: "";
+        position: absolute;
+        left: 1px;
+        top: 7px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #94a3b8;
+    }
+
+    .structure-note {
+        margin-top: 18px;
+        padding: 12px;
+        border: 1px solid #dbeafe;
+        border-radius: 8px;
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .structure-note strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 11px;
+    }
+
+    /* ---------------------------------------------------------
+       RESPONSIVE
+       --------------------------------------------------------- */
+
+    @media (max-width: 900px) {
+
+        .form-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .info-card {
+            order: 2;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .academic-form-page {
+            width: 100%;
+        }
+
+        .form-page-title {
+            font-size: 21px;
+        }
+
+        .form-page-header {
+            margin-bottom: 20px;
+        }
+
+        .form-card-body {
+            padding: 19px 16px;
+        }
+
+        .date-fields {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .btn-cancel,
+        .btn-create {
+            width: 100%;
+        }
+    }
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="academic-form-page">
+
+    <!-- =====================================================
+         BREADCRUMB
+         ===================================================== -->
+
+    <div class="erp-breadcrumb">
+
+        <a href="{% url 'manage_academic_years' %}">
+            Academic Years
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span class="erp-breadcrumb-current">
+            Add Academic Year
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <div class="form-page-header">
+
+        <div class="form-page-icon">
+            <i class="bi bi-calendar-plus"></i>
+        </div>
+
+        <div>
+
+            <h1 class="form-page-title">
+                Add Academic Year
+            </h1>
+
+            <p class="form-page-description">
+                Create a new academic period that can be used to organize
+                semesters, batches, and student academic records.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN FORM LAYOUT
+         ===================================================== -->
+
+    <div class="form-layout">
+
+
+        <!-- =================================================
+             FORM
+             ================================================= -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <h6>
+                    Academic Year Details
+                </h6>
+
+                <p>
+                    Enter the official academic period information.
+                </p>
+
+            </div>
+
+
+            <div class="form-card-body">
+
+                <form
+                    method="POST"
+                    action="{% url 'create_academic_year' %}"
+                    novalidate
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- =====================================
+                         FORM-LEVEL ERRORS
+                         ===================================== -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="form-error-alert">
+
+                            <i class="bi bi-exclamation-circle-fill"></i>
+
+                            <div>
+                                {{ form.non_field_errors }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- =====================================
+                         ACADEMIC YEAR
+                         ===================================== -->
+
+                    <div class="form-group {% if form.year_name.errors %}has-error{% endif %}">
+
+                        <label
+                            for="{{ form.year_name.id_for_label }}"
+                            class="form-label-custom"
+                        >
+                            Academic Year
+                            <span class="required-mark">*</span>
+                        </label>
+
+                        {{ form.year_name }}
+
+                        <div class="form-help">
+                            Enter the official academic year label,
+                            for example 2026-2027.
+                        </div>
+
+                        {% if form.year_name.errors %}
+
+                            <div class="field-errors">
+                                {{ form.year_name.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- =====================================
+                         DATES
+                         ===================================== -->
+
+                    <div class="date-fields">
+
+
+                        <!-- START DATE -->
+
+                        <div class="form-group {% if form.start_date.errors %}has-error{% endif %}">
+
+                            <label
+                                for="{{ form.start_date.id_for_label }}"
+                                class="form-label-custom"
+                            >
+                                Start Date
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            {{ form.start_date }}
+
+                            <div class="form-help">
+                                First day of the academic period.
+                            </div>
+
+                            {% if form.start_date.errors %}
+
+                                <div class="field-errors">
+                                    {{ form.start_date.errors }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- END DATE -->
+
+                        <div class="form-group {% if form.end_date.errors %}has-error{% endif %}">
+
+                            <label
+                                for="{{ form.end_date.id_for_label }}"
+                                class="form-label-custom"
+                            >
+                                End Date
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            {{ form.end_date }}
+
+                            <div class="form-help">
+                                Last day of the academic period.
+                            </div>
+
+                            {% if form.end_date.errors %}
+
+                                <div class="field-errors">
+                                    {{ form.end_date.errors }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         ACTIONS
+                         ===================================== -->
+
+                    <div class="form-actions">
+
+                        <a
+                            href="{% url 'manage_academic_years' %}"
+                            class="btn-cancel"
+                        >
+                            <i class="bi bi-arrow-left"></i>
+                            Cancel
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="btn-create"
+                        >
+                            <i class="bi bi-check2"></i>
+                            Create Academic Year
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION PANEL
+             ================================================= -->
+
+        <aside class="info-card">
+
+            <div class="info-card-header">
+
+                <div class="info-card-icon">
+                    <i class="bi bi-info-lg"></i>
+                </div>
+
+                <h6 class="info-card-title">
+                    Academic Structure
+                </h6>
+
+            </div>
+
+
+            <ul class="info-card-list">
+
+                <li>
+                    Use the official academic-year naming convention
+                    used by your college.
+                </li>
+
+                <li>
+                    Set the correct start and end dates for the
+                    academic period.
+                </li>
+
+                <li>
+                    Semesters can later be associated with this
+                    academic year.
+                </li>
+
+                <li>
+                    Batches use their own semester timeline within
+                    the academic structure.
+                </li>
+
+                <li>
+                    Student academic records remain linked to their
+                    specific batch and semester context.
+                </li>
+
+            </ul>
+
+
+            <div class="structure-note">
+
+                <strong>
+                    Example
+                </strong>
+
+                2026-2027 → Semester 1 / Semester 2
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

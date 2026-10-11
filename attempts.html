@@ -1,0 +1,5 @@
+{% extends "faculty/base.html" %}
+{% block title %}Quiz Attempts | College ERP{% endblock %}
+{% block page_title %}{{ quiz.title }} attempts{% endblock %}
+{% block page_subtitle %}Submitted student results{% endblock %}
+{% block content %}<div class="container-fluid py-3"><div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><thead class="table-light"><tr><th>Student</th><th>Semester</th><th>Score</th><th>Submitted</th></tr></thead><tbody>{% for attempt in attempts %}<tr><td>{{ attempt.student.register_number }}<br><span class="text-muted small">{{ attempt.student.first_name }} {{ attempt.student.last_name }}</span></td><td>{% if attempt.student_semester %}Semester {{ attempt.student_semester.semester.semester_number }}{% else %}Legacy attempt{% endif %}</td><td><strong>{{ attempt.score }} / {{ quiz.total_marks }}</strong></td><td>{{ attempt.submitted_at|date:"d M Y, H:i" }}</td></tr>{% empty %}<tr><td colspan="4" class="text-center text-muted py-5">No attempts submitted yet.</td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

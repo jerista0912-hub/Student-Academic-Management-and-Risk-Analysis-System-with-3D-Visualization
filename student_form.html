@@ -1,0 +1,868 @@
+
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}
+    {{ title }} | College ERP
+{% endblock %}
+
+{% block page_heading %}
+    {{ title }}
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    .form-wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+
+    .page-intro {
+        margin-bottom: 25px;
+    }
+
+    .page-intro h5 {
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .form-card-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .form-card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .form-card-header h5 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    .form-card-header small {
+        color: #6b7280;
+    }
+
+    .form-card-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+        color: #374151;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 44px;
+        border-radius: 9px;
+        border: 1px solid #d1d5db;
+        font-size: 14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 .2rem rgba(79, 70, 229, .10);
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .required {
+        color: #dc2626;
+    }
+
+    .help-text {
+        display: block;
+        margin-top: 5px;
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .field-error {
+        margin-top: 5px;
+        color: #dc2626;
+        font-size: 12px;
+    }
+
+    .field-error ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .form-errors {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .profile-preview {
+        width: 95px;
+        height: 95px;
+        border-radius: 16px;
+        object-fit: cover;
+        border: 1px solid #e5e7eb;
+        background: #f3f4f6;
+    }
+
+    .form-actions {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 18px 22px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .form-actions .btn {
+        min-width: 130px;
+        height: 44px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+
+        .form-card-body {
+            padding: 18px;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-wrapper">
+
+
+    <!-- =====================================================
+         PAGE INTRO
+    ====================================================== -->
+
+    <div class="page-intro">
+
+        <h5>
+
+            {% if student %}
+                Edit Student
+            {% else %}
+                Add New Student
+            {% endif %}
+
+        </h5>
+
+        <p>
+
+            {% if student %}
+                Update the student's personal and academic information.
+            {% else %}
+                Register a new student in the College ERP.
+            {% endif %}
+
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         FORM ERRORS
+    ====================================================== -->
+
+    {% if form.non_field_errors %}
+
+        <div class="form-errors">
+
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+
+            {{ form.non_field_errors }}
+
+        </div>
+
+    {% endif %}
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="form-errors">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+
+        <!-- =================================================
+             PERSONAL INFORMATION
+        ================================================== -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+
+                    <h5>Personal Information</h5>
+
+                    <small>
+                        Student's basic personal details
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-card-body">
+
+                <div class="row g-4">
+
+
+                    <!-- FIRST NAME -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            First Name
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.first_name }}
+
+                        {% if form.first_name.errors %}
+
+                            <div class="field-error">
+                                {{ form.first_name.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- LAST NAME -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Last Name
+
+                        </label>
+
+                        {{ form.last_name }}
+
+                        {% if form.last_name.errors %}
+
+                            <div class="field-error">
+                                {{ form.last_name.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Email
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.email }}
+
+                        {% if form.email.errors %}
+
+                            <div class="field-error">
+                                {{ form.email.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Phone Number
+
+                        </label>
+
+                        {{ form.phone }}
+
+                        {% if form.phone.errors %}
+
+                            <div class="field-error">
+                                {{ form.phone.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- DATE OF BIRTH -->
+
+                    {% if form.date_of_birth %}
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Date of Birth
+
+                        </label>
+
+                        {{ form.date_of_birth }}
+
+                        {% if form.date_of_birth.errors %}
+
+                            <div class="field-error">
+                                {{ form.date_of_birth.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- GENDER -->
+
+                    {% if form.gender %}
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Gender
+
+                        </label>
+
+                        {{ form.gender }}
+
+                        {% if form.gender.errors %}
+
+                            <div class="field-error">
+                                {{ form.gender.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- ADDRESS -->
+
+                    {% if form.address %}
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+
+                            Address
+
+                        </label>
+
+                        {{ form.address }}
+
+                        {% if form.address.errors %}
+
+                            <div class="field-error">
+                                {{ form.address.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACADEMIC INFORMATION
+        ================================================== -->
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <h5>Academic Information</h5>
+
+                    <small>
+                        Student registration and academic details
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-card-body">
+
+                <div class="row g-4">
+
+
+                    <!-- REGISTER NUMBER -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Register Number
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.register_number }}
+
+                        {% if form.register_number.errors %}
+
+                            <div class="field-error">
+                                {{ form.register_number.errors }}
+                            </div>
+
+                        {% endif %}
+
+                        <span class="help-text">
+
+                            Enter the official college register number.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ADMISSION YEAR -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Admission Year
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.admission_year }}
+
+                        {% if form.admission_year.errors %}
+
+                            <div class="field-error">
+                                {{ form.admission_year.errors }}
+                            </div>
+
+                        {% endif %}
+
+                        <span class="help-text">
+                            Automatically determined from the selected batch.
+                        </span>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Department
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.department }}
+
+                        {% if form.department.errors %}
+
+                            <div class="field-error">
+                                {{ form.department.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- BATCH -->
+
+                    {% if form.batch %}
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+
+                            Batch
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        {{ form.batch }}
+
+                        {% if form.batch.errors %}
+
+                            <div class="field-error">
+                                {{ form.batch.errors }}
+                            </div>
+
+                        {% endif %}
+
+                        <span class="help-text">
+
+                            Select the student's academic batch.
+
+                        </span>
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROFILE PHOTO
+        ================================================== -->
+
+        {% if form.profile_photo %}
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+
+                    <i class="bi bi-camera-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <h5>Profile Photo</h5>
+
+                    <small>
+
+                        Upload the student's profile photograph
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-card-body">
+
+                <div class="row align-items-center g-4">
+
+
+                    <!-- CURRENT PHOTO -->
+
+                    <div class="col-auto">
+
+                        {% if student and student.profile_photo %}
+
+                            <img
+                                src="{{ student.profile_photo.url }}"
+                                class="profile-preview"
+                                alt="Student photo"
+                            >
+
+                        {% else %}
+
+                            <div
+                                class="profile-preview d-flex align-items-center justify-content-center"
+                            >
+
+                                <i class="bi bi-person-fill text-secondary fs-2"></i>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- UPLOAD -->
+
+                    <div class="col-md-7">
+
+                        <label class="form-label">
+
+                            Choose Photo
+
+                        </label>
+
+                        {{ form.profile_photo }}
+
+                        {% if form.profile_photo.errors %}
+
+                            <div class="field-error">
+                                {{ form.profile_photo.errors }}
+                            </div>
+
+                        {% endif %}
+
+                        <span class="help-text">
+
+                            Use a clear JPG, JPEG or PNG image.
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             FORM ACTIONS
+        ================================================== -->
+
+        <div class="form-actions">
+
+
+            <!-- CANCEL -->
+
+            <a
+                href="{% url 'manage_students' %}"
+                class="btn btn-light border"
+            >
+
+                <i class="bi bi-arrow-left me-1"></i>
+
+                Cancel
+
+            </a>
+
+
+            <!-- SAVE -->
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+
+                {% if student %}
+
+                    <i class="bi bi-check-lg me-1"></i>
+
+                    Update Student
+
+                {% else %}
+
+                    <i class="bi bi-person-plus-fill me-1"></i>
+
+                    Add Student
+
+                {% endif %}
+
+            </button>
+
+
+        </div>
+
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const batchSelect = document.getElementById("id_batch");
+    const departmentSelect = document.getElementById("id_department");
+    const admissionYearInput = document.getElementById("id_admission_year");
+
+    if (!batchSelect || !departmentSelect || !admissionYearInput) {
+        return;
+    }
+
+    function updateBatches() {
+
+        const departmentName = departmentSelect.options[
+            departmentSelect.selectedIndex
+        ]?.textContent.trim();
+
+        Array.from(batchSelect.options).forEach(function (option) {
+
+            if (!option.value) {
+                option.hidden = false;
+                return;
+            }
+
+            option.hidden = !departmentName || !option.textContent.trim().endsWith(
+                " - " + departmentName
+            );
+        });
+
+        const selectedOption = batchSelect.options[batchSelect.selectedIndex];
+
+        if (selectedOption && selectedOption.hidden) {
+            batchSelect.value = "";
+        }
+    }
+
+    function updateAdmissionYear() {
+
+        const selectedOption =
+            batchSelect.options[batchSelect.selectedIndex];
+
+        if (!selectedOption || !selectedOption.value) {
+
+            admissionYearInput.value = "";
+
+            return;
+        }
+
+        /*
+         * Batch options are rendered by Django.
+         * The admission year is supplied through
+         * data-admission-year.
+         */
+        const admissionYear =
+            selectedOption.getAttribute("data-admission-year");
+
+        if (admissionYear) {
+
+            admissionYearInput.value = admissionYear;
+
+        } else {
+
+            admissionYearInput.value = "";
+
+        }
+    }
+
+    batchSelect.addEventListener(
+        "change",
+        updateAdmissionYear
+    );
+
+    departmentSelect.addEventListener(
+        "change",
+        updateBatches
+    );
+
+    updateBatches();
+    updateAdmissionYear();
+
+});
+
+</script>
+

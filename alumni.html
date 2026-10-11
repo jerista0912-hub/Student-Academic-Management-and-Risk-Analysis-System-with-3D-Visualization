@@ -1,0 +1,1097 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Alumni | College ERP{% endblock %}
+
+{% block page_heading %}
+Alumni
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    /* =====================================================
+       PAGE HEADER
+    ===================================================== */
+
+    .page-intro {
+        margin-bottom: 24px;
+    }
+
+    .page-intro h5 {
+        margin: 0 0 5px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+
+    /* =====================================================
+       SUMMARY CARDS
+    ===================================================== */
+
+    .summary-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        height: 100%;
+    }
+
+    .summary-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .summary-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .summary-icon.students {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .summary-icon.filtered {
+        background: #ecfeff;
+        color: #0891b2;
+    }
+
+    .summary-icon.academic {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+    .summary-icon.graduation {
+        background: #f0fdf4;
+        color: #16a34a;
+    }
+
+    .summary-label {
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 16px;
+    }
+
+    .summary-value {
+        font-size: 26px;
+        font-weight: 700;
+        margin-top: 3px;
+    }
+
+
+    /* =====================================================
+       FILTER PANEL
+    ===================================================== */
+
+    .filter-panel {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+    .filter-title {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .search-wrapper {
+        position: relative;
+    }
+
+    .search-wrapper i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+    }
+
+    .search-wrapper input {
+        height: 44px;
+        padding-left: 42px;
+        border-radius: 9px;
+    }
+
+    .filter-panel select {
+        height: 44px;
+        border-radius: 9px;
+    }
+
+    .filter-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+
+    /* =====================================================
+       ALUMNI TABLE PANEL
+    ===================================================== */
+
+    .student-panel {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-top: 25px;
+    }
+
+    .student-panel-header {
+        padding: 20px 22px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .student-panel-header h5 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .student-panel-header small {
+        color: #6b7280;
+    }
+
+
+    /* =====================================================
+       TABLE
+    ===================================================== */
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .student-table {
+        margin: 0;
+        min-width: 1100px;
+    }
+
+    .student-table thead th {
+        background: #f8fafc;
+        color: #6b7280;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        padding: 14px 18px;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+    }
+
+    .student-table tbody td {
+        padding: 15px 18px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 13px;
+    }
+
+    .student-table tbody tr:hover {
+        background: #fafbff;
+    }
+
+    .student-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* =====================================================
+       STUDENT IDENTITY
+    ===================================================== */
+
+    .student-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 220px;
+    }
+
+    .student-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .student-name {
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .student-email {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+
+    /* =====================================================
+       REGISTER NUMBER
+    ===================================================== */
+
+    .register-number {
+        font-weight: 700;
+        color: #374151;
+    }
+
+
+    /* =====================================================
+       DEPARTMENT / BATCH
+    ===================================================== */
+
+    .department-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        background: #f3f4f6;
+        border-radius: 7px;
+        color: #374151;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .semester-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        background: #eef2ff;
+        color: #4338ca;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =====================================================
+       ALUMNI STATUS
+    ===================================================== */
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-alumni {
+        background: #eef2ff;
+        color: #4338ca;
+        border: 1px solid #c7d2fe;
+    }
+
+    .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+
+    /* =====================================================
+       CGPA
+    ===================================================== */
+
+    .cgpa-value {
+        font-weight: 700;
+        color: #111827;
+    }
+
+
+    /* =====================================================
+       VIEW ACTION
+    ===================================================== */
+
+    .action-button {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e5e7eb;
+        background: white;
+        color: #6b7280;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .action-button:hover {
+        background: #f3f4f6;
+        color: #111827;
+    }
+
+
+    /* =====================================================
+       EMPTY STATE
+    ===================================================== */
+
+    .empty-state {
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .empty-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        background: #f3f4f6;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        font-size: 30px;
+    }
+
+    .empty-state h5 {
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 768px) {
+
+        .student-panel-header {
+            align-items: flex-start;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .filter-actions {
+            width: 100%;
+        }
+
+        .filter-actions .btn {
+            flex: 1;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+
+
+{% for message in messages %}
+
+    <div class="alert alert-{{ message.tags }} mb-4">
+        {{ message }}
+    </div>
+
+{% endfor %}
+
+
+{% endif %}
+
+<!-- =====================================================
+     PAGE INTRO
+===================================================== -->
+
+<div class="page-intro">
+
+
+<h5>
+    Alumni
+</h5>
+
+<p>
+    Students who have completed their academic journey
+    and are recorded as alumni of the college.
+</p>
+
+
+</div>
+
+<!-- =====================================================
+     SUMMARY
+===================================================== -->
+
+<div class="row g-3">
+
+
+<!-- TOTAL ALUMNI -->
+
+<div class="col-xl-3 col-md-6">
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon students">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+        </div>
+
+        <div class="summary-label">
+            TOTAL ALUMNI
+        </div>
+
+        <div class="summary-value">
+            {{ total_alumni }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FILTERED ALUMNI -->
+
+<div class="col-xl-3 col-md-6">
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon filtered">
+                <i class="bi bi-funnel-fill"></i>
+            </div>
+
+        </div>
+
+        <div class="summary-label">
+            FILTERED ALUMNI
+        </div>
+
+        <div class="summary-value">
+            {{ filtered_alumni }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACADEMIC PROGRAMS -->
+
+<div class="col-xl-3 col-md-6">
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon academic">
+                <i class="bi bi-building"></i>
+            </div>
+
+        </div>
+
+        <div class="summary-label">
+            ACADEMIC PROGRAMS
+        </div>
+
+        <div class="summary-value">
+            {{ academic_programs }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LATEST GRADUATION -->
+
+<div class="col-xl-3 col-md-6">
+
+    <div class="summary-card">
+
+        <div class="summary-top">
+
+            <div class="summary-icon graduation">
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
+
+        </div>
+
+        <div class="summary-label">
+            LATEST GRADUATION
+        </div>
+
+        <div class="summary-value">
+
+            {% if latest_graduation_year %}
+                {{ latest_graduation_year }}
+            {% else %}
+                —
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- =====================================================
+     FILTER PANEL
+===================================================== -->
+
+<div class="filter-panel">
+
+
+<div class="filter-title">
+
+    <i class="bi bi-funnel me-2"></i>
+
+    Search & Filter Alumni
+
+</div>
+
+
+<form method="GET">
+
+    <div class="row g-3 align-items-end">
+
+
+        <!-- SEARCH -->
+
+        <div class="col-xl-5 col-lg-4">
+
+            <label class="form-label small fw-semibold">
+                Search
+            </label>
+
+            <div class="search-wrapper">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Register number, name or email..."
+                    value="{{ query }}"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- DEPARTMENT -->
+
+        <div class="col-xl-3 col-lg-3">
+
+            <label class="form-label small fw-semibold">
+                Department
+            </label>
+
+            <select
+                name="department"
+                class="form-select"
+            >
+
+                <option value="">
+                    All Departments
+                </option>
+
+                {% for department in departments %}
+
+                    <option
+                        value="{{ department.id }}"
+                        {% if selected_department == department.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ department.department_name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- BATCH -->
+
+        <div class="col-xl-2 col-lg-3">
+
+            <label class="form-label small fw-semibold">
+                Batch
+            </label>
+
+            <select
+                name="batch"
+                class="form-select"
+            >
+
+                <option value="">
+                    All Batches
+                </option>
+
+                {% for batch in batches %}
+
+                    <option
+                        value="{{ batch.id }}"
+                        {% if selected_batch == batch.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ batch.batch_name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- ACADEMIC YEAR -->
+
+        <div class="col-xl-2 col-lg-3">
+
+            <label class="form-label small fw-semibold">
+                Academic Year
+            </label>
+
+            <select
+                name="academic_year"
+                class="form-select"
+            >
+
+                <option value="">
+                    All Academic Years
+                </option>
+
+                {% for academic_year in academic_years %}
+
+                    <option
+                        value="{{ academic_year.id }}"
+                        {% if selected_academic_year == academic_year.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ academic_year.year_name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="col-xl-2 col-lg-2">
+
+            <div class="filter-actions">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    <i class="bi bi-search me-1"></i>
+                    Apply
+                </button>
+
+                <a
+                    href="{% url 'alumni_students' %}"
+                    class="btn btn-light border"
+                    title="Clear filters"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+</div>
+
+<!-- =====================================================
+     ALUMNI DIRECTORY
+===================================================== -->
+
+<div class="student-panel">
+
+
+<div class="student-panel-header">
+
+    <div>
+
+        <h5>
+            Alumni Directory
+        </h5>
+
+        <small>
+            Showing {{ filtered_alumni }}
+            alumn{{ filtered_alumni|pluralize:"us,i" }}
+        </small>
+
+    </div>
+
+</div>
+
+
+{% if alumni %}
+
+    <div class="table-responsive">
+
+        <table class="table student-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Student
+                    </th>
+
+                    <th>
+                        Register Number
+                    </th>
+
+                    <th>
+                        Department
+                    </th>
+
+                    <th>
+                        Batch
+                    </th>
+
+                    <th>
+                        Final Semester
+                    </th>
+
+                    <th>
+                        Academic Year
+                    </th>
+
+                    <th>
+                        CGPA
+                    </th>
+
+                    <th>
+                        Graduation Year
+                    </th>
+
+                    <th>
+                        Alumni Since
+                    </th>
+
+                    <th class="text-end">
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in alumni %}
+
+                    <tr>
+
+
+                        <!-- STUDENT -->
+
+                        <td>
+
+                            <div class="student-profile">
+
+                                <div class="student-avatar">
+
+                                    {% if student.first_name %}
+                                        {{ student.first_name|first|upper }}
+                                    {% else %}
+                                        S
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <div class="student-name">
+
+                                        {{ student.first_name }}
+                                        {{ student.last_name }}
+
+                                    </div>
+
+                                    <div class="student-email">
+
+                                        {{ student.email|default:"No email available" }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- REGISTER NUMBER -->
+
+                        <td>
+
+                            <span class="register-number">
+                                {{ student.register_number }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <td>
+
+                            {% if student.department %}
+
+                                <span class="department-badge">
+
+                                    <i class="bi bi-building"></i>
+
+                                    {{ student.department.department_name }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    Not assigned
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- BATCH -->
+
+                        <td>
+
+                            <span class="department-badge">
+
+                                <i class="bi bi-people"></i>
+
+                                {{ student.batch.batch_name }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- FINAL SEMESTER -->
+
+                        <td>
+
+                            {% if student.alumni_final_record %}
+
+                                <span class="semester-badge">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    Semester
+                                    {{ student.alumni_final_record.semester.semester_number }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACADEMIC YEAR -->
+
+                        <td>
+
+                            {% if student.alumni_final_record %}
+
+                                {{ student.alumni_final_record.academic_year.year_name }}
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- CGPA -->
+
+                        <td>
+
+                            {% if student.alumni_final_record.cgpa %}
+
+                                <span class="cgpa-value">
+                                    {{ student.alumni_final_record.cgpa }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- GRADUATION YEAR -->
+
+                        <td>
+
+                            {{ student.batch.graduation_year }}
+
+                        </td>
+
+
+                        <!-- ALUMNI SINCE -->
+
+                        <td>
+
+                            {% if student.alumni_at %}
+
+                                {{ student.alumni_at|date:"d M Y" }}
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    —
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td class="text-end">
+
+                            <a
+                                class="action-button"
+                                href="{% url 'student_academic_profile' student.id %}"
+                                title="View Alumni Profile"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+{% else %}
+
+
+    <!-- =================================================
+         EMPTY STATE
+    ================================================== -->
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="bi bi-mortarboard"></i>
+
+        </div>
+
+
+        <h5>
+            No Students Found
+        </h5>
+
+
+        <p>
+            No alumni records match the current
+            search or filters.
+        </p>
+
+
+        {% if query or selected_department or selected_batch or selected_academic_year %}
+
+            <a
+                href="{% url 'alumni_students' %}"
+                class="btn btn-outline-secondary"
+            >
+                <i class="bi bi-x-lg me-1"></i>
+                Clear Filters
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}

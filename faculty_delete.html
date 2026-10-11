@@ -1,0 +1,374 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Delete Faculty | College ERP{% endblock %}
+
+{% block page_heading %}
+Delete Faculty
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .delete-wrapper {
+        max-width: 700px;
+        margin: 30px auto;
+    }
+
+    .delete-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .delete-header {
+        padding: 24px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .delete-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: #fef2f2;
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .delete-header h5 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .delete-header p {
+        margin: 4px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .delete-body {
+        padding: 25px;
+    }
+
+    .warning-box {
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 22px;
+        color: #9a3412;
+        font-size: 14px;
+    }
+
+    .faculty-profile {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 25px;
+    }
+
+    .faculty-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .faculty-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .faculty-name {
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .faculty-id {
+        color: #6b7280;
+        font-size: 13px;
+        margin-top: 3px;
+    }
+
+    .faculty-details {
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .detail-item {
+        margin-bottom: 10px;
+    }
+
+    .detail-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .detail-label {
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .detail-value {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .delete-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .delete-actions .btn {
+        min-width: 120px;
+        border-radius: 9px;
+    }
+
+    @media (max-width: 576px) {
+
+        .delete-wrapper {
+            margin: 15px auto;
+        }
+
+        .delete-actions {
+            flex-direction: column-reverse;
+        }
+
+        .delete-actions .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-wrapper">
+
+
+<div class="delete-card">
+
+    <!-- HEADER -->
+
+    <div class="delete-header">
+
+        <div class="delete-icon">
+            <i class="bi bi-trash3-fill"></i>
+        </div>
+
+        <div>
+
+            <h5>
+                Delete Faculty Member
+            </h5>
+
+            <p>
+                Please review the faculty information before continuing.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <div class="delete-body">
+
+        <!-- WARNING -->
+
+        <div class="warning-box">
+
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+            <strong>Warning:</strong>
+
+            This action cannot be undone.
+            Deleting this faculty member may also affect
+            records associated with the faculty account.
+
+        </div>
+
+
+        <!-- FACULTY INFORMATION -->
+
+        <div class="faculty-profile">
+
+            <div class="faculty-row">
+
+                <div class="faculty-avatar">
+
+                    {{ faculty.first_name|first|upper }}
+
+                </div>
+
+
+                <div>
+
+                    <div class="faculty-name">
+
+                        {{ faculty.first_name }}
+                        {{ faculty.last_name }}
+
+                    </div>
+
+                    <div class="faculty-id">
+
+                        Faculty ID:
+                        {{ faculty.faculty_id }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DETAILS -->
+
+            <div class="faculty-details">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Email
+                            </div>
+
+                            <div class="detail-value">
+
+                                {{ faculty.email|default:"Not available" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Phone
+                            </div>
+
+                            <div class="detail-value">
+
+                                {{ faculty.phone|default:"Not available" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Designation
+                            </div>
+
+                            <div class="detail-value">
+
+                                {{ faculty.designation|default:"Not specified" }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                Department
+                            </div>
+
+                            <div class="detail-value">
+
+                                {% if faculty.department %}
+                                    {{ faculty.department.department_name }}
+                                {% else %}
+                                    Not assigned
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONFIRMATION FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a
+                    href="{% url 'manage_faculty' %}"
+                    class="btn btn-light border"
+                >
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    <i class="bi bi-trash3 me-1"></i>
+                    Delete Faculty
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</div>
+
+{% endblock %}

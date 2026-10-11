@@ -1,0 +1,689 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+
+<!-- ===================================================== -->
+<!-- HEADER -->
+<!-- ===================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            {{ batch.batch_name }}
+        </h2>
+
+        <p class="text-muted mb-0">
+            Cohort academic management
+        </p>
+
+    </div>
+
+    <a href="{% url 'manage_batches' %}"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Back to Batches
+
+    </a>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- BATCH INFORMATION -->
+<!-- ===================================================== -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <!-- Batch -->
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Batch
+                </small>
+
+                <h5 class="fw-bold">
+                    {{ batch.batch_name }}
+                </h5>
+
+            </div>
+
+
+            <!-- Students -->
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Students
+                </small>
+
+                <h5 class="fw-bold">
+                    {{ batch.students.count }}
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- BATCH SEMESTER LIFECYCLE -->
+<!-- ===================================================== -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+
+                    <i class="bi bi-arrow-up-circle me-2"></i>
+
+                    Academic Timeline
+
+                </h5>
+
+                <p class="text-muted mb-0">
+
+                    View the current progression for this batch and advance
+                    the academic timeline only to the next semester.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if batch_semesters %}
+
+            <div class="table-responsive mb-3">
+
+                <table class="table table-sm align-middle mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Semester</th>
+
+                            <th>Academic Year</th>
+
+                            <th>Status</th>
+
+                            <th>Current</th>
+
+                            <th>Students</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for batch_semester in batch_semesters %}
+
+                            <tr class="{% if batch_semester.is_current %}table-success{% endif %}">
+
+                                <td>
+
+                                    <strong>
+                                        Semester
+                                        {{ batch_semester.semester.semester_number }}
+                                    </strong>
+
+                                </td>
+
+                                <td>
+                                    {{ batch_semester.academic_year.year_name }}
+                                </td>
+
+                                <td>
+
+                                    {% if batch_semester.status == "active" %}
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    {% elif batch_semester.status == "completed" %}
+
+                                        <span class="badge bg-secondary">
+                                            Completed
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Upcoming
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if batch_semester.is_current %}
+
+                                        <span class="badge bg-primary">
+                                            Current
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="text-muted">—</span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    <a href="{% url 'batch_semester_roster' batch.id batch_semester.id %}"
+                                       class="btn btn-sm btn-outline-primary">
+
+                                        View Students
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ================================================= -->
+        <!-- CURRENT SEMESTER + NEXT SEMESTER -->
+        <!-- ================================================= -->
+
+        {% if current_batch_semester and next_batch_semester %}
+
+            <!-- Forward semester activation -->
+
+            <form method="POST"
+                  action="{% url 'activate_batch_semester' batch.id next_batch_semester.id %}"
+                  onsubmit="return confirm('Advance this batch from Semester {{ current_batch_semester.semester.semester_number }} to Semester {{ next_batch_semester.semester.semester_number }}?');">
+
+                {% csrf_token %}
+
+                <div class="alert alert-info mb-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                    <div>
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        Current batch semester:
+
+                        <strong>
+                            Semester
+                            {{ current_batch_semester.semester.semester_number }}
+                        </strong>.
+
+                        Next batch semester:
+
+                        <strong>
+                            Semester
+                            {{ next_batch_semester.semester.semester_number }}
+                        </strong>.
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+
+                        <i class="bi bi-arrow-right-circle me-1"></i>
+
+                        Activate Next Semester
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- ================================================= -->
+            <!-- CONTROLLED ROLLBACK -->
+            <!-- ================================================= -->
+
+            {% if current_batch_semester.semester.semester_number > 1 %}
+
+                <form method="POST"
+                      action="{% url 'reverse_batch_semester' batch.id current_batch_semester.id %}"
+                      onsubmit="return confirm('Reverse this batch from Semester {{ current_batch_semester.semester.semester_number }} to the previous semester? This is only allowed when the current semester has no academic activity.');"
+                      class="mt-2">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-outline-warning">
+
+                        <i class="bi bi-arrow-left-circle me-1"></i>
+
+                        Reverse to Previous Semester
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+
+        <!-- ================================================= -->
+        <!-- FINAL SEMESTER -->
+        <!-- ================================================= -->
+
+        {% elif current_batch_semester and not next_batch_semester %}
+
+            <div class="alert alert-success mb-0">
+
+                <i class="bi bi-check-circle me-2"></i>
+
+                <strong>
+                    Semester
+                    {{ current_batch_semester.semester.semester_number }}
+                </strong>
+
+                is the final semester for this batch.
+
+                No further batch semester activation is available.
+
+            </div>
+
+
+            <!-- Controlled rollback from final semester -->
+
+            {% if current_batch_semester.semester.semester_number > 1 %}
+
+                <form method="POST"
+                      action="{% url 'reverse_batch_semester' batch.id current_batch_semester.id %}"
+                      onsubmit="return confirm('Reverse this batch from Semester {{ current_batch_semester.semester.semester_number }} to the previous semester? This is only allowed when the current semester has no academic activity.');"
+                      class="mt-2">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-outline-warning">
+
+                        <i class="bi bi-arrow-left-circle me-1"></i>
+
+                        Reverse to Previous Semester
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+
+        <!-- ================================================= -->
+        <!-- NO CURRENT SEMESTER -->
+        <!-- ================================================= -->
+
+        {% else %}
+
+            <div class="alert alert-warning mb-0">
+
+                <i class="bi bi-exclamation-triangle me-2"></i>
+
+                No current semester is available for this batch.
+
+                Make sure the students have an active
+
+                <strong>
+                    StudentSemester
+                </strong>
+
+                record before promotion.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- ACADEMIC SEMESTERS -->
+<!-- ===================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div>
+
+        <h4 class="fw-bold mb-1">
+            Academic Semesters
+        </h4>
+
+        <p class="text-muted mb-0">
+            Select a semester to view student marks
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+
+    {% for item in semesters %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+
+                    <!-- ================================================= -->
+                    <!-- SEMESTER HEADER -->
+                    <!-- ================================================= -->
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+
+                        <div>
+
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2">
+
+                                Semester {{ item.number }}
+
+                            </span>
+
+                        </div>
+
+
+                        {% if item.student_count > 0 %}
+
+                            <span class="badge bg-success">
+
+                                {{ item.student_count }}
+
+                                Students
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+
+                                No Records
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- ACADEMIC YEAR -->
+                    <!-- ================================================= -->
+
+                    {% if item.academic_year %}
+
+                        <h5 class="fw-bold mb-1">
+
+                            {{ item.academic_year.year_name }}
+
+                        </h5>
+
+                        <p class="text-muted mb-3">
+
+                            Academic Year
+
+                        </p>
+
+                    {% else %}
+
+                        <h5 class="fw-bold text-muted mb-3">
+
+                            Academic Year Not Created
+
+                        </h5>
+
+                    {% endif %}
+
+
+                    <!-- ================================================= -->
+                    <!-- SEMESTER STATUS -->
+                    <!-- ================================================= -->
+
+                    {% if item.semester %}
+
+                        {% if item.semester.status == "active" %}
+
+                            <span class="badge bg-success mb-3">
+
+                                Active
+
+                            </span>
+
+                        {% elif item.semester.status == "completed" %}
+
+                            <span class="badge bg-dark mb-3">
+
+                                Completed
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark mb-3">
+
+                                Upcoming
+
+                            </span>
+
+                        {% endif %}
+
+                    {% endif %}
+
+
+                    <!-- ================================================= -->
+                    <!-- VIEW MARKS -->
+                    <!-- ================================================= -->
+
+                    {% if item.semester %}
+
+                        <a href="{% url 'semester_students_marks' batch.id item.semester.id %}"
+                           class="btn btn-primary w-100">
+
+                            <i class="bi bi-bar-chart-line me-1"></i>
+
+                            View Student Marks
+
+                        </a>
+
+                    {% else %}
+
+                        <button class="btn btn-secondary w-100"
+                                disabled>
+
+                            Semester Not Available
+
+                        </button>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    {% empty %}
+
+
+        <!-- ================================================= -->
+        <!-- NO SEMESTERS -->
+        <!-- ================================================= -->
+
+        <div class="col-12">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body text-center py-5">
+
+                    <i class="bi bi-calendar-x fs-1 text-muted"></i>
+
+                    <h5 class="mt-3">
+                        No Semesters Found
+                    </h5>
+
+                    <p class="text-muted">
+
+                        Academic semesters have not been created yet.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+<!-- ===================================================== -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ===================================================== -->
+
+<script>
+
+
+/* =========================================================
+   PROMOTION CONFIRMATION
+   ========================================================= */
+
+function confirmPromotion() {
+
+    const fromSelect =
+        document.getElementById("from_semester");
+
+    const toSelect =
+        document.getElementById("to_semester");
+
+
+    if (!fromSelect || !toSelect) {
+
+        return false;
+
+    }
+
+
+    if (!fromSelect.value || !toSelect.value) {
+
+        alert(
+            "Please select both semesters."
+        );
+
+        return false;
+
+    }
+
+
+    const fromNumber =
+        fromSelect.options[
+            fromSelect.selectedIndex
+        ].text;
+
+
+    const toNumber =
+        toSelect.options[
+            toSelect.selectedIndex
+        ].text;
+
+
+    return confirm(
+
+        "Are you sure you want to promote this batch?\n\n" +
+
+        "Batch: {{ batch.batch_name }}\n" +
+
+        fromNumber +
+        " → " +
+        toNumber +
+        "\n\n" +
+
+        "The previous semester will be marked as completed " +
+
+        "and a new StudentSemester record will be created.\n\n" +
+
+        "Existing marks and attendance will NOT be deleted."
+
+    );
+
+}
+
+
+/* =========================================================
+   CONTROLLED ROLLBACK CONFIRMATION
+   ========================================================= */
+
+function confirmRollback() {
+
+    return confirm(
+
+        "Are you sure you want to reverse the current semester?\n\n" +
+
+        "Batch: {{ batch.batch_name }}\n" +
+
+        "Current Semester: " +
+        "{{ current_batch_semester.semester.semester_number }}\n" +
+
+        "Previous Semester: " +
+        "{{ current_batch_semester.semester.semester_number|add:'-1' }}\n\n" +
+
+        "This reversal is allowed only when the current semester " +
+        "has no academic activity.\n\n" +
+
+        "Existing academic records are not deleted.\n\n" +
+
+        "Continue?"
+
+    );
+
+}
+
+
+</script>
+
+{% endblock %}

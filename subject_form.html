@@ -1,0 +1,591 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}
+{{ title }} | College ERP
+{% endblock %}
+
+{% block page_heading %}
+{{ title }}
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .form-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .page-intro {
+        margin-bottom: 25px;
+    }
+
+    .page-intro h5 {
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .form-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .form-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .form-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: #fff7ed;
+        color: #ea580c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .form-header h5 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .form-header p {
+        margin: 4px 0 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .form-body {
+        padding: 25px;
+    }
+
+    .form-section {
+        margin-bottom: 28px;
+    }
+
+    .form-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .section-title i {
+        color: #4f46e5;
+        margin-right: 7px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+        color: #374151;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 44px;
+        border-radius: 9px;
+        border-color: #d1d5db;
+        font-size: 14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 .2rem rgba(99,102,241,.12);
+    }
+
+    .required {
+        color: #dc2626;
+    }
+
+    .help-text {
+        margin-top: 5px;
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .error-box {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        border-radius: 9px;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .field-error {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .form-actions {
+        padding: 18px 25px;
+        background: #f8fafc;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .form-actions .btn {
+        min-width: 120px;
+        border-radius: 9px;
+    }
+
+    .subject-preview {
+        background: #f8fafc;
+        border: 1px dashed #d1d5db;
+        border-radius: 10px;
+        padding: 14px;
+        margin-top: 18px;
+    }
+
+    .subject-preview-title {
+        color: #6b7280;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        margin-bottom: 5px;
+    }
+
+    .subject-preview-text {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+
+        .form-body {
+            padding: 18px;
+        }
+
+        .form-actions {
+            padding: 15px 18px;
+            flex-direction: column-reverse;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="form-wrapper">
+
+
+<!-- =================================================
+     PAGE INTRO
+================================================== -->
+
+<div class="page-intro">
+
+    <h5>
+        {{ title }}
+    </h5>
+
+    <p>
+        {% if subject %}
+            Update the subject information and academic assignment.
+        {% else %}
+            Add a new subject to the college academic system.
+        {% endif %}
+    </p>
+
+</div>
+
+
+<!-- =================================================
+     FORM CARD
+================================================== -->
+
+<div class="form-card">
+
+    <!-- HEADER -->
+
+    <div class="form-header">
+
+        <div class="form-icon">
+            <i class="bi bi-book-fill"></i>
+        </div>
+
+        <div>
+
+            <h5>
+                Subject Information
+            </h5>
+
+            <p>
+                Enter the subject details below.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-body">
+
+            <!-- FORM ERRORS -->
+
+            {% if form.non_field_errors %}
+
+            <div class="error-box">
+
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                Please correct the errors below before submitting.
+
+                {% for error in form.non_field_errors %}
+
+                    <div class="mt-1">
+                        {{ error }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- =================================================
+                 BASIC INFORMATION
+            ================================================== -->
+
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <i class="bi bi-info-circle-fill"></i>
+
+                    Basic Information
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- SUBJECT CODE -->
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="{{ form.subject_code.id_for_label }}"
+                            class="form-label"
+                        >
+                            Subject Code
+                            <span class="required">*</span>
+                        </label>
+
+                        {{ form.subject_code }}
+
+                        {% if form.subject_code.errors %}
+
+                            {% for error in form.subject_code.errors %}
+
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                        <div class="help-text">
+                            Example: CS101, PHY201, CHEM301
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECT NAME -->
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="{{ form.subject_name.id_for_label }}"
+                            class="form-label"
+                        >
+                            Subject Name
+                            <span class="required">*</span>
+                        </label>
+
+                        {{ form.subject_name }}
+
+                        {% if form.subject_name.errors %}
+
+                            {% for error in form.subject_name.errors %}
+
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                        <div class="help-text">
+                            Enter the official subject name.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ACADEMIC ASSIGNMENT
+            ================================================== -->
+
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                    Academic Assignment
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="{{ form.department.id_for_label }}"
+                            class="form-label"
+                        >
+                            Department
+                            <span class="required">*</span>
+                        </label>
+
+                        {{ form.department }}
+
+                        {% if form.department.errors %}
+
+                            {% for error in form.department.errors %}
+
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- SEMESTER -->
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="{{ form.semester.id_for_label }}"
+                            class="form-label"
+                        >
+                            Semester
+                            <span class="required">*</span>
+                        </label>
+
+                        {{ form.semester }}
+
+                        {% if form.semester.errors %}
+
+                            {% for error in form.semester.errors %}
+
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CREDITS -->
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="{{ form.credits.id_for_label }}"
+                            class="form-label"
+                        >
+                            Credits
+                            <span class="required">*</span>
+                        </label>
+
+                        {{ form.credits }}
+
+                        {% if form.credits.errors %}
+
+                            {% for error in form.credits.errors %}
+
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                        <div class="help-text">
+                            Enter the credit value assigned to this subject.
+                        </div>
+
+                    </div>
+
+
+                    <!-- FACULTY -->
+
+                    {% if form.faculty %}
+
+                    <div class="col-md-6">
+
+                        <label
+                            for="{{ form.faculty.id_for_label }}"
+                            class="form-label"
+                        >
+                            Faculty
+                        </label>
+
+                        {{ form.faculty }}
+
+                        {% if form.faculty.errors %}
+
+                            {% for error in form.faculty.errors %}
+
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                        <div class="help-text">
+                            Assign the faculty member responsible for this subject.
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PREVIEW -->
+
+                {% if subject %}
+
+                <div class="subject-preview">
+
+                    <div class="subject-preview-title">
+                        Current Subject
+                    </div>
+
+                    <div class="subject-preview-text">
+
+                        {{ subject.subject_code }}
+                        —
+                        {{ subject.subject_name }}
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACTIONS
+        ================================================== -->
+
+        <div class="form-actions">
+
+            <a
+                href="{% url 'manage_subjects' %}"
+                class="btn btn-light border"
+            >
+                <i class="bi bi-x-lg me-1"></i>
+                Cancel
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+
+                {% if subject %}
+
+                    <i class="bi bi-check-lg me-1"></i>
+                    Update Subject
+
+                {% else %}
+
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add Subject
+
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</div>
+
+{% endblock %}

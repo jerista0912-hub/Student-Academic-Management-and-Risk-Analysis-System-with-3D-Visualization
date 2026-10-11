@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Exam Timetable | AI Digital Twin ERP{% endblock %}
+
+{% block content %}
+
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <p class="text-uppercase text-muted small fw-semibold mb-1">Academic schedule</p>
+            <h1 class="h3 mb-1">Exam Timetable</h1>
+
+
+        {% if current_semester %}
+            <p class="text-muted mb-0">
+                {{ current_semester.academic_year.year_name }}
+                · Semester {{ current_semester.semester.semester_number }}
+            </p>
+        {% else %}
+            <p class="text-muted mb-0">
+                Your current academic semester is not available.
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h2 class="h5 mb-1">Published Examinations</h2>
+        <p class="text-muted small mb-0">
+            Only examinations published for your current semester are shown.
+        </p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Exam Type</th>
+                    <th>Subject</th>
+                    <th>Exam Date</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for exam in exam_schedules %}
+                    <tr>
+                        <td>
+                            <span class="badge text-bg-primary">
+                                {{ exam.get_exam_type_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>{{ exam.subject.subject_code }}</strong>
+                            <br>
+                            <span class="text-muted small">
+                                {{ exam.subject.subject_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ exam.exam_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ exam.start_time|time:"H:i" }}
+                        </td>
+
+                        <td>
+                            {{ exam.end_time|time:"H:i" }}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5">
+                            No exam timetable has been published yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+</main>
+{% endblock %}

@@ -1,0 +1,667 @@
+
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Faculty | College ERP{% endblock %}
+
+{% block page_heading %}
+Faculty
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .page-intro {
+        margin-bottom: 25px;
+    }
+
+    .page-intro h5 {
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    /* ================================
+       TOOLBAR
+    ================================= */
+
+    .toolbar {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 22px;
+    }
+
+    .search-box {
+        position: relative;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+    }
+
+    .search-box input {
+        padding-left: 42px;
+        height: 44px;
+        border-radius: 9px;
+    }
+
+    /* ================================
+       FACULTY CARD
+    ================================= */
+
+    .faculty-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+        height: 100%;
+        transition: .2s;
+    }
+
+    .faculty-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    }
+
+    .faculty-header {
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .faculty-profile {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .faculty-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #ecfeff;
+        color: #0891b2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .faculty-name {
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.3;
+    }
+
+    .faculty-id {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .faculty-body {
+        padding: 20px;
+    }
+
+    /* ================================
+       INFO ROWS
+    ================================= */
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-bottom: 13px;
+    }
+
+    .info-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #f8fafc;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        min-width: 0;
+    }
+
+    .info-label {
+        display: block;
+        color: #9ca3af;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    .info-value {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 2px;
+        word-break: break-word;
+    }
+
+    .info-empty {
+        color: #9ca3af;
+        font-weight: 400;
+    }
+
+    /* ================================
+       DESIGNATION BADGE
+    ================================= */
+
+    .designation-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 9px;
+        border-radius: 7px;
+        background: #eef2ff;
+        color: #4338ca;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    /* ================================
+       FOOTER
+    ================================= */
+
+    .faculty-footer {
+        padding: 15px 20px;
+        border-top: 1px solid #e5e7eb;
+        background: #f9fafb;
+        display: flex;
+        gap: 8px;
+    }
+
+    .faculty-footer .btn {
+        flex: 1;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    /* ================================
+       EMPTY STATE
+    ================================= */
+
+    .empty-state {
+        background: white;
+        border: 1px dashed #d1d5db;
+        border-radius: 14px;
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 18px;
+        border-radius: 16px;
+        background: #f3f4f6;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+    }
+
+    .empty-state h5 {
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =====================================================
+     PAGE INTRO
+===================================================== -->
+
+<div class="page-intro">
+
+    <h5>Faculty Management</h5>
+
+    <p>
+        Manage faculty members, department assignments,
+        contact information and designations.
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     TOOLBAR
+===================================================== -->
+
+<div class="toolbar">
+
+    <div class="row align-items-center g-3">
+
+        <div class="col-lg-8">
+
+            <form method="GET">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search by faculty ID, name, email, phone or department..."
+                        value="{{ query }}"
+                    >
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="col-lg-4 text-lg-end">
+
+            <a
+                href="{% url 'add_faculty' %}"
+                class="btn btn-primary"
+            >
+                <i class="bi bi-person-plus-fill me-1"></i>
+                Add Faculty
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FACULTY GRID
+===================================================== -->
+
+{% if faculties %}
+
+<div class="row g-4">
+
+    {% for faculty in faculties %}
+
+    <div class="col-xl-4 col-lg-6">
+
+        <div class="faculty-card">
+
+            <!-- HEADER -->
+
+            <div class="faculty-header">
+
+                <div class="faculty-profile">
+
+                    <div class="faculty-avatar">
+
+                        {{ faculty.first_name|first|upper }}
+
+                    </div>
+
+                    <div>
+
+                        <div class="faculty-name">
+
+                            {{ faculty.first_name }}
+
+                            {% if faculty.last_name %}
+                                {{ faculty.last_name }}
+                            {% endif %}
+
+                        </div>
+
+                        <div class="faculty-id">
+
+                            Faculty ID:
+                            {{ faculty.faculty_id }}
+
+                        </div>
+
+                        <span class="badge bg-secondary mt-1">{{ faculty.get_status_display }}</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENU -->
+
+                <div class="dropdown">
+
+                    <button
+                        class="btn btn-light btn-sm"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        {% if faculty.status == "ACTIVE" %}
+                            <li><form method="post" action="{% url 'transition_faculty_lifecycle' faculty.id 'deactivate' %}">{% csrf_token %}<input type="hidden" name="reason" value="Administrative deactivation"><button class="dropdown-item" type="submit">Mark Inactive</button></form></li>
+                            <li><form method="post" action="{% url 'transition_faculty_lifecycle' faculty.id 'relieve' %}">{% csrf_token %}<input type="hidden" name="reason" value="Faculty relieved"><button class="dropdown-item" type="submit">Mark Relieved</button></form></li>
+                        {% elif faculty.status == "INACTIVE" %}
+                            <li><form method="post" action="{% url 'transition_faculty_lifecycle' faculty.id 'activate' %}">{% csrf_token %}<input type="hidden" name="reason" value="Faculty reactivated"><button class="dropdown-item" type="submit">Activate</button></form></li>
+                            <li><form method="post" action="{% url 'transition_faculty_lifecycle' faculty.id 'relieve' %}">{% csrf_token %}<input type="hidden" name="reason" value="Faculty relieved"><button class="dropdown-item" type="submit">Mark Relieved</button></form></li>
+                        {% endif %}
+
+                        <li>
+
+                            <a
+                                class="dropdown-item"
+                                href="{% url 'edit_faculty' faculty.id %}"
+                            >
+
+                                <i class="bi bi-pencil me-2"></i>
+
+                                Edit Faculty
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a
+                                class="dropdown-item text-danger"
+                                href="{% url 'delete_faculty' faculty.id %}"
+                            >
+
+                                <i class="bi bi-trash me-2"></i>
+
+                                Delete Faculty
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="faculty-body">
+
+                <!-- DESIGNATION -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-briefcase-fill"></i>
+
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Designation
+                        </span>
+
+                        {% if faculty.designation %}
+
+                            <span class="designation-badge">
+                                {{ faculty.designation }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="info-value info-empty">
+                                Not assigned
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-building-fill"></i>
+
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Department
+                        </span>
+
+                        {% if faculty.department %}
+
+                            <span class="info-value">
+                                {{ faculty.department.department_name }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="info-value info-empty">
+                                Not assigned
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Email
+                        </span>
+
+                        {% if faculty.email %}
+
+                            <span class="info-value">
+                                {{ faculty.email }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="info-value info-empty">
+                                Not available
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Phone
+                        </span>
+
+                        {% if faculty.phone %}
+
+                            <span class="info-value">
+                                {{ faculty.phone }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="info-value info-empty">
+                                Not available
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="faculty-footer">
+
+                <a
+                    href="{% url 'edit_faculty' faculty.id %}"
+                    class="btn btn-outline-primary"
+                >
+
+                    <i class="bi bi-pencil me-1"></i>
+
+                    Edit
+
+                </a>
+
+                <a
+                    href="{% url 'delete_faculty' faculty.id %}"
+                    class="btn btn-outline-danger"
+                >
+
+                    <i class="bi bi-trash me-1"></i>
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<!-- =====================================================
+     EMPTY STATE
+===================================================== -->
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+
+        <i class="bi bi-person-badge"></i>
+
+    </div>
+
+    <h5>
+        No Faculty Found
+    </h5>
+
+    <p>
+
+        {% if query %}
+
+            No faculty members match
+            "<strong>{{ query }}</strong>".
+
+        {% else %}
+
+            There are currently no faculty members
+            registered in the ERP.
+
+        {% endif %}
+
+    </p>
+
+    {% if query %}
+
+        <a
+            href="{% url 'manage_faculty' %}"
+            class="btn btn-outline-secondary me-2"
+        >
+            <i class="bi bi-arrow-counterclockwise me-1"></i>
+            Clear Search
+        </a>
+
+    {% endif %}
+
+    <a
+        href="{% url 'add_faculty' %}"
+        class="btn btn-primary"
+    >
+
+        <i class="bi bi-person-plus-fill me-1"></i>
+
+        Add Faculty
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

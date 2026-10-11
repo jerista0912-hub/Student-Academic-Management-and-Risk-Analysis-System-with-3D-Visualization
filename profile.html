@@ -1,0 +1,662 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+<style>
+
+    /* =====================================
+       PROFILE PAGE
+    ===================================== */
+
+    .profile-page {
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+
+    /* Header */
+
+    .profile-heading {
+        margin-bottom: 25px;
+    }
+
+    .profile-heading h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 6px;
+    }
+
+    .profile-heading p {
+        color: #64748b;
+        margin: 0;
+    }
+
+
+    /* Main profile card */
+
+    .profile-main-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+
+        box-shadow:
+            0 15px 45px rgba(15, 23, 42, 0.08);
+
+        border: 1px solid #eef2f7;
+    }
+
+
+    /* Profile top section */
+
+    .profile-cover {
+        height: 180px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #312e81,
+                #4f46e5,
+                #7c3aed
+            );
+
+        position: relative;
+    }
+
+
+    /* Decorative circles */
+
+    .profile-cover::before {
+        content: "";
+
+        position: absolute;
+
+        width: 250px;
+        height: 250px;
+
+        border-radius: 50%;
+
+        background: rgba(255,255,255,0.08);
+
+        right: -70px;
+        top: -100px;
+    }
+
+
+    .profile-cover::after {
+        content: "";
+
+        position: absolute;
+
+        width: 180px;
+        height: 180px;
+
+        border-radius: 50%;
+
+        background: rgba(255,255,255,0.06);
+
+        left: 35%;
+        top: 80px;
+    }
+
+
+    /* Profile information */
+
+    .profile-intro {
+        padding: 0 35px 30px;
+
+        position: relative;
+    }
+
+
+    /* Avatar */
+
+    .profile-avatar {
+        width: 125px;
+        height: 125px;
+
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                135deg,
+                #6366f1,
+                #8b5cf6
+            );
+
+        border: 7px solid white;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        color: white;
+
+        font-size: 48px;
+
+        position: relative;
+
+        margin-top: -62px;
+
+        box-shadow:
+            0 10px 25px rgba(0,0,0,0.15);
+    }
+
+
+    .profile-name {
+        margin-top: 15px;
+
+        font-size: 26px;
+
+        font-weight: 700;
+
+        color: #111827;
+    }
+
+
+    .profile-role {
+        color: #64748b;
+
+        font-size: 14px;
+    }
+
+
+    /* Status */
+
+    .profile-status {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        padding: 7px 13px;
+
+        border-radius: 20px;
+
+        background: #ecfdf5;
+
+        color: #059669;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        margin-top: 10px;
+    }
+
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+
+        border-radius: 50%;
+
+        background: #10b981;
+    }
+
+
+    /* =====================================
+       DETAILS SECTION
+    ===================================== */
+
+    .details-section {
+        padding: 30px 35px 35px;
+
+        border-top: 1px solid #eef2f7;
+    }
+
+
+    .section-title {
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .section-title-icon {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 10px;
+
+        background: #eef2ff;
+
+        color: #4f46e5;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    .section-title h5 {
+        margin: 0;
+
+        font-weight: 700;
+
+        color: #1e293b;
+    }
+
+
+    /* Details grid */
+
+    .details-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 18px;
+    }
+
+
+    .detail-box {
+        padding: 18px;
+
+        background: #f8fafc;
+
+        border: 1px solid #edf1f5;
+
+        border-radius: 14px;
+
+        transition: all 0.2s ease;
+    }
+
+
+    .detail-box:hover {
+        background: #f5f3ff;
+
+        border-color: #ddd6fe;
+
+        transform: translateY(-2px);
+    }
+
+
+    .detail-label {
+        display: block;
+
+        font-size: 11px;
+
+        text-transform: uppercase;
+
+        letter-spacing: 0.7px;
+
+        color: #94a3b8;
+
+        font-weight: 600;
+
+        margin-bottom: 7px;
+    }
+
+
+    .detail-value {
+        display: block;
+
+        font-size: 15px;
+
+        color: #1e293b;
+
+        font-weight: 600;
+
+        word-break: break-word;
+    }
+
+
+    /* Register number */
+
+    .register-box {
+        background:
+            linear-gradient(
+                135deg,
+                #eef2ff,
+                #f5f3ff
+            );
+
+        border-color: #ddd6fe;
+    }
+
+
+    .register-box .detail-value {
+        color: #4f46e5;
+    }
+
+
+    /* =====================================
+       RESPONSIVE
+    ===================================== */
+
+    @media (max-width: 768px) {
+
+        .profile-page {
+            width: 100%;
+        }
+
+        .profile-intro {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .details-section {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-cover {
+            height: 140px;
+        }
+
+        .profile-avatar {
+            width: 105px;
+            height: 105px;
+
+            font-size: 40px;
+
+            margin-top: -52px;
+        }
+
+        .profile-name {
+            font-size: 22px;
+        }
+    }
+
+</style>
+
+
+<div class="profile-page">
+
+
+    <!-- =====================================
+         PAGE TITLE
+    ===================================== -->
+
+    <div class="profile-heading">
+
+        <h2>
+            My Profile
+        </h2>
+
+        <p>
+            View your personal and academic information
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================
+         PROFILE CARD
+    ===================================== -->
+
+    <div class="profile-main-card">
+
+
+        <!-- Cover -->
+
+        <div class="profile-cover"></div>
+
+
+        <!-- Profile Introduction -->
+
+        <div class="profile-intro">
+
+
+            <!-- Avatar -->
+
+            <div class="profile-avatar">
+  {% if student.profile_photo %}
+
+                    <img src="{{ student.profile_photo.url }}"
+                         class="border shadow"
+                         width="140"
+                         height="140" style="border-radius: 50%;">
+
+                {% else %}
+
+                    <img src="https://via.placeholder.com/140"
+                         >
+
+                {% endif %}
+            </div>
+
+
+            <!-- Name -->
+
+            <div class="profile-name">
+
+                {{ student.first_name }}
+
+                {% if student.last_name %}
+                    {{ student.last_name }}
+                {% endif %}
+
+            </div>
+
+
+            <!-- Role -->
+
+            <div class="profile-role">
+
+                Student
+
+            </div>
+
+
+            <!-- Status -->
+
+            
+
+        </div>
+
+
+
+        <!-- =====================================
+             PERSONAL INFORMATION
+        ===================================== -->
+
+        <div class="details-section">
+
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+                <h5>
+                    Personal Information
+                </h5>
+
+            </div>
+
+
+            <div class="details-grid">
+
+
+                <!-- Register Number -->
+
+                <div class="detail-box register-box">
+
+                    <span class="detail-label">
+                        Register Number
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.register_number }}
+                    </span>
+
+                </div>
+
+
+                <!-- First Name -->
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        First Name
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.first_name }}
+                    </span>
+
+                </div>
+
+
+                <!-- Last Name -->
+
+                {% if student.last_name %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Last Name
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.last_name }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Email -->
+
+                {% if student.email %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Email Address
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.email }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Phone -->
+
+                {% if student.phone %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Phone Number
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.phone }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Department -->
+
+                {% if student.department %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Department
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.department }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Semester -->
+
+                {% if student.current_semester_record %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Semester
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.current_semester_record.semester }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Date of Birth -->
+
+                {% if student.date_of_birth %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Date of Birth
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.date_of_birth }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Gender -->
+
+                {% if student.gender %}
+
+                <div class="detail-box">
+
+                    <span class="detail-label">
+                        Gender
+                    </span>
+
+                    <span class="detail-value">
+                        {{ student.gender }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

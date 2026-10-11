@@ -1,0 +1,268 @@
+<nav class="erp-navbar">
+
+    <div class="navbar-brand-area">
+
+        <button
+            type="button"
+            class="mobile-menu-toggle"
+            data-mobile-menu-toggle
+            aria-controls="student-sidebar"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="{% url 'student_dashboard' %}" class="erp-brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+
+            <span>
+                AI Digital Twin ERP
+            </span>
+        </a>
+
+    </div>
+
+
+    <div class="navbar-user-area">
+
+        {% if student.profile_photo %}
+
+            <img
+                src="{{ student.profile_photo.url }}"
+                alt="Profile"
+                class="navbar-profile-image"
+            >
+
+        {% else %}
+
+            <div class="navbar-profile-placeholder">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+        {% endif %}
+
+
+        <div class="dropdown">
+
+            <button
+                class="navbar-user-button dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+            >
+
+                <span>
+                    {{ student.first_name }}
+                </span>
+
+            </button>
+
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                <li>
+                    <a
+                        class="dropdown-item"
+                        href="{% url 'student_profile' %}"
+                    >
+                        <i class="fa-solid fa-user me-2"></i>
+                        My Profile
+                    </a>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <a
+                        class="dropdown-item text-danger"
+                        href="{% url 'logout' %}"
+                    >
+                        <i class="fa-solid fa-right-from-bracket me-2"></i>
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<style>
+
+    .erp-navbar {
+        width: 100%;
+        height: 65px;
+        min-height: 65px;
+
+        background: linear-gradient(
+            135deg,
+            #182848,
+            #4b6cb7
+        );
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 0 25px;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        z-index: 1100;
+
+        box-shadow:
+            0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+
+    .navbar-brand-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+
+    .mobile-menu-toggle {
+        display: none;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 9px;
+        background: rgba(255,255,255,.12);
+        color: #ffffff;
+    }
+
+
+    .erp-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        color: #ffffff;
+        text-decoration: none;
+
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+
+    .erp-brand:hover {
+        color: #ffffff;
+    }
+
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 9px;
+
+        background: rgba(255,255,255,0.13);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 17px;
+    }
+
+
+    .navbar-user-area {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+
+    .navbar-profile-image,
+    .navbar-profile-placeholder {
+
+        width: 40px;
+        height: 40px;
+
+        border-radius: 50%;
+
+        object-fit: cover;
+
+        border: 2px solid rgba(255,255,255,0.8);
+    }
+
+
+    .navbar-profile-placeholder {
+
+        background: #ffffff;
+
+        color: #263b73;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+    }
+
+
+    .navbar-user-button {
+
+        border: none;
+        background: transparent;
+
+        color: #ffffff !important;
+
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+
+        padding: 8px 5px;
+    }
+
+
+    .navbar-user-button:hover,
+    .navbar-user-button:focus {
+        color: #ffffff !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+
+    @media (max-width: 600px) {
+
+        .mobile-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .erp-navbar {
+            padding: 0 12px;
+        }
+
+        .erp-brand {
+            font-size: 13px;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+        }
+
+        .navbar-profile-image,
+        .navbar-profile-placeholder {
+            width: 36px;
+            height: 36px;
+        }
+
+    }
+
+</style>

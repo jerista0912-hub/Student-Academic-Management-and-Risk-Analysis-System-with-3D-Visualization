@@ -1,5 +1,6 @@
 from django.apps import AppConfig
 
 
-class ResultsConfig(AppConfig):
-    name = 'results'
+class TimetableConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "timetable"

@@ -1,0 +1,17 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h1 class="h4 mb-3">Delete {{ day_order.display_name }}?</h1>
+            <p class="text-muted">This will remove the Day Order and its configured periods.</p>
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Delete Day Order</button>
+                <a class="btn btn-light border" href="{% url 'day_order_list' %}">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

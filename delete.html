@@ -1,0 +1,4 @@
+{% extends "faculty/base.html" %}
+{% block title %}Delete Quiz | College ERP{% endblock %}
+{% block page_title %}Delete quiz{% endblock %}
+{% block content %}<div class="container-fluid py-4"><div class="card border-0 shadow-sm"><div class="card-body p-4"><h1 class="h4">Delete {{ quiz.title }}?</h1><p class="text-muted">All questions and attempts for this quiz will be removed.</p><form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Delete quiz</button> <a class="btn btn-light border" href="{% url 'faculty_quiz_list' %}">Cancel</a></form></div></div></div>{% endblock %}

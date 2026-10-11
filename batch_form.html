@@ -1,0 +1,259 @@
+
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}
+    {{ title|default:"Add Batch" }} | College ERP
+{% endblock %}
+
+{% block page_heading %}
+    {{ title|default:"Add Batch" }}
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .form-card {
+        background: #ffffff;
+        border-radius: 18px;
+        border: 1px solid #e9ecef;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        padding: 24px 28px;
+        border-bottom: 1px solid #edf0f2;
+    }
+
+    .form-card-header h5 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .form-card-header p {
+        margin: 6px 0 0;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .form-card-body {
+        padding: 28px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #343a40;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 46px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        padding: 10px 14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        box-shadow: none;
+        border-color: #86b7fe;
+    }
+
+    .field-help {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 6px;
+    }
+
+    .required {
+        color: #dc3545;
+    }
+
+    .form-actions {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #edf0f2;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+
+    .btn {
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 500;
+    }
+
+    .alert {
+        border-radius: 10px;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid px-0">
+
+    <div class="row justify-content-center">
+
+        <div class="col-xl-9 col-lg-10">
+
+            <div class="form-card">
+
+                <!-- Header -->
+                <div class="form-card-header">
+
+                    <h5>
+                        <i class="bi bi-people me-2"></i>
+                        {{ title|default:"Add Batch" }}
+                    </h5>
+
+                    <p>
+                        Create an academic cohort shared by students across departments.
+                    </p>
+
+                </div>
+
+
+                <!-- Form -->
+                <div class="form-card-body">
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} mb-4">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+
+                    <form method="POST" action="{% if edit_mode %}{% url 'edit_batch' batch.id %}{% else %}{% url 'add_batch' %}{% endif %}">
+
+                        {% csrf_token %}
+
+
+                        <div class="row g-4">
+
+                            <!-- Batch Name -->
+                            <div class="col-md-6">
+                                
+
+                                <label for="batch_name" class="form-label">
+                                    Batch Name
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="batch_name"
+                                    name="batch_name"
+                                    class="form-control"
+                                    placeholder="Example: 2024-2027"
+                                    value="{{ request.POST.batch_name|default:'' }}"
+                                    maxlength="20"
+                                    required
+                                >
+
+                                <div class="field-help">
+                                    Enter a unique name for this batch.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Admission Year -->
+                            <div class="col-md-6">
+
+                                <label for="admission_year" class="form-label">
+                                    Admission Year
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="admission_year"
+                                    name="admission_year"
+                                    class="form-control"
+                                    placeholder="Example: 2024"
+                                    value="{{ request.POST.admission_year|default:'' }}"
+                                    min="2000"
+                                    max="2100"
+                                    required
+                                >
+
+                                <div class="field-help">
+                                    Year in which students joined the course.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Graduation Year -->
+                            <div class="col-md-6">
+
+                                <label for="graduation_year" class="form-label">
+                                    Graduation Year
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="graduation_year"
+                                    name="graduation_year"
+                                    class="form-control"
+                                    placeholder="Example: 2027"
+                                    value="{{ request.POST.graduation_year|default:'' }}"
+                                    min="2000"
+                                    max="2100"
+                                    required
+                                >
+
+                                <div class="field-help">
+                                    Expected year in which the batch will graduate.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Actions -->
+                        <div class="form-actions">
+
+                            <a
+                                href="{% url 'manage_batches' %}"
+                                class="btn btn-light border"
+                            >
+                                <i class="bi bi-arrow-left me-1"></i>
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                            >
+                                <i class="bi bi-check-lg me-1"></i>
+                                Save Batch
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

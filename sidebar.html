@@ -1,0 +1,641 @@
+<aside class="erp-sidebar" id="student-sidebar" data-mobile-sidebar> 
+
+
+<!-- HEADER --> 
+
+<div class="sidebar-header"> 
+
+    <div class="sidebar-logo"> 
+        <i class="fa-solid fa-graduation-cap"></i> 
+    </div> 
+
+    <div class="sidebar-title"> 
+
+        <h5>College ERP</h5> 
+
+        <small>Student Portal</small> 
+
+    </div> 
+
+</div> 
+
+
+<!-- STUDENT PROFILE --> 
+
+<div class="sidebar-profile"> 
+
+    <div class="profile-image-wrapper"> 
+
+        {% if student.profile_photo %} 
+
+            <img 
+                src="{{ student.profile_photo.url }}" 
+                alt="Student Profile" 
+                class="sidebar-profile-image" 
+            > 
+
+        {% else %} 
+
+            <div class="sidebar-profile-placeholder"> 
+                <i class="fa-solid fa-user"></i> 
+            </div> 
+
+        {% endif %} 
+
+    </div> 
+
+
+    <div class="sidebar-student-info"> 
+
+        <h6> 
+            {{ student.first_name }} 
+            {{ student.last_name }} 
+        </h6> 
+
+        <span> 
+            {{ student.register_number }} 
+        </span> 
+
+    </div> 
+
+</div> 
+
+
+<!-- MENU --> 
+
+<nav class="sidebar-menu"> 
+
+    <div class="sidebar-section-title"> 
+        MAIN 
+    </div> 
+
+
+    <a 
+        href="{% url 'student_dashboard' %}" 
+        class="sidebar-link" 
+    > 
+
+        <span class="sidebar-icon"> 
+            <i class="fa-solid fa-house"></i> 
+        </span> 
+
+        <span>Dashboard</span> 
+
+    </a> 
+
+
+    <a 
+        href="{% url 'student_profile' %}" 
+        class="sidebar-link" 
+    > 
+
+        <span class="sidebar-icon"> 
+            <i class="fa-solid fa-user"></i> 
+        </span> 
+
+        <span>My Profile</span> 
+
+    </a> 
+
+
+    <div class="sidebar-section-title"> 
+        ACADEMICS 
+    </div> 
+
+<a 
+    href="{% url 'student_attendance' %}" 
+    class="sidebar-link" 
+> 
+
+    <span class="sidebar-icon"> 
+        <i class="fa-solid fa-calendar-check"></i> 
+    </span> 
+
+    <span>Attendance</span> 
+
+</a>
+    <a 
+        href="{% url 'student_results' %}" 
+        class="sidebar-link" 
+    > 
+
+        <span class="sidebar-icon"> 
+            <i class="fa-solid fa-chart-line"></i> 
+        </span> 
+
+        <span>Results & GPA</span> 
+
+    </a> 
+
+
+
+    <a 
+        href="{% url 'student_quiz_list' %}" 
+        class="sidebar-link" 
+    > 
+
+        <span class="sidebar-icon"> 
+            <i class="fa-solid fa-clipboard-question"></i> 
+        </span> 
+
+        <span>Quiz</span> 
+
+    </a> 
+
+
+    <a 
+        href="{% url 'my_ai_analysis' %}" 
+        class="sidebar-link" 
+    > 
+
+        <span class="sidebar-icon"> 
+            <i class="fa-solid fa-cube"></i> 
+        </span> 
+
+        <span>AI Success Analysis</span> 
+
+    </a> 
+
+
+    <div class="sidebar-section-title"> 
+        ACCOUNT 
+    </div> 
+
+
+    <a 
+        href="{% url 'logout' %}" 
+        class="sidebar-link sidebar-logout" 
+    > 
+
+        <span class="sidebar-icon"> 
+            <i class="fa-solid fa-right-from-bracket"></i> 
+        </span> 
+
+        <span>Logout</span> 
+
+    </a> 
+
+</nav> 
+
+
+<!-- FOOTER --> 
+
+<div class="sidebar-footer"> 
+
+    <div class="sidebar-footer-icon"> 
+        <i class="fa-solid fa-shield-halved"></i> 
+    </div> 
+
+    <div> 
+
+        <strong>Student Portal</strong> 
+
+        <small>AI Digital Twin ERP</small> 
+
+    </div> 
+
+</div> 
+
+
+</aside> 
+
+<button
+type="button"
+class="mobile-sidebar-overlay"
+data-mobile-menu-close
+aria-label="Close navigation menu"
+
+> </button> 
+
+<style> 
+ 
+    /* ========================================== 
+       SIDEBAR 
+    ========================================== */ 
+ 
+    .erp-sidebar { 
+ 
+        position: fixed; 
+ 
+        top: 65px; 
+        left: 0; 
+        bottom: 0; 
+ 
+        width: 250px; 
+        min-width: 250px; 
+ 
+        background: linear-gradient( 
+            180deg, 
+            #182848 0%, 
+            #263b73 55%, 
+            #304b8f 100% 
+        ); 
+ 
+        color: #ffffff; 
+ 
+        display: flex; 
+        flex-direction: column; 
+ 
+        z-index: 1000; 
+ 
+        overflow-y: auto; 
+ 
+        box-shadow: 
+            4px 0 18px rgba(0,0,0,0.08); 
+    } 
+ 
+ 
+    /* SCROLLBAR */ 
+ 
+    .erp-sidebar::-webkit-scrollbar { 
+        width: 5px; 
+    } 
+ 
+    .erp-sidebar::-webkit-scrollbar-track { 
+        background: transparent; 
+    } 
+ 
+    .erp-sidebar::-webkit-scrollbar-thumb { 
+        background: rgba(255,255,255,0.18); 
+        border-radius: 10px; 
+    } 
+ 
+ 
+    /* HEADER */ 
+ 
+    .sidebar-header { 
+ 
+        height: 76px; 
+        min-height: 76px; 
+ 
+        padding: 0 18px; 
+ 
+        display: flex; 
+        align-items: center; 
+ 
+        gap: 11px; 
+ 
+        border-bottom: 
+            1px solid rgba(255,255,255,0.10); 
+    } 
+ 
+ 
+    .sidebar-logo { 
+ 
+        width: 40px; 
+        height: 40px; 
+ 
+        min-width: 40px; 
+ 
+        border-radius: 10px; 
+ 
+        background: 
+            rgba(255,255,255,0.13); 
+ 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+ 
+        font-size: 19px; 
+    } 
+ 
+ 
+    .sidebar-title h5 { 
+ 
+        margin: 0; 
+ 
+        color: #ffffff; 
+ 
+        font-size: 15px; 
+        font-weight: 700; 
+    } 
+ 
+ 
+    .sidebar-title small { 
+ 
+        display: block; 
+ 
+        margin-top: 2px; 
+ 
+        color: 
+            rgba(255,255,255,0.58); 
+ 
+        font-size: 10px; 
+    } 
+ 
+ 
+    /* PROFILE */ 
+ 
+    .sidebar-profile { 
+ 
+        margin: 16px 13px 10px; 
+ 
+        padding: 12px; 
+ 
+        border-radius: 12px; 
+ 
+        background: 
+            rgba(255,255,255,0.08); 
+ 
+        border: 
+            1px solid rgba(255,255,255,0.08); 
+ 
+        display: flex; 
+ 
+        align-items: center; 
+ 
+        gap: 10px; 
+    } 
+ 
+ 
+    .profile-image-wrapper { 
+ 
+        width: 43px; 
+        height: 43px; 
+ 
+        min-width: 43px; 
+    } 
+ 
+ 
+    .sidebar-profile-image, 
+    .sidebar-profile-placeholder { 
+ 
+        width: 43px; 
+        height: 43px; 
+ 
+        border-radius: 50%; 
+ 
+        object-fit: cover; 
+ 
+        border: 
+            2px solid rgba(255,255,255,0.75); 
+    } 
+ 
+ 
+    .sidebar-profile-placeholder { 
+ 
+        background: 
+            rgba(255,255,255,0.13); 
+ 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+ 
+        font-size: 16px; 
+    } 
+ 
+ 
+    .sidebar-student-info { 
+ 
+        min-width: 0; 
+        flex: 1; 
+    } 
+ 
+ 
+    .sidebar-student-info h6 { 
+ 
+        margin: 0 0 3px; 
+ 
+        color: #ffffff; 
+ 
+        font-size: 12px; 
+        font-weight: 600; 
+ 
+        white-space: nowrap; 
+ 
+        overflow: hidden; 
+ 
+        text-overflow: ellipsis; 
+    } 
+ 
+ 
+    .sidebar-student-info span { 
+ 
+        color: 
+            rgba(255,255,255,0.58); 
+ 
+        font-size: 9px; 
+    } 
+ 
+ 
+    /* MENU */ 
+ 
+    .sidebar-menu { 
+ 
+        flex: 1; 
+ 
+        padding: 4px 11px 10px; 
+    } 
+ 
+ 
+    .sidebar-section-title { 
+ 
+        padding: 14px 9px 7px; 
+ 
+        color: 
+            rgba(255,255,255,0.42); 
+ 
+        font-size: 9px; 
+ 
+        font-weight: 700; 
+ 
+        letter-spacing: 1px; 
+    } 
+ 
+ 
+    /* LINKS */ 
+ 
+    .sidebar-link { 
+ 
+        width: 100%; 
+ 
+        height: 43px; 
+ 
+        margin-bottom: 3px; 
+ 
+        padding: 0 9px; 
+ 
+        border-radius: 9px; 
+ 
+        display: flex; 
+ 
+        align-items: center; 
+ 
+        gap: 10px; 
+ 
+        color: 
+            rgba(255,255,255,0.80); 
+ 
+        text-decoration: none; 
+ 
+        font-size: 12px; 
+ 
+        font-weight: 500; 
+ 
+        transition: 
+            background 0.2s ease, 
+            color 0.2s ease; 
+    } 
+ 
+ 
+    .sidebar-link:hover { 
+ 
+        background: 
+            rgba(255,255,255,0.11); 
+ 
+        color: #ffffff; 
+    } 
+ 
+ 
+    .sidebar-icon { 
+ 
+        width: 30px; 
+        height: 30px; 
+ 
+        min-width: 30px; 
+ 
+        border-radius: 7px; 
+ 
+        display: flex; 
+ 
+        align-items: center; 
+        justify-content: center; 
+ 
+        font-size: 13px; 
+    } 
+ 
+ 
+    .sidebar-link:hover .sidebar-icon { 
+ 
+        background: 
+            rgba(255,255,255,0.10); 
+    } 
+ 
+ 
+    /* LOGOUT */ 
+ 
+    .sidebar-logout { 
+ 
+        color: #fecaca; 
+    } 
+ 
+ 
+    .sidebar-logout:hover { 
+ 
+        background: 
+            rgba(220,38,38,0.16); 
+ 
+        color: #ffffff; 
+    } 
+ 
+ 
+    /* FOOTER */ 
+ 
+    .sidebar-footer { 
+ 
+        margin: 8px 13px 15px; 
+ 
+        padding-top: 13px; 
+ 
+        border-top: 
+            1px solid rgba(255,255,255,0.10); 
+ 
+        display: flex; 
+ 
+        align-items: center; 
+ 
+        gap: 9px; 
+    } 
+ 
+ 
+    .sidebar-footer-icon { 
+ 
+        width: 29px; 
+        height: 29px; 
+ 
+        min-width: 29px; 
+ 
+        border-radius: 7px; 
+ 
+        background: 
+            rgba(255,255,255,0.08); 
+ 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+ 
+        color: 
+            rgba(255,255,255,0.65); 
+ 
+        font-size: 11px; 
+    } 
+ 
+ 
+    .sidebar-footer strong { 
+ 
+        display: block; 
+ 
+        color: 
+            rgba(255,255,255,0.82); 
+ 
+        font-size: 9px; 
+    } 
+ 
+ 
+    .sidebar-footer small { 
+ 
+        display: block; 
+ 
+        margin-top: 1px; 
+ 
+        color: 
+            rgba(255,255,255,0.42); 
+ 
+        font-size: 8px; 
+    } 
+ 
+ 
+    .mobile-sidebar-overlay { 
+        display: none; 
+    } 
+ 
+ 
+    /* ========================================== 
+       MOBILE 
+    ========================================== */ 
+ 
+    @media (max-width: 991px) { 
+ 
+        .erp-sidebar { 
+ 
+            position: fixed; 
+            top: 65px; 
+            left: 0; 
+            bottom: 0; 
+            width: min(290px, calc(100vw - 24px)); 
+            min-width: 0; 
+            height: calc(100vh - 65px); 
+            z-index: 1200; 
+            transform: translateX(-105%); 
+            transition: transform .22s ease; 
+        } 
+ 
+        .erp-sidebar.is-open { 
+            transform: translateX(0); 
+        } 
+ 
+        .mobile-sidebar-overlay { 
+            position: fixed; 
+            inset: 65px 0 0; 
+            z-index: 1150; 
+            border: 0; 
+            background: rgba(9, 18, 39, .48); 
+        } 
+ 
+        .mobile-sidebar-overlay.is-visible { 
+            display: block; 
+        } 
+ 
+    } 
+ 
+</style>

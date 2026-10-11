@@ -1,0 +1,268 @@
+
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Delete Subject | College ERP{% endblock %}
+
+{% block page_heading %}
+    Delete Subject
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .delete-wrapper {
+        max-width: 650px;
+        margin: 50px auto;
+    }
+
+    .delete-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .delete-header {
+        padding: 32px 28px 20px;
+    }
+
+    .delete-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #fff7ed;
+        color: #ea580c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+    }
+
+    .delete-header h4 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .delete-header p {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .subject-preview {
+        margin: 10px 28px 20px;
+        padding: 20px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    .subject-code {
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        margin-bottom: 5px;
+    }
+
+    .subject-name {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .subject-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .info-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 9px;
+        border-radius: 7px;
+        background: white;
+        border: 1px solid #e5e7eb;
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .warning-box {
+        margin: 0 28px 25px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .warning-box i {
+        margin-right: 7px;
+    }
+
+    .delete-footer {
+        padding: 20px 28px;
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-danger {
+        background: #dc2626;
+        border-color: #dc2626;
+    }
+
+    .btn-danger:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="delete-wrapper">
+
+    <div class="delete-card">
+
+        <!-- HEADER -->
+
+        <div class="delete-header">
+
+            <div class="delete-icon">
+                <i class="bi bi-book-fill"></i>
+            </div>
+
+            <h4>
+                Delete Subject?
+            </h4>
+
+            <p>
+                You are about to permanently delete this subject.
+                Please review the details before continuing.
+            </p>
+
+        </div>
+
+
+        <!-- SUBJECT DETAILS -->
+
+        <div class="subject-preview">
+
+            <div class="subject-code">
+                Subject Code
+            </div>
+
+            <div class="subject-name">
+                {{ subject.subject_code }}
+                -
+                {{ subject.subject_name }}
+            </div>
+
+
+            <div class="subject-info">
+
+                {% if subject.department %}
+
+                    <span class="info-badge">
+                        <i class="bi bi-building"></i>
+                        {{ subject.department.department_name }}
+                    </span>
+
+                {% endif %}
+
+
+                {% if subject.semester %}
+
+                    <span class="info-badge">
+                        <i class="bi bi-calendar3"></i>
+                        Semester {{ subject.semester.semester_number }}
+                    </span>
+
+                {% endif %}
+
+
+                {% if subject.credits %}
+
+                    <span class="info-badge">
+                        <i class="bi bi-award"></i>
+                        {{ subject.credits }} Credits
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- WARNING -->
+
+        <div class="warning-box">
+
+            <i class="bi bi-exclamation-triangle-fill"></i>
+
+            <strong>Warning:</strong>
+
+            Deleting this subject may affect related
+            attendance, marks, quiz and result records
+            depending on your database relationships.
+
+        </div>
+
+
+        <!-- DELETE FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="delete-footer">
+
+                <a
+                    href="{% url 'manage_subjects' %}"
+                    class="btn btn-outline-secondary"
+                >
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    <i class="bi bi-trash3 me-1"></i>
+                    Delete Subject
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

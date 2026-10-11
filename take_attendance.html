@@ -1,0 +1,682 @@
+{% extends "faculty/base.html" %}
+
+{% block title %}
+Take Attendance | College ERP
+{% endblock %}
+
+{% block page_title %}
+Take Attendance
+{% endblock %}
+
+{% block page_subtitle %}
+{{ subject.subject_code }} — {{ subject.subject_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+
+<div class="page-header-left">
+
+    <div class="page-header-icon">
+        <i class="bi bi-calendar-check-fill"></i>
+    </div>
+
+    <div>
+        <h2>
+            Take Attendance
+        </h2>
+
+        <p>
+            Record attendance for
+            {{ subject.subject_name }}
+        </p>
+    </div>
+
+</div>
+
+<a
+    href="{% url 'faculty_attendance' %}"
+    class="btn btn-outline-secondary"
+>
+    <i class="bi bi-arrow-left me-1"></i>
+    Attendance History
+</a>
+
+
+</div>
+
+<!-- =====================================================
+     ATTENDANCE CLOSING STATUS
+====================================================== -->
+
+{% if attendance_closed %}
+
+<div class="alert alert-danger d-flex align-items-center mb-4">
+
+
+<i class="bi bi-lock-fill fs-4 me-3"></i>
+
+<div>
+
+    <strong>
+        Attendance Closed
+    </strong>
+
+    <div>
+        Attendance entry and editing are no longer allowed
+        for this semester.
+    </div>
+
+    {% if attendance_closing_date %}
+
+    <small>
+        Closed from
+        {{ attendance_closing_date|date:"d M Y" }}
+    </small>
+
+    {% endif %}
+
+</div>
+
+
+</div>
+
+{% elif attendance_already_entered %}
+
+<div class="alert alert-success d-flex align-items-center mb-4">
+
+
+<i class="bi bi-check-circle-fill fs-4 me-3"></i>
+
+<div>
+
+    <strong>
+        Attendance Already Entered
+    </strong>
+
+    <div>
+        Attendance for
+        <strong>{{ selected_date }}</strong>
+
+        {% if selected_period %}
+            — Period {{ selected_period.period_number }}
+        {% endif %}
+
+        has already been completely recorded.
+    </div>
+
+    <small>
+        Attendance cannot be entered again for this period.
+    </small>
+
+</div>
+
+
+</div>
+
+{% elif attendance_closing_date %}
+
+<div class="alert alert-warning d-flex align-items-center mb-4">
+
+
+<i class="bi bi-clock-fill fs-4 me-3"></i>
+
+<div>
+
+    <strong>
+        Attendance Entry Open
+    </strong>
+
+    <div>
+        Attendance entry is available until
+        <strong>
+            {{ attendance_closing_date|date:"d M Y" }}
+        </strong>.
+    </div>
+
+</div>
+
+
+</div>
+
+{% endif %}
+
+<!-- =====================================================
+     SUBJECT INFORMATION
+====================================================== -->
+
+<div class="faculty-card">
+
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <small class="text-muted">
+            Subject
+        </small>
+
+        <h6 class="fw-bold mt-1">
+            {{ subject.subject_code }}
+            -
+            {{ subject.subject_name }}
+        </h6>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <small class="text-muted">
+            Semester
+        </small>
+
+        <h6 class="fw-bold mt-1">
+            Semester
+            {{ subject.semester.semester_number }}
+        </h6>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <small class="text-muted">
+            Academic Year
+        </small>
+
+        <h6 class="fw-bold mt-1">
+            {{ subject.semester.academic_year.year_name }}
+        </h6>
+
+    </div>
+
+
+    <div class="col-md-2">
+
+        <small class="text-muted">
+            Students
+        </small>
+
+        <h6 class="fw-bold mt-1">
+            {{ student_semesters|length }}
+        </h6>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- =====================================================
+     ATTENDANCE FORM
+====================================================== -->
+
+<form method="POST">
+
+
+{% csrf_token %}
+
+
+<!-- =================================================
+     DATE + PERIOD
+================================================== -->
+
+<div class="faculty-card">
+
+    <div class="row g-4">
+
+        <!-- DATE -->
+
+        <div class="col-md-6">
+
+            <label
+                for="attendance_date_display"
+                class="form-label fw-semibold mb-2"
+            >
+                Attendance Date
+            </label>
+
+            <input
+                type="text"
+                id="attendance_date_display"
+                class="form-control"
+                value="{{ selected_date|date:'d/m/Y' }}"
+                placeholder="DD/MM/YYYY"
+                inputmode="numeric"
+                pattern="\d{2}/\d{2}/\d{4}"
+                maxlength="10"
+                required
+                {% if attendance_closed or attendance_already_entered %}
+                    disabled
+                {% endif %}
+            >
+
+            <input
+                type="hidden"
+                id="attendance_date"
+                name="attendance_date"
+                value="{{ selected_date }}"
+            >
+
+        </div>
+
+
+        <!-- PERIOD -->
+
+        <div class="col-md-6">
+
+            <label
+                for="day_order_period"
+                class="form-label fw-semibold mb-2"
+            >
+                Attendance Period
+            </label>
+
+            {% if scheduled_periods %}
+
+            <select
+                id="day_order_period"
+                name="day_order_period"
+                class="form-select"
+                onchange="changePeriod(this.value)"
+                {% if attendance_closed or attendance_already_entered %}
+                    disabled
+                {% endif %}
+            >
+
+                {% if scheduled_periods|length > 1 %}
+
+                <option value="">
+                    Select Period
+                </option>
+
+                {% endif %}
+
+                {% for period in scheduled_periods %}
+
+                <option
+                    value="{{ period.id }}"
+                    {% if selected_period_id == period.id %}
+                        selected
+                    {% endif %}
+                >
+                    Period {{ period.period_number }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <div class="form-text mt-2">
+                Select the period for which attendance is being recorded.
+            </div>
+
+            {% else %}
+
+            <input
+                type="text"
+                class="form-control"
+                value="No timetable period mapped"
+                disabled
+            >
+
+            <div class="form-text mt-2">
+                Attendance can still be recorded when no timetable
+                period is configured.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================================
+     STUDENT TABLE
+================================================== -->
+
+<div class="faculty-card p-0 overflow-hidden">
+
+    <div class="p-4 border-bottom">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+                    Student Attendance
+                </h5>
+
+                <small class="text-muted">
+
+                    Mark each student as Present or Absent.
+
+                    {% if selected_period %}
+
+                        Recording for
+
+                        <strong>
+                            Period {{ selected_period.period_number }}
+                        </strong>.
+
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+
+            <!-- QUICK ACTION BUTTONS -->
+
+            <div>
+
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-success me-2"
+                    onclick="markAll('P')"
+                    {% if attendance_closed or attendance_already_entered %}
+                        disabled
+                    {% endif %}
+                >
+
+                    <i class="bi bi-check-circle me-1"></i>
+
+                    All Present
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    onclick="markAll('A')"
+                    {% if attendance_closed or attendance_already_entered %}
+                        disabled
+                    {% endif %}
+                >
+
+                    <i class="bi bi-x-circle me-1"></i>
+
+                    All Absent
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if student_semesters %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th class="ps-4">
+                        #
+                    </th>
+
+                    <th>
+                        Register Number
+                    </th>
+
+                    <th>
+                        Student Name
+                    </th>
+
+                    <th class="text-center">
+                        Present
+                    </th>
+
+                    <th class="text-center">
+                        Absent
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in student_semesters %}
+
+                <tr>
+
+                    <td class="ps-4">
+                        {{ forloop.counter }}
+                    </td>
+
+
+                    <td class="fw-semibold">
+                        {{ record.student.register_number }}
+                    </td>
+
+
+                    <td>
+                        {{ record.student.full_name }}
+                    </td>
+
+
+                    <!-- PRESENT -->
+
+                    <td class="text-center">
+
+                        <input
+                            type="radio"
+                            class="form-check-input attendance-radio"
+                            name="attendance_{{ record.id }}"
+                            value="P"
+
+                            {% if record.attendance_status == "P" %}
+                                checked
+                            {% endif %}
+
+                            {% if attendance_closed or attendance_already_entered %}
+                                disabled
+                            {% endif %}
+                        >
+
+                    </td>
+
+
+                    <!-- ABSENT -->
+
+                    <td class="text-center">
+
+                        <input
+                            type="radio"
+                            class="form-check-input attendance-radio"
+                            name="attendance_{{ record.id }}"
+                            value="A"
+
+                            {% if record.attendance_status == "A" %}
+                                checked
+                            {% endif %}
+
+                            {% if attendance_closed or attendance_already_entered %}
+                                disabled
+                            {% endif %}
+                        >
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- =================================================
+         SAVE BUTTON
+    ================================================== -->
+
+    <div class="p-4 border-top text-end">
+
+        {% if attendance_closed %}
+
+        <button
+            type="button"
+            class="btn btn-secondary px-4"
+            disabled
+        >
+
+            <i class="bi bi-lock-fill me-1"></i>
+
+            Attendance Closed
+
+        </button>
+
+
+        {% elif attendance_already_entered %}
+
+        <button
+            type="button"
+            class="btn btn-success px-4"
+            disabled
+        >
+
+            <i class="bi bi-check-circle-fill me-1"></i>
+
+            Attendance Already Entered
+
+        </button>
+
+
+        {% elif scheduled_periods|length > 1 and not selected_period %}
+
+        <button
+            type="button"
+            class="btn btn-secondary px-4"
+            disabled
+        >
+
+            <i class="bi bi-calendar2-week me-1"></i>
+
+            Select Period First
+
+        </button>
+
+
+        {% else %}
+
+        <button
+            type="submit"
+            class="btn btn-primary px-4"
+        >
+
+            <i class="bi bi-save me-1"></i>
+
+            Save Attendance
+
+        </button>
+
+        {% endif %}
+
+    </div>
+
+
+    {% else %}
+
+    <!-- =================================================
+         NO STUDENTS
+    ================================================== -->
+
+    <div class="text-center py-5">
+
+        <i class="bi bi-people fs-1 text-muted"></i>
+
+        <h5 class="mt-3">
+            No Students Found
+        </h5>
+
+        <p class="text-muted">
+            There are no active students in this semester.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+</form>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+function markAll(status) {
+
+    const radios = document.querySelectorAll(
+        '.attendance-radio'
+    );
+
+    radios.forEach(function(radio) {
+
+        if (
+            radio.value === status &&
+            !radio.disabled
+        ) {
+
+            radio.checked = true;
+
+        }
+
+    });
+
+}
+
+
+function changePeriod(periodId) {
+
+    const date = document.getElementById(
+        "attendance_date"
+    ).value;
+
+    const baseUrl = "{% url 'take_attendance' subject.id %}";
+
+    if (periodId) {
+
+        window.location.href =
+            baseUrl +
+            "?date=" +
+            encodeURIComponent(date) +
+            "&period=" +
+            encodeURIComponent(periodId);
+
+    } else {
+
+        window.location.href =
+            baseUrl +
+            "?date=" +
+            encodeURIComponent(date);
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

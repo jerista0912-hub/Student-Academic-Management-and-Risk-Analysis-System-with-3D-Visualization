@@ -1,0 +1,489 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Departments | College ERP{% endblock %}
+
+{% block page_heading %}
+Departments
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .page-intro {
+        margin-bottom: 25px;
+    }
+
+    .page-intro h5 {
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .page-intro p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .toolbar {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 25px;
+    }
+
+    .search-box {
+        position: relative;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+    }
+
+    .search-box input {
+        padding-left: 42px;
+        height: 44px;
+        border-radius: 9px;
+    }
+
+    .department-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        overflow: hidden;
+        height: 100%;
+        transition: .2s;
+    }
+
+    .department-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    }
+
+    .department-header {
+        padding: 20px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .department-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .department-name {
+        margin-top: 14px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .department-code {
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+    .department-body {
+        padding: 20px;
+    }
+
+    .department-stats {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .mini-stat {
+        flex: 1;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+    }
+
+    .mini-stat strong {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .mini-stat span {
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .department-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .department-actions .btn {
+        flex: 1;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px dashed #d1d5db;
+        border-radius: 14px;
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 18px;
+        border-radius: 16px;
+        background: #f3f4f6;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+    }
+
+    .empty-state h5 {
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE INTRO -->
+
+<div class="page-intro">
+
+    <h5>Department Management</h5>
+
+    <p>
+        Manage academic departments, faculty members,
+        students and subjects.
+    </p>
+
+</div>
+
+
+<!-- TOOLBAR -->
+
+<div class="toolbar">
+
+    <div class="row align-items-center g-3">
+
+        <div class="col-lg-8">
+
+            <form method="GET">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search departments..."
+                        value="{{ request.GET.q }}"
+                    >
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="col-lg-4 text-lg-end">
+
+            <a
+                href="{% url 'add_department' %}"
+                class="btn btn-primary"
+            >
+
+                <i class="bi bi-plus-lg me-1"></i>
+
+                Add Department
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- DEPARTMENT GRID -->
+
+{% if departments %}
+
+<div class="row g-4">
+
+    {% for department in departments %}
+
+    <div class="col-xl-4 col-lg-6">
+
+        <div class="department-card">
+
+
+            <!-- HEADER -->
+
+            <div class="department-header">
+
+                <div>
+
+                    <div class="department-icon">
+
+                        <i class="bi bi-building"></i>
+
+                    </div>
+
+
+                    <div class="department-name">
+
+                        {{ department.department_name }}
+
+                    </div>
+
+
+                    <div class="department-code">
+
+                        Department ID:
+                        {{ department.id }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENU -->
+
+                <div class="dropdown">
+
+                    <button
+                        class="btn btn-light btn-sm"
+                        data-bs-toggle="dropdown"
+                    >
+
+                        <i class="bi bi-three-dots-vertical"></i>
+
+                    </button>
+
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+
+                            <a
+                                class="dropdown-item"
+                                href="{% url 'edit_department' department.id %}"
+                            >
+
+                                <i class="bi bi-pencil me-2"></i>
+
+                                Edit Department
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a
+                                class="dropdown-item"
+                                href="{% url 'department_faculty' department.id %}"
+                            >
+
+                                <i class="bi bi-people me-2"></i>
+
+                                View Faculty
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <hr class="dropdown-divider">
+
+                        </li>
+
+
+                        <li>
+
+                            <a
+                                class="dropdown-item text-danger"
+                                href="{% url 'delete_department' department.id %}"
+                            >
+
+                                <i class="bi bi-trash me-2"></i>
+
+                                Delete Department
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="department-body">
+
+
+                <!-- STATISTICS -->
+
+                <div class="department-stats">
+
+                    <div class="mini-stat">
+
+                        <strong>
+                            {{ department.faculty_count|default:0 }}
+                        </strong>
+
+                        <span>
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="mini-stat">
+
+                        <strong>
+                            {{ department.students.count|default:0 }}
+                        </strong>
+
+                        <span>
+                            Students
+                        </span>
+
+                    </div>
+
+
+                    <div class="mini-stat">
+
+                        <strong>
+                            {{ department.subject_count|default:0 }}
+                        </strong>
+
+                        <span>
+                            Subjects
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="department-actions">
+
+                    <a
+                        href="{% url 'department_faculty' department.id %}"
+                        class="btn btn-outline-primary"
+                    >
+
+                        <i class="bi bi-people me-1"></i>
+
+                        Faculty
+
+                    </a>
+
+
+                    <a
+                        href="{% url 'edit_department' department.id %}"
+                        class="btn btn-outline-secondary"
+                    >
+
+                        <i class="bi bi-pencil me-1"></i>
+
+                        Edit
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% else %}
+
+
+<!-- EMPTY STATE -->
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+
+        <i class="bi bi-building"></i>
+
+    </div>
+
+
+    <h5>
+        No Departments Found
+    </h5>
+
+
+    <p>
+        There are currently no academic departments
+        registered in the ERP.
+    </p>
+
+
+    <a
+        href="{% url 'add_department' %}"
+        class="btn btn-primary"
+    >
+
+        <i class="bi bi-plus-lg me-1"></i>
+
+        Create First Department
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

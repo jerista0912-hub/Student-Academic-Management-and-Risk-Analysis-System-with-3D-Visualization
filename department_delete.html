@@ -1,0 +1,220 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Delete Department | College ERP{% endblock %}
+
+{% block page_heading %}
+    Delete Department
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .delete-wrapper {
+        max-width: 650px;
+        margin: 50px auto;
+    }
+
+    .delete-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .delete-header {
+        padding: 32px 28px 20px;
+    }
+
+    .delete-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: #fef2f2;
+        color: #dc2626;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+    }
+
+    .delete-header h4 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .delete-header p {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .department-preview {
+        margin: 10px 28px 25px;
+        padding: 18px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+    }
+
+    .department-preview i {
+        color: #4f46e5;
+        font-size: 20px;
+        margin-right: 8px;
+    }
+
+    .department-name {
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .department-id {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .warning-box {
+        margin: 0 28px 25px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .warning-box i {
+        margin-right: 7px;
+    }
+
+    .delete-footer {
+        padding: 20px 28px;
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-danger {
+        background: #dc2626;
+        border-color: #dc2626;
+    }
+
+    .btn-danger:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="delete-wrapper">
+
+    <div class="delete-card">
+
+        <!-- ICON + MESSAGE -->
+
+        <div class="delete-header">
+
+            <div class="delete-icon">
+                <i class="bi bi-trash3-fill"></i>
+            </div>
+
+            <h4>
+                Delete Department?
+            </h4>
+
+            <p>
+                You are about to permanently delete this department.
+                Please review the information before continuing.
+            </p>
+
+        </div>
+
+
+        <!-- DEPARTMENT PREVIEW -->
+
+        <div class="department-preview">
+
+            <div class="department-name">
+
+                <i class="bi bi-building-fill"></i>
+
+                {{ department.department_name }}
+
+            </div>
+
+            <div class="department-id">
+
+                Department ID:
+                {{ department.id }}
+
+            </div>
+
+        </div>
+
+
+        <!-- WARNING -->
+
+        <div class="warning-box">
+
+            <i class="bi bi-exclamation-triangle-fill"></i>
+
+            <strong>Warning:</strong>
+
+            Deleting a department may affect related
+            students, faculty members, and subjects depending
+            on your database relationships.
+
+        </div>
+
+
+        <!-- DELETE FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="delete-footer">
+
+                <a
+                    href="{% url 'manage_departments' %}"
+                    class="btn btn-outline-secondary"
+                >
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    <i class="bi bi-trash3 me-1"></i>
+                    Delete Department
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
