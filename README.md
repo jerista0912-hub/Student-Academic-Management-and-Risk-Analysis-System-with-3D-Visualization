@@ -1,36 +1,35 @@
-# Hi, I'm Jerista J. 👋
+Student Academic Management and Risk Analysis System with 3D Visualization
 
-### Python / Django Backend Developer | M.Sc. Computer Science Student
+Project Overview
 
-I'm a Computer Science postgraduate student interested in backend development, database management, and machine learning. I enjoy building practical applications that solve real-world problems.
+A web-based academic management and risk analysis system developed using Django and MySQL. The system uses machine learning to analyse student academic data and identify academic risk levels. It also includes an interactive 3D visualization component.
 
-## 🛠️ Technical Skills
+Key Features
 
-- **Programming:** Python, JavaScript, C, C++
-- **Backend:** Django
-- **Database:** MySQL, SQL
-- **Frontend:** HTML, CSS, Bootstrap
-- **Data & Machine Learning:** Pandas, NumPy, Scikit-learn
-- **Tools:** Git, GitHub, VS Code
+- Student academic information management.
+- Machine-learning-based academic risk prediction.
+- Student risk classification.
+- Interactive 3D avatar visualization using Three.js.
+- Synthetic dataset for development and demonstration.
 
-## 🚀 Featured Project
+Technologies Used
 
-### Student Academic Management and Risk Analysis System with 3D Visualization
+- Backend: Python, Django
+- Database: MySQL
+- Machine Learning: Scikit-learn, Pandas, NumPy
+- 3D Visualization: Three.js
+- Frontend: HTML, CSS, Bootstrap
 
-- Developed an academic management project using Django and MySQL.
-- Includes machine-learning-based student academic risk prediction.
-- Features a 3D avatar visualization using Three.js.
-- Uses a synthetic dataset for model development and demonstration.
+Project Status
 
-**Technologies:** Python, Django, MySQL, Pandas, NumPy, Scikit-learn, Three.js
+Academic project – M.Sc. Computer Science.
 
-## 🎯 Career Interests
+Dataset
 
-- Python / Django Backend Development
-- Database Design
-- Machine Learning Applications
+Uses a synthetic student academic dataset for model development and demonstration.
 
-## 🔗 Connect With Me
+Author
 
-- [GitHub](https://github.com/jerista0912-hub)
-- [LinkedIn](https://linkedin.com/in/jerista-j-019344396)
+Jerista J.
+
+GitHub: https://github.com/jerista0912-hub
